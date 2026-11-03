@@ -1,0 +1,98 @@
+/* ==========================================================================
+   BlueJ Dark Modern - Hauptfenster (Klassendiagramm, Objektleiste, Codepad)
+   ========================================================================== */
+
+.root {
+    class-target:        #2b2414;
+    test-target:         #13261b;
+    css-target:          #1c2128;
+    text-target:         #1c2128;
+    externalfile-target: #102331;
+    window-background:   #010409;
+    class-diagram:       #0d1117;
+    object-bench:        #0d1117;
+    codepad:             #0d1117;
+    codepad-input:       #161b22;
+    pane-border-color:   #30363d;
+}
+
+.pmf-root, .split-pane { -fx-background-color: window-background; }
+.pmf-central-pane { -fx-border-color: #30363d; -fx-border-radius: 8px; }
+.pmf-central-pane > .scroll-pane, .pmf-central-pane > .scroll-pane > .viewport { -fx-background-radius: 8px; }
+.pmf-empty-project-msg, .pmf-no-classes-msg { -fx-text-fill: #6e7681; }
+
+/* Linke Werkzeugleiste */
+.pmf-tools-test > .title > .text, .pmf-tools-team > .title > .text { -fx-fill: #8b949e; }
+.pmf-triangle-foldout-wrapper:bj-hover-long { -fx-background-color: #161b22; }
+.triangle-arrow       { -fx-fill: #6e7681; }
+.triangle-arrow:hover { -fx-fill: #c9d1d9; }
+/* Pfeil-Symbol im "Vererbung"-Button ist im Code schwarz gesetzt: */
+.pmf-tools-top SVGPath { -fx-stroke: #e6edf3; }
+.machine-icon-bar-holder { -fx-border-color: #30363d; }
+.machine-icon-bar:bj-active { -fx-stroke: #30363d; -fx-fill: #2f81f7; }
+.reset-vm-button-arrow { -fx-stroke: #8b949e; }
+
+/* --- Klassendiagramm --------------------------------------------------- */
+.class-diagram, .package-target-preview { -fx-background-radius: 8px; }
+.class-diagram:bj-drawing-extends { -fx-background-color: #161b22; }
+
+/* Die Abhängigkeitspfeile malt BlueJ fest in Schwarz auf eine Canvas.
+   Dieser Effekt färbt die schwarzen Linien hellgrau ein. */
+.class-diagram > ResizableCanvas {
+    -fx-effect: innershadow(gaussian, #8b949e, 3, 1.0, 0, 0);
+}
+
+.class-target, .package-target, .package-target-preview-item, .css-target, .text-target, .externalfile-target {
+    -fx-border-color: #484f58;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+}
+.class-target, .class-target:bj-resizing, .class-target:bj-resizing:hover, .package-target-preview-item {
+    -fx-background-color: class-target;
+    -fx-border-color: #d29922;
+}
+.class-target:hover { -fx-background-color: #3a3018; }
+.class-target:bj-unittest { -fx-background-color: test-target; -fx-border-color: #3fb950; }
+.class-target:bj-unittest:hover { -fx-background-color: #1a3324; }
+.package-target, .package-target:bj-resizing, .package-target:bj-resizing:hover {
+    -fx-background-color: #1f1830;
+    -fx-border-color: #a371f7;
+}
+.package-target:hover { -fx-background-color: #2a2040; }
+.externalfile-target { -fx-border-color: #2f81f7; }
+.class-target:bj-selected, .package-target:bj-selected, .css-target:bj-selected,
+.text-target:bj-selected, .externalfile-target:bj-selected {
+    -fx-border-color: #2f81f7;
+}
+.class-target-name { -fx-border-color: rgba(210, 153, 34, 0.45); -fx-text-fill: #f0f6fc; }
+.class-target:bj-unittest .class-target-name { -fx-border-color: rgba(63, 185, 80, 0.45); }
+.class-target-name, .package-target-name, .class-target-extra { -fx-text-fill: #e6edf3; }
+
+/* Schraffur "nicht übersetzt" (im Code fest braun/rot) etwas zurücknehmen */
+.class-target ResizableCanvas { -fx-opacity: 0.55; }
+
+.class-action-inbuilt > .label, .object-action-inbuilt > .label { -fx-text-fill: #ff7b72; }
+.marquee { -fx-stroke: #2f81f7; -fx-fill: rgba(47, 129, 247, 0.15); }
+.package-target-preview { -fx-border-color: #484f58; }
+.pmf-create-extends-tip { -fx-background-color: #1f6feb; -fx-text-fill: #ffffff; }
+
+/* --- Objektleiste ------------------------------------------------------ */
+.object-bench.scroll-pane { -fx-border-color: #30363d; -fx-border-radius: 8px; -fx-background-radius: 8px; }
+.object-bench > .viewport, .object-bench-panel { -fx-background-color: object-bench; -fx-background-radius: 8px; }
+.object-debug-highlight { -fx-stroke: #3fb950; }
+
+/* --- Codepad ----------------------------------------------------------- */
+.codepad { -fx-border-color: #30363d; -fx-border-radius: 8px; }
+.codepad-history { -fx-background-color: codepad; }
+.codepad-history:focused { -fx-background-color: #2f81f7, codepad; }
+.codepad-row { -fx-text-fill: #e6edf3; -fx-background-color: codepad; }
+.codepad-history:focused .codepad-row:selected { -fx-background-color: #264f78; }
+.codepad-row:bj-codepad-error  { -fx-text-fill: #f85149; }
+.codepad-row:bj-codepad-output { -fx-text-fill: #3fb950; }
+.codepad-row:bj-codepad-terminated-after { -fx-border-color: #30363d; }
+.codepad .text-field { -fx-background-color: #30363d, codepad-input; -fx-text-fill: #e6edf3; }
+.codepad .text-field:focused { -fx-background-color: #2f81f7, codepad-input; }
+.codepad-add-object-arrow { -fx-stroke: rgba(248, 81, 73, 0.8); }
+
+/* Statusleiste */
+.test-status-message { -fx-text-fill: #8b949e; }

@@ -1,0 +1,22 @@
+/* ==========================================================================
+   BlueJ Dark Modern - Tests, Debugger, Dialoge (wird an tests.css,
+   debugger.css und dialogs.css angehängt)
+   ========================================================================== */
+.test-results .counter-panel .error-panel:bj-non-zero .label { -fx-text-fill: #f85149; }
+.test-results .test-progress-bar          { -fx-accent: #3fb950; }
+.test-results .test-progress-bar:bj-error { -fx-accent: #f85149; }
+.test-results-tooltip { -fx-text-fill: #e6edf3; -fx-background-color: rgba(28, 33, 40, 0.95); }
+
+.debugger .terminate-icon { -fx-stroke: #0d1117; -fx-fill: #f85149; }
+.debugger .step-icon-arrow, .debugger .step-icon-bar,
+.debugger .continue-icon-arrow, .debugger .step-into-icon { -fx-stroke: #0d1117; -fx-fill: #3fb950; }
+.debugger .debugger-buttons { -fx-border-color: #30363d; }
+.stop-icon .octagon { -fx-fill: #da3633; }
+
+.dialog-error-label { -fx-text-fill: #f85149; }
+.text-field:bj-dialog-error { -fx-border-color: #f85149; }
+.about-dialog-content, .about-tabs > .tab-header-area > .tab-header-background { -fx-background-color: #161b22; }
+.radio-check-border > .radio > .dot, .radio-check-border:selected > .radio > .dot { -fx-background-color: #e6edf3; }
+.growable-remove .growable-remove-graphic, .growable-add .growable-add-graphic { -fx-background-color: #c9d1d9; }
+.combo-box:bj-growable-remove-highlight { -fx-border-color: #f85149; }
+.team-settings-tooltip { -fx-background-color: rgba(28, 33, 40, 0.95); }
