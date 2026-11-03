@@ -4,7 +4,6 @@ Kontrastreiches Dark Theme für **BlueJ 6** auf macOS, Farben angelehnt an GitHu
 
 ![Vorschau](preview/preview.png)
 
-*Die Vorschau ist mit den echten Theme-Farben nachgebaut, kein Screenshot aus BlueJ.*
 
 ## Was wird dunkel?
 
@@ -25,14 +24,6 @@ Kontrastreiches Dark Theme für **BlueJ 6** auf macOS, Farben angelehnt an GitHu
    ```
 
 3. BlueJ starten.
-
-### Mögliche Meldungen
-
-| Meldung | Lösung |
-|---|---|
-| "macOS erlaubt dem Terminal nicht, BlueJ.app zu verändern" | Systemeinstellungen → Datenschutz & Sicherheit → **App-Verwaltung** → Terminal einschalten, Terminal neu starten, nochmal `./install.sh` |
-| "BlueJ ist beschädigt und kann nicht geöffnet werden" | `./install.sh --resign` (signiert BlueJ lokal neu) |
-| Du willst BlueJ.app gar nicht anfassen | `./install.sh --editor-only`, dann wird nur der Editor dunkel |
 
 ## Zurück zum Original
 
