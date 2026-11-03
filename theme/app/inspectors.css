@@ -1,0 +1,26 @@
+/* ==========================================================================
+   BlueJ Dark Modern - Objekt-Inspektor
+   ========================================================================== */
+.field-list .inspector-field-description { -fx-text-fill: #e6edf3 !important; }
+.field-list .inspector-field-value-label {
+    -fx-background-color: transparent, #0d1117;
+    -fx-text-fill: #e6edf3 !important;
+}
+.field-list .inspector-field-value-wrapper { -fx-background-color: transparent, #484f58, #0d1117; }
+
+.inspector-class { -fx-background-color: #2b2414; -fx-border-color: #d29922; -fx-border-radius: 8px; }
+.inspector-class-header .label { -fx-text-fill: #e6edf3; }
+.inspector-object .field-list, .inspector-object .inspector-string-scroll { -fx-background-color: #3b1d22; -fx-background-radius: 8px; }
+.inspector-class .field-list { -fx-background-color: #1c1a10; }
+.inspector-result .inspector-result-details { -fx-background-color: #1c2128; -fx-background-radius: 8px; }
+
+.inspector-object .field-list-content .inspector-field-value-wrapper:bj-selected,
+.inspector-result .field-list-content .inspector-field-value-wrapper:bj-selected,
+.inspector-class .field-list-content .inspector-field-value-wrapper:bj-selected {
+    -fx-background-color: #2f81f7, #484f58, #0d1117;
+}
+.inspector-object .field-list-content .inspector-field-description:bj-selected,
+.inspector-result .field-list-content .inspector-field-description:bj-selected,
+.inspector-class .field-list-content .inspector-field-description:bj-selected {
+    -fx-background-color: #264f78;
+}

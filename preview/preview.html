@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+body{margin:0;background:#010409;font:13px -apple-system,"Helvetica Neue",sans-serif;color:#e6edf3;display:flex;gap:16px;padding:16px;width:1240px}
+.win{background:#161b22;border:1px solid #30363d;border-radius:10px;overflow:hidden}
+.bar{height:28px;background:#161b22;border-bottom:1px solid #30363d;display:flex;align-items:center;padding:0 10px;gap:6px;color:#8b949e;font-size:12px}
+.dot{width:11px;height:11px;border-radius:50%}.r{background:#ff5f57}.y{background:#febc2e}.g{background:#28c840}
+.title{margin-left:auto;margin-right:auto}
+/* Hauptfenster */
+.main{width:520px}.mainbody{display:flex;gap:10px;padding:10px;background:#010409}
+.tools{display:flex;flex-direction:column;gap:8px;width:110px}
+.btn{background:#21262d;border:1px solid #30363d;border-radius:6px;padding:6px;text-align:center;color:#e6edf3}
+.btn.dis{opacity:.45}
+.diag{flex:1;height:300px;background:#0d1117;border:1px solid #30363d;border-radius:8px;position:relative}
+.cls{position:absolute;width:96px;height:52px;border:1px solid #d29922;border-radius:8px;background:#2b2414;overflow:hidden}
+.cls .n{font-weight:600;text-align:center;padding:3px 0;border-bottom:1px solid rgba(210,153,34,.45)}
+.cls .s{height:100%;background:repeating-linear-gradient(45deg,rgba(158,139,116,.55) 0 3px,transparent 3px 12px)}
+.cls.ok .s{display:none}.cls.sel{border:3px solid #2f81f7}
+svg.arr{position:absolute;inset:0}
+.bench{margin:0 10px 10px;height:60px;background:#0d1117;border:1px solid #30363d;border-radius:8px;display:flex;align-items:center;padding-left:10px}
+.obj{background:#b4475a;color:#fff;border-radius:8px;padding:8px 10px;font-size:11px;text-align:center}
+/* Editor */
+.ed{width:690px}
+.tabs{background:#010409;display:flex;font-size:12px}
+.tab{padding:7px 16px;color:#8b949e}.tab.on{background:#161b22;color:#e6edf3;border-bottom:2px solid #2f81f7}
+.tb{display:flex;gap:6px;padding:8px 10px;border-bottom:1px solid #30363d}.tb .btn{padding:3px 10px}
+.code{display:flex;font:13px "SF Mono",Menlo,monospace;line-height:19px;background:#0d1117}
+.gut{color:#6e7681;text-align:right;padding:6px 6px 6px 0;width:28px;border-right:1px solid #21262d}
+.src{flex:1;padding:6px 0 6px 0;position:relative}
+.l{white-space:pre;padding-left:8px}
+.sc{border-radius:6px}
+.k{color:#ff7b72}.t{color:#79c0ff}.p{color:#ffa657}.s{color:#a5d6ff}.c{color:#8b949e;font-style:italic}.j{color:#7ee787;font-style:italic}.d{color:#e6edf3}
+.status{display:flex;justify-content:space-between;padding:5px 10px;border-top:1px solid #30363d;color:#8b949e;font-size:12px}
+.hl{background:#264f78}
+.pop{position:absolute;left:150px;top:255px;background:#1c2128;border:1px solid #30363d;border-radius:6px;width:230px;box-shadow:0 6px 16px rgba(1,4,9,.6);font:12px "SF Mono",Menlo,monospace}
+.pop div{padding:3px 8px}.pop .h{background:#1f6feb;color:#fff}
+</style></head><body>
+<div class="win main">
+ <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="title">BlueJ: Blatt03_Zeichnung</span></div>
+ <div class="mainbody">
+  <div class="tools"><div class="btn">Neue Klasse…</div><div class="btn">⟶▷</div><div class="btn">Übersetzen</div><div class="btn dis">Re-run</div></div>
+  <div class="diag">
+   <svg class="arr" width="100%" height="100%"><g stroke="#8b949e" fill="none" stroke-dasharray="6 4">
+    <path d="M70 72 V110 H280"/><path d="M60 72 V170 H170"/><path d="M50 72 V240 H90"/><path d="M320 136 V250 H200"/><path d="M215 196 V235 H200"/></g>
+    <g stroke="#8b949e" fill="none"><path d="M280 110 l-10 -4 M280 110 l-10 4"/><path d="M170 170 l-10 -4 M170 170 l-10 4"/><path d="M200 250 l10 -4 M200 250 l10 4"/></g></svg>
+   <div class="cls ok sel" style="left:20px;top:20px"><div class="n">Zeichner</div><div class="s"></div></div>
+   <div class="cls" style="left:280px;top:84px"><div class="n">Dreieck</div><div class="s"></div></div>
+   <div class="cls ok" style="left:170px;top:144px"><div class="n">Quadrat</div><div class="s"></div></div>
+   <div class="cls" style="left:90px;top:214px"><div class="n">Leinwand</div><div class="s"></div></div>
+  </div>
+ </div>
+ <div class="bench"><div class="obj">zeichner1:<br>Zeichner</div></div>
+</div>
+<div class="win ed">
+ <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="title">Quadrat - Blatt03_Zeichnung</span></div>
+ <div class="tabs"><div class="tab">Zeichner</div><div class="tab on">Quadrat</div><div class="tab">Leinwand</div></div>
+ <div class="tb"><div class="btn">Übersetzen</div><div class="btn">Rückgängig</div><div class="btn">Ausschneiden</div><div class="btn">Kopieren</div><div class="btn">Einfügen</div><div class="btn">Suchen…</div><div class="btn">Schließen</div></div>
+ <div class="code">
+  <div class="gut">1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>10<br>11<br>12<br>13<br>14<br>15<br>16<br>17</div>
+  <div class="src">
+   <div class="l j">/** Ein Quadrat, das sich selbst zeichnen kann. */</div>
+   <div class="sc" style="background:#0f1d17;border-left:3px solid #1f4430;margin-right:6px">
+    <div class="l"><span class="k">public class</span> <span class="d">Quadrat</span> <span class="k">extends</span> <span class="d">Figur</span> {</div>
+    <div class="l">    <span class="k">private</span> <span class="p">int</span> <span class="d">seite</span>;</div>
+    <div class="l">    <span class="k">private</span> <span class="d">String farbe</span> = <span class="s">"rot"</span>;</div>
+    <div class="l"> </div>
+    <div class="sc" style="background:#1c1a10;border-left:3px solid #4a4224;margin:0 6px 0 22px">
+     <div class="l"><span class="k">public</span> <span class="p">void</span> <span class="d">zeichne</span>(<span class="d">Leinwand l</span>) {</div>
+     <div class="l">    <span class="c">// alle vier Seiten</span></div>
+     <div class="sc" style="background:#1c1226;border-left:3px solid #4b2f66;margin:0 6px 0 22px">
+      <div class="l"><span class="k">for</span> (<span class="p">int</span> i = <span class="t">0</span>; i &lt; <span class="t">4</span>; i++) {</div>
+      <div class="sc" style="background:#101a2c;border-left:3px solid #24406e;margin:0 6px 0 22px">
+       <div class="l"><span class="k">if</span> (<span class="t">this</span>.seite &gt; <span class="t">0</span>) {</div>
+       <div class="l">    l.<span class="d hl">zeichneLinie</span>(seite);</div>
+       <div class="l">}</div>
+      </div>
+      <div class="l">}</div>
+     </div>
+     <div class="l">}</div>
+    </div>
+    <div class="l">}</div>
+   </div>
+   <div class="pop"><div class="h">zeichneLinie(int)  void</div><div>zeichneKreis(int)  void</div><div>gibBreite()  int</div></div>
+  </div>
+ </div>
+ <div class="status"><span>Klasse übersetzt – keine Syntaxfehler</span><span style="color:#3fb950">✓</span></div>
+</div>
+</body></html>

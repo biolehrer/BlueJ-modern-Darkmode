@@ -1,0 +1,155 @@
+/* ==========================================================================
+   BlueJ Dark Modern - Java-Editor, Syntax-Farben, Scope-Farben
+   Landet in ~/Library/Preferences/org.bluej/java-colors.css
+   (diese Datei lädt BlueJ als letzte -> hat Vorrang).
+   ========================================================================== */
+
+/* --- Syntax (GitHub Dark) ------------------------------------------------- */
+.token-default         { -fx-fill: #e6edf3; }
+.token-keyword1        { -fx-fill: #ff7b72; }                      /* public, if, return ... */
+.token-keyword2        { -fx-fill: #ff7b72; }                      /* class, new, extends ... */
+.token-keyword3        { -fx-fill: #79c0ff; }                      /* this, super, null, true, false */
+.token-primitive       { -fx-fill: #ffa657; }                      /* int, double, boolean ... */
+.token-string-literal  { -fx-fill: #a5d6ff; }
+.token-char-literal    { -fx-fill: #a5d6ff; }
+.token-comment-normal  { -fx-fill: #8b949e; -fx-font-style: italic; }
+.token-comment-javadoc { -fx-fill: #7ee787; -fx-font-style: italic; }
+.token-comment-special { -fx-fill: #d2a8ff; }
+.token-label           { -fx-fill: #d2a8ff; }
+.token-invalid         { -fx-fill: #f85149; -fx-underline: true; }
+
+/* --- Scope-Farben: dunkle, getönte Blöcke ---------------------------------
+   Die Stärke regelst du weiter in BlueJ unter Einstellungen > Editor.     */
+.scope-colors {
+    -bj-background-color: #0d1117;
+
+    -bj-class-color:       #0f1d17;
+    -bj-class-outer-color: #1f4430;
+    -bj-class-inner-color: #13261c;
+
+    -bj-method-color:       #1c1a10;
+    -bj-method-outer-color: #4a4224;
+
+    -bj-selection-color:       #101a2c;   /* if / switch */
+    -bj-selection-outer-color: #24406e;
+
+    -bj-iteration-color:       #1c1226;   /* for / while */
+    -bj-iteration-outer-color: #4b2f66;
+
+    -bj-breakpoint-overlay-color: rgba(248, 81, 73, 0.45);
+    -bj-step-overlay-color:       rgba(63, 185, 80, 0.40);
+}
+
+/* --- Editorfläche, Zeilen, Gutter ---------------------------------------- */
+.moe-editor-pane {
+    -fx-background-color: #0d1117;
+    -fx-highlight-fill: #264f78;
+}
+.line-container,
+.margin-and-text-line,
+.flow-margin-background { -fx-background-color: #0d1117; }
+
+.flow-line-label        { -fx-text-fill: #6e7681; }
+.flow-margin-line       { -fx-stroke: #21262d; }
+.margin-and-text-line:bj-margin-uncompiled .flow-margin-background { -fx-background-color: #1c2128; }
+.margin-and-text-line:bj-margin-error .flow-margin-background      { -fx-background-color: #8e1519; }
+.margin-and-text-line:bj-margin-error .flow-line-label             { -fx-text-fill: #ffffff; }
+
+.flow-caret, .moe-editor-pane .caret { -fx-stroke: #2f81f7; }
+.text-line .flow-selection     { -fx-fill: #264f78; -fx-stroke: null; }
+.text-line .flow-find-result   { -fx-fill: rgba(210, 153, 34, 0.40); -fx-stroke: null; }
+.text-line .flow-bracket-match { -fx-fill: rgba(63, 185, 80, 0.30); -fx-stroke: #3fb950; }
+.text-line .flow-ime-input     { -fx-fill: #1f4430; -fx-stroke: null; }
+
+.moe-line-label { -fx-background-color: #21262d, #0d1117; -fx-text-fill: #6e7681; }
+.moe-editor-pane:bj-uncompiled .moe-line-label { -fx-background-color: #21262d, #1c2128; }
+.moe-editor-pane:bj-uncompiled .moe-line-label:bj-error { -fx-background-color: #8e1519; }
+.moe-editor-pane:bj-screen .moe-bracket-highlight { -rtfx-background-color: #30363d; }
+.moe-find-result { -rtfx-background-color: rgba(210, 153, 34, 0.40); }
+.moe-step-mark-icon { -fx-fill: #3fb950; -fx-stroke: #0d1117; }
+.moe-background { -fx-background-color: #161b22; }
+
+/* --- Werkzeugleisten oben/unten ------------------------------------------- */
+.moe-top-bar, .flow-top-bar {
+    -fx-background-color: #30363d, #161b22;
+    -fx-background-insets: 0, 0 0 1 0;
+}
+.moe-bottom-bar {
+    -fx-background-color: #30363d, #161b22;
+    -fx-background-insets: 0, 1 0 0 0;
+}
+.moe-status-label-wrapper { -fx-border-color: #30363d; }
+.moe-status-label-wrapper .label { -fx-text-fill: #8b949e; }
+.moe-status-label-wrapper .error-count-label { -fx-text-fill: #f85149; }
+.moe-info-text { -fx-fill: #c9d1d9; }
+.moe-find-panel { -fx-border-color: #30363d; }
+.moe-find-field:bj-no-find-result { -fx-text-fill: #f85149; }
+
+/* --- Editor-Tabs ------------------------------------------------------------ */
+.tabbed-editor > .tab-header-area > .tab-header-background { -fx-background-color: #010409; }
+.tabbed-editor > .tab-header-area .tab {
+    -fx-background-color: #010409;
+    -fx-border-width: 0 0 2 0;
+    -fx-border-color: transparent;
+}
+.tabbed-editor > .tab-header-area .tab .tab-label { -fx-text-fill: #8b949e; }
+.tabbed-editor > .tab-header-area .moe-tab:selected {
+    -fx-background-color: #161b22 !important;
+    -fx-border-color: transparent transparent #2f81f7 transparent !important;
+}
+.tabbed-editor > .tab-header-area .moe-tab:selected .tab-label { -fx-text-fill: #e6edf3; }
+.tabbed-editor > .tab-header-area .bj-tab-error .tab-label { -fx-border-color: #f85149; }
+.tabbed-editor .tab-close-button:hover { -fx-background-color: #f85149; }
+
+/* --- Fehlerleiste rechts ---------------------------------------------------- */
+.error-overview-bar-pane   { -fx-border-color: #30363d; -fx-background-color: #0d1117; }
+.error-overview-bar-status { -fx-border-color: #30363d; }
+.error-overview-bar-status:bj-success { -fx-text-fill: #3fb950; }
+.error-overview-bar-status:bj-failure { -fx-text-fill: #f85149; }
+.error-overview-bar-status:bj-editing { -fx-text-fill: #d29922; }
+.error-overview-error          { -fx-fill: rgba(248, 81, 73, 0.35); -fx-stroke: #f85149; }
+.error-overview-error:bj-showing { -fx-fill: #f85149; }
+
+/* --- Fehler-Popups, Quick-Fix --------------------------------------------- */
+.java-error-popup, .kotlin-unavailable-popup {
+    -fx-background-color: #30363d, #1c2128;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 6, 5;
+    -fx-effect: dropshadow(gaussian, rgba(1, 4, 9, 0.6), 14, 0, 0, 4);
+}
+.java-error { -fx-fill: #ffa198; }
+.error-fix-display, .suggested-followup-pane {
+    -fx-background-color: #1c2128;
+    -fx-border-color: #f85149;
+}
+.error-fix-display .fix-highlight { -fx-background-color: #1f6feb; }
+
+/* --- Code-Vervollständigung ------------------------------------------------- */
+.root { suggestion-background: #1c2128; }
+.suggestion-list {
+    -fx-background-color: #1c2128;
+    -fx-border-color: #30363d;
+}
+.suggestion .label { -fx-text-fill: #e6edf3; }
+.suggestion:bj-suggestion-highlight { -fx-background-color: #1f6feb; }
+.suggestion:bj-suggestion-highlight .label { -fx-text-fill: #ffffff; }
+.suggestion:bj-suggestion-similar .label { -fx-text-fill: #8b949e; }
+.suggestion-similar-heading { -fx-background-color: #161b22; -fx-text-fill: #8b949e; }
+.suggestion-none, .suggestion-more-label { -fx-text-fill: #8b949e; }
+.suggestion-button-hint { -fx-border-color: #484f58; }
+.suggestion-more-label-pane {
+    -fx-background-color: #161b22;
+    -fx-border-color: #30363d transparent #30363d transparent;
+}
+.suggestion-javadoc, .suggestion-file-preview {
+    -fx-background-color: #161b22;
+    -fx-border-color: #30363d;
+}
+
+/* --- Hilfe/Tooltips im Editor ---------------------------------------------- */
+.frame-editor-key-help-pane, .frame-tooltip { -fx-background-color: #1c2128; }
+.banner-undo-delete {
+    -fx-background-color: #d29922;
+    -fx-text-fill: #0d1117;
+    -fx-border-color: #0d1117;
+}
