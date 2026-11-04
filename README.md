@@ -48,5 +48,3 @@ Die Pfeile im Klassendiagramm zeichnet BlueJ fest in Schwarz. Ein CSS-Effekt (`i
 - Grundfarben, Buttons, Menüs: `theme/base.css`
 
 Nach Änderungen erneut `./install.sh` ausführen.
-
-Die Stärke der Scope-Farben regelst du weiter in BlueJ unter *Einstellungen → Editor*.
