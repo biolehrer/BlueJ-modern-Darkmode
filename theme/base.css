@@ -196,8 +196,11 @@
     -fx-text-fill: #e6edf3;
     -fx-font-size: 12px;
 }
+/* Balkenfarbe kommt aus -fx-accent (wie im JavaFX-Original). So kann BlueJ den
+   Testergebnis-Balken grün/rot färben (siehe app/misc.css), alle anderen bleiben blau. */
+.progress-bar          { -fx-accent: #2f81f7; }
 .progress-bar > .track { -fx-background-color: #21262d; -fx-background-radius: 4; }
-.progress-bar > .bar   { -fx-background-color: #2f81f7; -fx-background-radius: 4; }
+.progress-bar > .bar   { -fx-background-color: -fx-accent; -fx-background-radius: 4; }
 
 /* --- Dialoge --------------------------------------------------------------- */
 .dialog-pane {
