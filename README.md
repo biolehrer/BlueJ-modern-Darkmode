@@ -41,6 +41,10 @@ BlueJ zeichnet seine Oberfläche mit JavaFX und liest Farben aus CSS-Dateien.
 
 Die Pfeile im Klassendiagramm zeichnet BlueJ fest in Schwarz. Ein CSS-Effekt (`innershadow`) färbt sie hellgrau. Sollten sie unsichtbar sein, bitte melden.
 
+### Konsole
+
+BlueJ legt hinter jede Methodenausgabe in der Konsole einen weißen Kasten ("Terminal execution scopes"). Die Farbe ist fest im BlueJ-Code und lässt sich per CSS nicht ändern. Auf dem dunklen Theme wäre die Schrift darin unlesbar, deshalb schaltet `install.sh` diese Kästen aus (`bluej.terminal.showScopes=false`). `uninstall.sh` stellt den vorherigen Wert wieder her.
+
 ## Anpassen
 
 - Syntax- und Scope-Farben: `theme/editor.css`
