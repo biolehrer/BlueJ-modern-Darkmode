@@ -43,7 +43,7 @@ Die Pfeile im Klassendiagramm zeichnet BlueJ fest in Schwarz. Ein CSS-Effekt (`i
 
 ### Konsole
 
-BlueJ legt hinter jede Methodenausgabe in der Konsole einen weißen Kasten ("Terminal execution scopes"). Die Farbe ist fest im BlueJ-Code und lässt sich per CSS nicht ändern. Auf dem dunklen Theme wäre die Schrift darin unlesbar, deshalb schaltet `install.sh` diese Kästen aus (`bluej.terminal.showScopes=false`). `uninstall.sh` stellt den vorherigen Wert wieder her.
+BlueJ legt hinter jede Methodenausgabe in der Konsole einen Kasten ("Terminal execution scopes"). Im Original ist er fest weiß programmiert. Das Theme macht ihn fast durchsichtig, so bleibt eine dezente Markierung und die Schrift lesbar. Abschalten kannst du die Kästen unter *Einstellungen → Benutzeroberfläche → "Show Terminal execution scopes"*.
 
 ## Anpassen
 

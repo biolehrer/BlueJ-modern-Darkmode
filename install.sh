@@ -46,18 +46,17 @@ cat "$THEME/base.css" "$THEME/editor.css" "$THEME/app/misc.css" > "$USERCSS"
 say "Editor-Theme installiert."
 
 # ---------------------------------------------------- Konsolen-Kästen ------
-# BlueJ malt hinter jede Methodenausgabe in der Konsole einen WEISSEN Kasten
-# (fest im Java-Code, per CSS nicht änderbar). Auf dunklem Theme ist die
-# Schrift darin unlesbar -> Einstellung "Show Terminal execution scopes" aus.
+# Die Ausführungs-Kästen in der Konsole bleiben an; terminal.css macht sie
+# fast durchsichtig. Eine ältere Version dieses Scripts hat sie abgeschaltet:
+# das hier wieder rückgängig machen.
 PROPS="$USERDIR/bluej.properties"
-touch "$PROPS"
-if ! grep -q '^bluej.terminal.showScopes=false' "$PROPS"; then
-  grep '^bluej.terminal.showScopes=' "$PROPS" > "$STATE/showScopes-old" || true
+if [[ -f "$STATE/showScopes-old" && -f "$PROPS" ]]; then
   grep -v '^bluej.terminal.showScopes=' "$PROPS" > "$PROPS.tmp" || true
-  echo 'bluej.terminal.showScopes=false' >> "$PROPS.tmp"
+  cat "$STATE/showScopes-old" >> "$PROPS.tmp"
   mv "$PROPS.tmp" "$PROPS"
+  rm -f "$STATE/showScopes-old"
+  say "Ausführungs-Kästen in der Konsole wieder eingeschaltet."
 fi
-say "Weiße Kästen in der Konsole ausgeschaltet."
 
 if [[ $EDITOR_ONLY == 1 ]]; then
   say "Fertig (nur Editor). BlueJ starten und eine Klasse öffnen."
