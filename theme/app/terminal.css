@@ -13,8 +13,19 @@
 
 /* Ausführungs-Kästen ("Terminal execution scopes"): BlueJ malt sie fest
    weiß mit grauem Rand (Klasse BackgroundItem, ohne eigene CSS-Klasse).
-   Über den Typ-Selektor fast durchsichtig machen -> dezent hellere Box. */
-.terminal-output BackgroundItem,
+   Stylesheets haben Vorrang vor im Code gesetzten Werten -> hier dunkel
+   getönte Fläche mit farbigem Balken links. Deckende Farben (vorgemischt
+   auf #0d1117), weil sich die Zeilen um 1px überlappen und durchsichtige
+   Farben sonst Streifen ergeben. */
+.terminal-output BackgroundItem {
+    -fx-opacity: 1;
+    -fx-background-color: #388bfd, #0f1c30;   /* Blau, ~12 % */
+    -fx-background-insets: 0, 0 0 0 3;
+    -fx-background-radius: 0;
+}
 .terminal-error BackgroundItem {
-    -fx-opacity: 0.12;
+    -fx-opacity: 1;
+    -fx-background-color: #f85149, #261a1e;   /* Rot, ~12 % */
+    -fx-background-insets: 0, 0 0 0 3;
+    -fx-background-radius: 0;
 }
