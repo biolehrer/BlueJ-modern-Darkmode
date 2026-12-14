@@ -31,4 +31,10 @@ if [[ -f "$STATE/showScopes-old" && -f "$PROPS" ]]; then
   say "Konsolen-Einstellung zurückgesetzt."
 fi
 
+if [[ -d "$STATE/original-german" && -d "$APP/Contents/Java/german" ]]; then
+  cp -R "$STATE/original-german/." "$APP/Contents/Java/german/"
+  rm -rf "$STATE/original-german"
+  say "Originale deutsche Texte wiederhergestellt."
+fi
+
 say "Fertig. BlueJ neu starten."

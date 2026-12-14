@@ -3,6 +3,8 @@
 #
 #   ./install.sh                 komplettes Theme (Editor + Hauptfenster + Terminal ...)
 #   ./install.sh --editor-only   nur Editor & Dialoge, BlueJ.app bleibt unverändert
+#   ./install.sh --kompilieren   zusätzlich "Übersetzen" -> "Kompilieren" in der
+#                                deutschen Oberfläche
 #   ./install.sh --resign        wie oben + BlueJ.app lokal neu signieren
 #                                (nur nötig, wenn macOS meldet "BlueJ ist beschädigt")
 #   BLUEJ_APP=/pfad/BlueJ.app ./install.sh   falls BlueJ woanders liegt
@@ -15,11 +17,12 @@ APP="${BLUEJ_APP:-/Applications/BlueJ.app}"
 USERDIR="$HOME/Library/Preferences/org.bluej"
 STATE="$HOME/.bluej-dark-modern"
 
-EDITOR_ONLY=0; RESIGN=0
+EDITOR_ONLY=0; RESIGN=0; KOMPILIEREN=0
 for a in "$@"; do
   case "$a" in
     --editor-only) EDITOR_ONLY=1 ;;
     --resign) RESIGN=1 ;;
+    --kompilieren) KOMPILIEREN=1 ;;
     *) echo "Unbekannte Option: $a"; exit 1 ;;
   esac
 done
@@ -102,6 +105,32 @@ patch_file tests.css       "$THEME/base.css" "$THEME/app/misc.css"
 patch_file debugger.css    "$THEME/base.css" "$THEME/app/misc.css"
 patch_file dialogs.css     "$THEME/base.css" "$THEME/app/misc.css"
 say "Hauptfenster, Terminal, Inspektor, Tests, Debugger und Dialoge installiert."
+
+# ------------------------------------------------ Übersetzen -> Kompilieren -
+LANGDIR="$APP/Contents/Java/german"
+LANGBACKUP="$STATE/original-german"
+LANGFILES="labels dialogues moe.help"
+if [[ $KOMPILIEREN == 1 && -d "$LANGDIR" ]]; then
+  if [[ ! -d "$LANGBACKUP" ]]; then
+    mkdir -p "$LANGBACKUP"
+    for f in $LANGFILES; do if [[ -f "$LANGDIR/$f" ]]; then cp "$LANGDIR/$f" "$LANGBACKUP/$f"; fi; done
+  fi
+  for f in $LANGFILES; do
+    [[ -f "$LANGBACKUP/$f" ]] || continue
+    sed -e 's/\\u00dc_bersetzen/_Kompilieren/g' \
+        -e 's/\\u00dcbersetzung/Kompilierung/g' \
+        -e 's/\\u00fcbersetzung/Kompilierung/g' \
+        -e 's/\\u00dcbersetzen/Kompilieren/g' \
+        -e 's/\\u00fcbersetzen/kompilieren/g' \
+        -e 's/\\u00fcbersetzt/kompiliert/g' \
+        "$LANGBACKUP/$f" > "$LANGDIR/$f"
+  done
+  say "\"Übersetzen\" heißt jetzt \"Kompilieren\"."
+elif [[ $KOMPILIEREN == 0 && -d "$LANGBACKUP" && -d "$LANGDIR" ]]; then
+  cp -R "$LANGBACKUP/." "$LANGDIR/"
+  rm -rf "$LANGBACKUP"
+  say "Originale deutsche Texte wiederhergestellt (für Kompilieren: --kompilieren)."
+fi
 
 if [[ $RESIGN == 1 ]]; then
   say "Signiere BlueJ.app lokal neu (ad-hoc) ..."

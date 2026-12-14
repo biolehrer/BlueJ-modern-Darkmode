@@ -45,6 +45,14 @@ Die Pfeile im Klassendiagramm zeichnet BlueJ fest in Schwarz. Ein CSS-Effekt (`i
 
 BlueJ legt hinter jede Methodenausgabe in der Konsole einen Kasten ("Terminal execution scopes"). Im Original ist er fest weiß programmiert. Das Theme färbt ihn dunkelblau mit blauem Balken links (Fehlerausgaben rot), so bleibt die Markierung und die Schrift lesbar. Abschalten kannst du die Kästen unter *Einstellungen → Benutzeroberfläche → "Show Terminal execution scopes"*.
 
+### Kompilieren statt Übersetzen (optional)
+
+```bash
+./install.sh --kompilieren
+```
+
+Benennt in der deutschen Oberfläche "Übersetzen" in "Kompilieren" um (Button, Menüs, Statusmeldungen, Dialoge). Ohne `--kompilieren` erneut installieren oder `./uninstall.sh` stellt die Originaltexte wieder her.
+
 ## Anpassen
 
 - Syntax- und Scope-Farben: `theme/editor.css`
