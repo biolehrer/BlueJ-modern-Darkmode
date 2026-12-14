@@ -22,4 +22,13 @@ elif [[ -f "$USERDIR/java-colors.css" ]] && grep -q "BlueJ Dark Modern" "$USERDI
   say "Editor-Theme entfernt."
 fi
 
+PROPS="$USERDIR/bluej.properties"
+if [[ -f "$STATE/showScopes-old" && -f "$PROPS" ]]; then
+  grep -v '^bluej.terminal.showScopes=' "$PROPS" > "$PROPS.tmp" || true
+  cat "$STATE/showScopes-old" >> "$PROPS.tmp"
+  mv "$PROPS.tmp" "$PROPS"
+  rm -f "$STATE/showScopes-old"
+  say "Konsolen-Einstellung zurückgesetzt."
+fi
+
 say "Fertig. BlueJ neu starten."
