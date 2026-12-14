@@ -10,3 +10,11 @@
 .terminal-stack-link    { -fx-fill: #ff7b72; }
 .terminal-stack-foreign { -fx-fill: #6e7681; }
 .terminal-input-field   { -fx-prompt-text-fill: #6e7681; }
+
+/* Ausführungs-Kästen ("Terminal execution scopes"): BlueJ malt sie fest
+   weiß mit grauem Rand (Klasse BackgroundItem, ohne eigene CSS-Klasse).
+   Über den Typ-Selektor fast durchsichtig machen -> dezent hellere Box. */
+.terminal-output BackgroundItem,
+.terminal-error BackgroundItem {
+    -fx-opacity: 0.12;
+}
