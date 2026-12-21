@@ -13,7 +13,7 @@ Ein modernes Dark Theme für **BlueJ 6** auf macOS: dunkle Flächen in GitHub- u
 - **Editor:** Syntax-Farben im GitHub-Dark-Stil, dunkle Scope-Blöcke, eine Glasleiste mit den Buttons, Tabs als Ordnerreiter.
 - **Alles andere:** Konsole, Objekt-Inspektor, Testergebnisse, Debugger, Dialoge, Menüs und Tooltips.
 - **Bewegung:** Buttons heben sich beim Hover, Klassen-Karten wachsen leicht, Scrollbars blenden auf.
-- **App-Icon:** das BlueJ-Icon auf dunkler Kachel, der Vogel mit sanfter heller Kante.
+- **App-Icon:** das BlueJ-Icon auf dunkler Kachel, der Vogel mit weißem Rand im Notion-Stil.
 
 ## Installation
 
@@ -90,7 +90,7 @@ Objekte in der Objektleiste und der Objekt-Inspektor sind im Original knallrot g
 
 ### App-Icon
 
-`install.sh` ersetzt `BlueJ.app/Contents/Resources/bluej.icns` durch `theme/icon/bluej-dark.icns`, eine Version des BlueJ-Icons mit dunklem Hintergrund im Stil des Themes (dezentes blaues und violettes Licht). Der Vogel ist etwas kleiner (82 %) und mittig gesetzt; statt der schwarzen Kontur hat er eine sanfte hellgraue Kante mit zartem Schein, damit er sich vom Dunkel abhebt. Erzeugt wird sie mit `tools/dark_icon.py` aus dem Original-Icon. Das Original wird gesichert, und `uninstall.sh` legt es zurück. Zeigt das Dock nach dem Neustart von BlueJ noch das alte Icon, hilft im Terminal `killall Dock`.
+`install.sh` ersetzt `BlueJ.app/Contents/Resources/bluej.icns` durch `theme/icon/bluej-dark.icns`, eine Version des BlueJ-Icons auf dunkler Kachel mit dezentem blauen und violetten Licht und weicher Innenkante. Der Vogel behält seine Farben, ist auf 78 % verkleinert und hat wie das Notion-Icon einen scharfen weißen Rand um die rundum geschlossene schwarze Kontur. Erzeugt wird sie mit `tools/dark_icon.py` aus dem Original-Icon. Das Original wird gesichert, und `uninstall.sh` legt es zurück. Zeigt das Dock nach dem Neustart von BlueJ noch das alte Icon, hilft im Terminal `killall Dock`.
 
 Das Icon stammt aus BlueJ, das unter der GNU GPL steht; die dunkle Version ist eine Bearbeitung davon.
 
