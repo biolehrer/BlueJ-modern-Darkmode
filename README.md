@@ -13,7 +13,7 @@ Ein modernes Dark Theme für **BlueJ 6** auf macOS: dunkle Flächen in GitHub- u
 - **Editor:** Syntax-Farben im GitHub-Dark-Stil, dunkle Scope-Blöcke, eine Glasleiste mit den Buttons, Tabs als Ordnerreiter.
 - **Alles andere:** Konsole, Objekt-Inspektor, Testergebnisse, Debugger, Dialoge, Menüs und Tooltips.
 - **Bewegung:** Buttons heben sich beim Hover, Klassen-Karten wachsen leicht, Scrollbars blenden auf.
-- **App-Icon:** das BlueJ-Icon mit dunklem Hintergrund statt hellgrau.
+- **App-Icon:** das BlueJ-Icon auf dunkler Kachel mit weicher Kante, passend zu den dunklen macOS-Icons.
 
 ## Installation
 
@@ -90,7 +90,7 @@ Objekte in der Objektleiste und der Objekt-Inspektor sind im Original knallrot g
 
 ### App-Icon
 
-`install.sh` ersetzt `BlueJ.app/Contents/Resources/bluej.icns` durch `theme/icon/bluej-dark.icns`, eine Version des BlueJ-Icons mit dunklem Hintergrund im Stil des Themes. Der Vogel ist etwas kleiner (82 %) und mittig gesetzt, seine äußere Kontur ist weiß statt schwarz, damit sie auf Dunkel sichtbar bleibt. Erzeugt wird sie mit `tools/dark_icon.py` aus dem Original-Icon. Das Original wird gesichert, und `uninstall.sh` legt es zurück. Zeigt das Dock nach dem Neustart von BlueJ noch das alte Icon, hilft im Terminal `killall Dock`.
+`install.sh` ersetzt `BlueJ.app/Contents/Resources/bluej.icns` durch `theme/icon/bluej-dark.icns`, eine Version des BlueJ-Icons mit dunklem Hintergrund: neutral fast schwarz mit weicher heller Kante, passend zu den dunklen macOS-Icons. Der Vogel ist etwas kleiner (82 %) und mittig gesetzt, seine äußere Kontur ist weiß statt schwarz, damit sie auf Dunkel sichtbar bleibt. Erzeugt wird sie mit `tools/dark_icon.py` aus dem Original-Icon. Das Original wird gesichert, und `uninstall.sh` legt es zurück. Zeigt das Dock nach dem Neustart von BlueJ noch das alte Icon, hilft im Terminal `killall Dock`.
 
 Das Icon stammt aus BlueJ, das unter der GNU GPL steht; die dunkle Version ist eine Bearbeitung davon.
 
