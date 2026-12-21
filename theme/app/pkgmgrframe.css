@@ -208,24 +208,24 @@
 /* Objekte in der Objektleiste ------------------------------------------------
    BlueJ malt sie fest knallrot (rgb 227,71,71) auf eine eigene Zeichenfläche
    (ObjectBackground). Die wird ausgeblendet, das Objekt wird hier neu
-   gezeichnet, passend zu den Klassen-Karten: dunkle Fläche, Rand in ruhigem
-   Rot (Objekte bleiben als Objekte erkennbar), Fokus blau.
+   gezeichnet, passend zu den Klassen-Karten: dunkle Fläche, Rand in kräftigem
+   Rot (Exemplare heben sich deutlicher ab als Klassen), Fokus blau.
    Die Zeichenfläche sitzt 5 px innen (Padding), daher die Insets. */
 .object-wrapper ObjectBackground { -fx-opacity: 0; }
 .object-wrapper {
-    -fx-background-color: #24191c;
+    -fx-background-color: #482326;
     -fx-background-insets: 5;
     -fx-background-radius: 16;
-    -fx-border-color: rgba(248,81,73,0.60);
+    -fx-border-color: rgba(255,110,100,0.90);
     -fx-border-width: 1;
     -fx-border-insets: 5;
     -fx-border-radius: 16;
     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.45), 12, 0, 0, 4);
 }
 .object-wrapper:hover {
-    -fx-background-color: #2d1f23;
-    -fx-border-color: rgba(248,81,73,0.85);
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.55), 16, 0, 0, 6);
+    -fx-background-color: #5b282a;
+    -fx-border-color: #ff7b72;
+    -fx-effect: dropshadow(gaussian, rgba(248,81,73,0.30), 16, 0.05, 0, 3);
 }
 .object-wrapper:focused {
     -fx-border-color: #58a6ff;
