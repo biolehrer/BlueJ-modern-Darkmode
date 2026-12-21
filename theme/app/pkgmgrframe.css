@@ -176,10 +176,13 @@
 .class-target:bj-abstract, .class-target:bj-abstract:hover { -fx-border-style: segments(5, 3); }
 
 /* Kopf: Stereotyp klein und gedämpft, Name hell */
+/* Kein Innenabstand im Kopf: sonst wird der Inhalt höher als die Größe, die
+   BlueJ für die Karte gespeichert hat, die Karte wächst nach unten und die
+   Pfeilspitzen (an der gespeicherten Kante) landen in der Karte. */
 .class-target > VBox {
     -fx-background-color: transparent;
     -fx-border-width: 0 0 1 0;
-    -fx-padding: 4 8 5 8;
+    -fx-padding: 0;
 }
 .class-target-name, .class-target:bj-unittest .class-target-name {
     -fx-border-color: transparent;
