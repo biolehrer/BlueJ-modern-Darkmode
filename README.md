@@ -90,7 +90,7 @@ Objekte in der Objektleiste und der Objekt-Inspektor sind im Original knallrot g
 
 ### App-Icon
 
-`install.sh` ersetzt `BlueJ.app/Contents/Resources/bluej.icns` durch `theme/icon/bluej-dark.icns`, eine Version des BlueJ-Icons mit dunklem Hintergrund im Stil des Themes. Der Vogel ist unverändert. Erzeugt wird sie mit `tools/dark_icon.py` aus dem Original-Icon. Das Original wird gesichert, und `uninstall.sh` legt es zurück. Zeigt das Dock nach dem Neustart von BlueJ noch das alte Icon, hilft im Terminal `killall Dock`.
+`install.sh` ersetzt `BlueJ.app/Contents/Resources/bluej.icns` durch `theme/icon/bluej-dark.icns`, eine Version des BlueJ-Icons mit dunklem Hintergrund im Stil des Themes. Die äußere Kontur des Vogels ist weiß statt schwarz, damit sie auf Dunkel sichtbar bleibt. Erzeugt wird sie mit `tools/dark_icon.py` aus dem Original-Icon. Das Original wird gesichert, und `uninstall.sh` legt es zurück. Zeigt das Dock nach dem Neustart von BlueJ noch das alte Icon, hilft im Terminal `killall Dock`.
 
 Das Icon stammt aus BlueJ, das unter der GNU GPL steht; die dunkle Version ist eine Bearbeitung davon.
 

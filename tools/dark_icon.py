@@ -1,13 +1,15 @@
 """Dunkle Version des BlueJ-Icons: python3 tools/dark_icon.py bluej.icns bluej-dark.icns
 
 Nur der hellgraue Hintergrund wird ersetzt (Fläche, die vom Rand aus erreichbar
-ist, ohne die schwarze Kontur des Vogels zu überschreiten). Der Vogel bleibt
-unverändert. Neuer Hintergrund: Theme-Dunkel mit dezentem blauen Licht oben
+ist, ohne die schwarze Kontur des Vogels zu überschreiten). Die äußere Kontur
+des Vogels wird weiß, damit sie auf Dunkel sichtbar bleibt; sonst bleibt der
+Vogel unverändert. Neuer Hintergrund: Theme-Dunkel mit dezentem blauen Licht oben
 links und violettem unten rechts, feine Lichtkante oben.
 Kantenpixel (Hintergrund gemischt mit schwarzer Kontur) werden neu gemischt,
 damit kein heller Saum bleibt.
 """
 import sys
+GROW = 6   # so weit (px bei 256) wird die schwarze Kontur vom Rand her weiß
 from collections import deque
 import numpy as np
 from PIL import Image
@@ -54,6 +56,20 @@ def convert(im):
     ring &= ~bg & (alpha > 0) & ((mx - mn) / np.maximum(mx, 1) < 0.2)
     t = np.clip(1 - L / lbg, 0, 1)          # Anteil Kontur (schwarz)
     out[ring] = ((1 - t[ring])[:, None] * new_bg[ring])
+    # Äußere Kontur weiß: schwarze Pixel bis GROW px neben dem Hintergrund werden
+    # zu Weiß (Schnabel und Augenstreifen bleiben innen schwarz). Mischpixel
+    # (schwarz mit Hintergrund oder Fläche) werden anteilig aufgehellt.
+    near = bg.copy()
+    grow = bg.copy()
+    for _ in range(GROW):
+        g = grow.copy()
+        for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            g |= np.roll(np.roll(grow, dy, 0), dx, 1)
+        grow = g
+    near = grow & ~bg & (alpha > 0)
+    white = np.array([235, 241, 247], float)
+    dark = np.clip(1 - rgb.max(-1) / 190, 0, 1)        # 1 = schwarz, 0 = blau/weiß
+    out[near] = out[near] + dark[near][:, None] * (white - out[near]) * 0.95
     # Lichtkante oben (innerhalb der Fläche)
     inside = alpha > 200
     top = np.zeros_like(inside)
