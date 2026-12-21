@@ -9,8 +9,12 @@
 🇬🇧 **[English version → README.md](README.md)**
 
 <p align="center">
-  <img src="screenshots/demo.gif" width="49%" alt="BlueJ Modern Dark Mode in Aktion: Hover-Animationen auf Klassen-Karten, Buttons und Objekten">
-  <img src="screenshots/editor.png" width="49%" alt="Editor mit Glasleiste und Syntax-Farben im GitHub-Dark-Stil">
+  <img src="screenshots/main-window.png" width="46%" alt="Hauptfenster mit Klassendiagramm">
+  <img src="screenshots/editor.png" width="52%" alt="Editor mit Glasleiste und Syntax-Farben im GitHub-Dark-Stil">
+</p>
+
+<p align="center">
+  <img src="screenshots/demo.gif" width="68%" alt="BlueJ Modern Dark Mode in Aktion: Hover-Animationen auf Klassen-Karten, Buttons und Objekten">
 </p>
 
 ## Warum dieses Theme
