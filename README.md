@@ -57,6 +57,10 @@ Die Bewegungen kommen aus dem [Animations-Archiv](https://github.com/biolehrer/a
 
 Buttons heben sich beim Hover um 1 px und geben beim Drücken nach (96 %). Klassen-Karten wachsen beim Hover auf 103 %, ausgewählte leuchten blau. JavaFX 23, das BlueJ 6 mitbringt, erlaubt in `cubic-bezier` nur Werte von 0 bis 1. Deshalb federn die Kurven nicht über, und Hintergründe wechseln ohne Überblenden.
 
+### Klassen-Karten
+
+Jede Klassenart hat eine eigene Akzentfarbe: Klasse Bernstein, abstrakte Klasse Bernstein gestrichelt, Interface Türkis, Enum Rosé, Test Grün. Der Kopf mit Stereotyp und Name ist eine eigene Zeile, darunter liegt eine dunkle Linse mit Akzentlicht von oben. Die Schraffur für "nicht kompiliert" ist gedämpft. Ausgewählte Karten haben einen schmalen blauen Rand mit Schein.
+
 ### Konsole
 
 BlueJ legt hinter jede Methodenausgabe in der Konsole einen Kasten ("Terminal execution scopes"). Im Original ist er fest weiß programmiert. Das Theme färbt ihn dunkelblau mit blauem Balken links (Fehlerausgaben rot), so bleibt die Markierung und die Schrift lesbar. Abschalten kannst du die Kästen unter *Einstellungen → Benutzeroberfläche → "Show Terminal execution scopes"*.

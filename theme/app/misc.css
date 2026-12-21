@@ -10,7 +10,11 @@
 .debugger .terminate-icon { -fx-stroke: #0d1117; -fx-fill: #f85149; }
 .debugger .step-icon-arrow, .debugger .step-icon-bar,
 .debugger .continue-icon-arrow, .debugger .step-into-icon { -fx-stroke: #0d1117; -fx-fill: #3fb950; }
-.debugger .debugger-buttons { -fx-border-color: #30363d; }
+/* Debugger-Leiste: war im Original hellgrau */
+.debugger .debugger-buttons, .debugger-buttons {
+    -fx-background-color: #161b22;
+    -fx-border-color: rgba(255,255,255,0.07);
+}
 .stop-icon .octagon { -fx-fill: #da3633; }
 
 .dialog-error-label { -fx-text-fill: #f85149; }

@@ -6,6 +6,8 @@
 - Selektorlisten mit :hover/:focused/:pressed tragen den Zustand bei jedem
   Button-Selektor (sonst gilt der Stil dauerhaft, so kam das Blau in die
   Editor-Leiste)
+- der Testergebnis-Balken bleibt grün/rot: .progress-bar > .bar nimmt nur
+  -fx-accent, nie eine feste Farbe (sonst wäre er immer blau)
 """
 import glob, re, sys
 
@@ -33,6 +35,9 @@ for f in sorted(glob.glob('theme/**/*.css', recursive=True)):
             for key in ['insets', 'radius', 'width']:
                 m = re.search(r'-fx-%s-%s:([^;]*);' % (pre, key), body)
                 if m and top(m.group(1)) not in (1, n): errs.append(f'{sel.strip()[:50]}: -fx-{pre}-{key}')
+        if re.search(r'\.progress-bar\s*>\s*\.bar', sel):
+            m = re.search(r'-fx-background-color:([^;]*);', body)
+            if m and m.group(1).strip() != '-fx-accent': errs.append('Fortschrittsbalken mit fester Farbe (Testergebnis-Balken)')
         parts = [x.strip() for x in sel.split(',')]
         for st in [':hover', ':focused', ':pressed']:
             if any(st in x for x in parts):

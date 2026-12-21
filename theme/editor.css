@@ -103,8 +103,8 @@
     -fx-border-insets: 0 12 0 0, 1 19 1 7;
     -fx-border-radius: 14, 13;
     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.50), 24, 0, 0, 8);
-    -fx-padding: 4;
-    -fx-hgap: 2;
+    -fx-padding: 5;
+    -fx-hgap: 6;
 }
 /* Quelltext/Dokumentation-Auswahl: mattes Frostfeld wie die Segmente */
 .flow-top-bar .combo-box-base, .flow-top-bar .combo-box-base:focused, .flow-top-bar .combo-box-base:hover {
