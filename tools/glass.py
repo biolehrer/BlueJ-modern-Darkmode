@@ -39,6 +39,25 @@ CARD_LIGHT = (
 )
 
 
+# Karten im Hauptfenster: Frost, leicht durchsichtig. Das Fensterlicht
+# scheint schwach durch, am Rand etwas heller (wie mattes Glas).
+FROST = (
+    "radial-gradient(center 50% 45%, radius 80%, rgba(12,16,22,0.72) 0%, rgba(12,16,22,0.72) 60%, rgba(34,42,56,0.62) 100%),\n"
+    "        linear-gradient(to bottom, rgba(255,255,255,0.025), rgba(255,255,255,0.0) 40%)"
+)
+FROST_RIM = "linear-gradient(to bottom, rgba(255,255,255,0.13), rgba(255,255,255,0.05) 30%, rgba(255,255,255,0.04) 80%, rgba(150,185,255,0.10))"
+
+# Editorfenster: ein großes Licht über das ganze Fenster. Sichtbar ist es nur
+# oben (Tabs, Werkzeugleiste), dort aber als Ausschnitt eines weichen Verlaufs,
+# ohne harte Kanten. Die Werkzeugleiste blendet unten in die Codefläche über.
+EDITOR_LIGHT = (
+    "#010409,\n"
+    "        radial-gradient(center 10% 0%, radius 70%, rgba(56,110,220,0.24) 0%, rgba(56,110,220,0.0) 100%),\n"
+    "        radial-gradient(center 95% 0%, radius 60%, rgba(150,90,230,0.17) 0%, rgba(150,90,230,0.0) 100%)"
+)
+TOPBAR_FADE = "linear-gradient(to bottom, rgba(13,17,23,0.0) 0%, rgba(13,17,23,0.35) 55%, #0d1117 100%)"
+
+
 def glass(r, tall=False, opaque=False, k=1.0):
     """CSS-Block für eine Glasfläche mit Eckradius r."""
     t = 0.35 if tall else 1.0

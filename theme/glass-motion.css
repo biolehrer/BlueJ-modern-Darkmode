@@ -168,23 +168,23 @@
 .dialog-pane > .header-panel { -fx-background-color: #1c2128; }
 
 /* --- Buttons in Glasleisten: durchsichtige Segmente ------------------------ */
-.moe-top-bar-buttons > .button, .pmf-tools-top > .button, .pmf-tools-test-items > .button {
+.flow-top-bar-buttons > .button, .moe-top-bar-buttons > .button, .pmf-tools-top > .button, .pmf-tools-test-items > .button {
     -fx-background-color: transparent;
     -fx-background-insets: 0;
     -fx-background-radius: 10;
     -fx-border-color: transparent;
     -fx-effect: null;
 }
-.moe-top-bar-buttons > .button:hover, .pmf-tools-top > .button:hover, .pmf-tools-test-items > .button:hover {
+.flow-top-bar-buttons > .button, .moe-top-bar-buttons > .button:hover, .pmf-tools-top > .button:hover, .pmf-tools-test-items > .button:hover {
     -fx-background-color: rgba(255,255,255,0.09);
     -fx-background-insets: 0;
     -fx-background-radius: 10;
     -fx-effect: null;
 }
-.moe-top-bar-buttons > .button:pressed, .pmf-tools-top > .button:pressed, .pmf-tools-test-items > .button:pressed {
+.flow-top-bar-buttons > .button, .moe-top-bar-buttons > .button:pressed, .pmf-tools-top > .button:pressed, .pmf-tools-test-items > .button:pressed {
     -fx-background-color: rgba(255,255,255,0.04);
 }
-.moe-top-bar-buttons > .button:focused, .pmf-tools-top > .button:focused, .pmf-tools-test-items > .button:focused {
+.flow-top-bar-buttons > .button, .moe-top-bar-buttons > .button:focused, .pmf-tools-top > .button:focused, .pmf-tools-test-items > .button:focused {
     -fx-background-color: rgba(88,166,255,0.45), rgba(31,111,235,0.10);
     -fx-background-insets: 0, 1.5;
     -fx-background-radius: 10, 8.5;

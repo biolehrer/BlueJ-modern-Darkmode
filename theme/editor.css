@@ -70,19 +70,26 @@
 .moe-background { -fx-background-color: #161b22; }
 
 /* --- Editor aus einem Guss -------------------------------------------------
-   Fensterrahmen #010409, alles im Tab (Leiste, Text, Statuszeile) ist eine
-   Fläche #0d1117. Der aktive Tab hat dieselbe Farbe und geht wie ein
-   Ordnerreiter nahtlos in den Editor über. Die Buttons sitzen als Segmente
-   in einer gemeinsamen Glasleiste.                                        */
-.moe-top-bar, .flow-top-bar {
+   Ein großes Licht liegt auf dem ganzen Editorfenster (EDITOR_LIGHT). Tabs und
+   Werkzeugleiste sind durchsichtig und zeigen davon nur den oberen Ausschnitt,
+   so gibt es keine harten Kanten. Die Werkzeugleiste blendet nach unten weich
+   in die Codefläche über. Darauf schwebt die Glasleiste mit den Buttons als
+   Segmenten (BlueJ 6: flow-top-bar-buttons). Der aktive Tab geht wie ein
+   Ordnerreiter in den Editor über.                                          */
+.tabbed-editor {
     -fx-background-color:
-        #0d1117,
-        radial-gradient(center 8% 0%, radius 60%, rgba(56,110,220,0.20) 0%, rgba(56,110,220,0.0) 100%),
-        radial-gradient(center 92% 0%, radius 55%, rgba(150,90,230,0.15) 0%, rgba(150,90,230,0.0) 100%);
+        #010409,
+        radial-gradient(center 10% 0%, radius 70%, rgba(56,110,220,0.24) 0%, rgba(56,110,220,0.0) 100%),
+        radial-gradient(center 95% 0%, radius 60%, rgba(150,90,230,0.17) 0%, rgba(150,90,230,0.0) 100%);
+}
+.tabbed-editor > .tab-header-area > .tab-header-background,
+.tabbed-editor > .tab-content-area { -fx-background-color: transparent; }
+.moe-top-bar, .flow-top-bar {
+    -fx-background-color: linear-gradient(to bottom, rgba(13,17,23,0.0) 0%, rgba(13,17,23,0.35) 55%, #0d1117 100%);
     -fx-background-insets: 0;
     -fx-padding: 0.6em 0.75em 0.6em 0.75em;
 }
-.moe-top-bar-buttons {
+.flow-top-bar-buttons, .moe-top-bar-buttons {
     -fx-background-color:
         radial-gradient(center 50% 45%, radius 75%, rgba(16,21,28,0.50) 0%, rgba(16,21,28,0.50) 50%, rgba(70,84,108,0.40) 100%),
         linear-gradient(from 0% 0% to 100% 100%, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.0) 40%),
@@ -98,6 +105,21 @@
     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.50), 24, 0, 0, 8);
     -fx-padding: 4;
     -fx-hgap: 2;
+}
+.flow-top-bar .combo-box-base, .flow-top-bar .combo-box-base:focused {
+    -fx-background-color:
+        radial-gradient(center 50% 45%, radius 75%, rgba(16,21,28,0.50) 0%, rgba(16,21,28,0.50) 50%, rgba(70,84,108,0.40) 100%),
+        linear-gradient(from 0% 0% to 100% 100%, rgba(255,255,255,0.056) 0%, rgba(255,255,255,0.0) 40%),
+        linear-gradient(to bottom, rgba(255,255,255,0.16), rgba(255,255,255,0.0) 8%),
+        linear-gradient(to top, rgba(150,190,255,0.08), rgba(150,190,255,0.0) 12%);
+    -fx-background-insets: 0;
+    -fx-background-radius: 12;
+    -fx-border-color: linear-gradient(to bottom, rgba(255,255,255,0.192), rgba(255,255,255,0.056) 30%, rgba(255,255,255,0.04) 70%, rgba(150,185,255,0.144)),
+        linear-gradient(to right, rgba(180,130,255,0.0) 0%, rgba(180,130,255,0.16) 10%, rgba(110,170,255,0.16) 26%, rgba(120,230,200,0.16) 42%, rgba(255,220,120,0.16) 58%, rgba(255,170,110,0.16) 74%, rgba(255,120,150,0.16) 90%, rgba(255,120,150,0.0) 100%) transparent linear-gradient(to right, rgba(255,120,150,0.0) 0%, rgba(255,120,150,0.32) 10%, rgba(255,170,110,0.32) 26%, rgba(255,220,120,0.32) 42%, rgba(120,230,200,0.32) 58%, rgba(110,170,255,0.32) 74%, rgba(180,130,255,0.32) 90%, rgba(180,130,255,0.0) 100%) transparent;
+    -fx-border-width: 1, 1 0 1 0;
+    -fx-border-insets: 0, 1 6 1 6;
+    -fx-border-radius: 12, 11;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.50), 24, 0, 0, 8);
 }
 .moe-bottom-bar {
     -fx-background-color: #0d1117;
@@ -116,12 +138,6 @@
 .moe-find-field:bj-no-find-result { -fx-text-fill: #f85149; }
 
 /* --- Editor-Tabs: Ordnerreiter ---------------------------------------------- */
-.tabbed-editor > .tab-header-area > .tab-header-background {
-    -fx-background-color:
-        #010409,
-        radial-gradient(center 12% 0%, radius 75%, rgba(56,110,220,0.26) 0%, rgba(56,110,220,0.0) 100%),
-        radial-gradient(center 100% 100%, radius 70%, rgba(150,90,230,0.18) 0%, rgba(150,90,230,0.0) 100%);
-}
 .tabbed-editor > .tab-header-area { -fx-padding: 6 8 0 8; }
 .tabbed-editor > .tab-header-area .tab {
     -fx-background-color: transparent;
@@ -133,7 +149,7 @@
 .tabbed-editor > .tab-header-area .tab:hover { -fx-background-color: rgba(255,255,255,0.05); }
 .tabbed-editor > .tab-header-area .tab .tab-label { -fx-text-fill: #8b949e; }
 .tabbed-editor > .tab-header-area .moe-tab:selected {
-    -fx-background-color: #0d1117 !important;
+    -fx-background-color: rgba(13,17,23,0.55) !important;
     -fx-border-color: rgba(255,255,255,0.12) rgba(255,255,255,0.06) transparent rgba(255,255,255,0.06) !important;
     -fx-border-width: 1 1 0 1 !important;
     -fx-border-radius: 10 10 0 0 !important;
