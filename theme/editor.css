@@ -89,7 +89,86 @@
     -fx-background-insets: 0;
     -fx-padding: 0.6em 1em 1.15em 0.75em;   /* bottom: room between the bar and the first code line */
 }
-.flow-top-bar-buttons, .moe-top-bar-buttons {
+/* Editor toolbar (BlueJ 6). The buttons sit in a TilePane that BlueJ stretches
+   to the full window width, so a background on it would always run to the
+   right edge. Instead every button paints its own piece of the glass bar,
+   reaching into the gap next to it (negative insets). The first and last
+   buttons (BlueJ marks them toolbar-compile-button / toolbar-close-button)
+   round off the ends, so the bar ends right after the last button.
+   Layers: bar base, rim, top light, bottom tint, focus ring, button field. */
+.flow-top-bar-buttons {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.45), 22, 0, 0, 7);
+    -fx-padding: 5;
+    -fx-hgap: 6;
+}
+.flow-top-bar .flow-top-bar-buttons > .button {
+    -fx-background-color:
+        rgba(16,21,28,0.55),
+        linear-gradient(to bottom, rgba(70,84,108,0.38) 0%, rgba(70,84,108,0.0) 28%, rgba(70,84,108,0.0) 72%, rgba(70,84,108,0.30) 100%),
+        linear-gradient(to bottom, rgba(255,255,255,0.18), rgba(255,255,255,0.0) 9%),
+        linear-gradient(to top, rgba(150,190,255,0.10), rgba(150,190,255,0.0) 14%),
+        transparent,
+        rgba(255,255,255,0.055);
+    -fx-background-insets: -5 -6 -5 0, -5 -6 -5 0, -5 -6 -5 0, -5 -6 -5 0, 0, 1.25;
+    -fx-background-radius: 0, 0, 0, 0, 10, 8.75;
+    -fx-border-color: linear-gradient(to bottom, rgba(255,255,255,0.24), rgba(255,255,255,0.07) 30%, rgba(255,255,255,0.05) 70%, rgba(150,185,255,0.18));
+    -fx-border-width: 1 0 1 0;
+    -fx-border-insets: -5 -6 -5 0;
+    -fx-border-radius: 0;
+    -fx-effect: null;
+    -fx-translate-y: 0;
+    -fx-scale-x: 1;
+    -fx-scale-y: 1;
+}
+.flow-top-bar .flow-top-bar-buttons > .button.toolbar-compile-button {
+    -fx-background-insets: -5 -6 -5 -5, -5 -6 -5 -5, -5 -6 -5 -5, -5 -6 -5 -5, 0, 1.25;
+    -fx-background-radius: 14 0 0 14, 14 0 0 14, 14 0 0 14, 14 0 0 14, 10, 8.75;
+    -fx-border-width: 1 0 1 1;
+    -fx-border-insets: -5 -6 -5 -5;
+    -fx-border-radius: 14 0 0 14;
+}
+.flow-top-bar .flow-top-bar-buttons > .button.toolbar-close-button {
+    -fx-background-insets: -5 -5 -5 0, -5 -5 -5 0, -5 -5 -5 0, -5 -5 -5 0, 0, 1.25;
+    -fx-background-radius: 0 14 14 0, 0 14 14 0, 0 14 14 0, 0 14 14 0, 10, 8.75;
+    -fx-border-width: 1 1 1 0;
+    -fx-border-insets: -5 -5 -5 0;
+    -fx-border-radius: 0 14 14 0;
+}
+.flow-top-bar .flow-top-bar-buttons > .button:hover {
+    -fx-background-color:
+        rgba(16,21,28,0.55),
+        linear-gradient(to bottom, rgba(70,84,108,0.38) 0%, rgba(70,84,108,0.0) 28%, rgba(70,84,108,0.0) 72%, rgba(70,84,108,0.30) 100%),
+        linear-gradient(to bottom, rgba(255,255,255,0.18), rgba(255,255,255,0.0) 9%),
+        linear-gradient(to top, rgba(150,190,255,0.10), rgba(150,190,255,0.0) 14%),
+        transparent,
+        rgba(255,255,255,0.11);
+}
+.flow-top-bar .flow-top-bar-buttons > .button:pressed {
+    -fx-background-color:
+        rgba(16,21,28,0.55),
+        linear-gradient(to bottom, rgba(70,84,108,0.38) 0%, rgba(70,84,108,0.0) 28%, rgba(70,84,108,0.0) 72%, rgba(70,84,108,0.30) 100%),
+        linear-gradient(to bottom, rgba(255,255,255,0.18), rgba(255,255,255,0.0) 9%),
+        linear-gradient(to top, rgba(150,190,255,0.10), rgba(150,190,255,0.0) 14%),
+        transparent,
+        rgba(255,255,255,0.035);
+}
+.flow-top-bar .flow-top-bar-buttons > .button:focused {
+    -fx-background-color:
+        rgba(16,21,28,0.55),
+        linear-gradient(to bottom, rgba(70,84,108,0.38) 0%, rgba(70,84,108,0.0) 28%, rgba(70,84,108,0.0) 72%, rgba(70,84,108,0.30) 100%),
+        linear-gradient(to bottom, rgba(255,255,255,0.18), rgba(255,255,255,0.0) 9%),
+        linear-gradient(to top, rgba(150,190,255,0.10), rgba(150,190,255,0.0) 14%),
+        rgba(255,255,255,0.30),
+        rgba(255,255,255,0.07);
+}
+/* Disabled (e.g. Undo): only the label fades, the bar piece stays */
+.flow-top-bar .flow-top-bar-buttons > .button:disabled {
+    -fx-opacity: 1;
+    -fx-text-fill: rgba(230,237,243,0.35);
+}
+.moe-top-bar-buttons {
     -fx-background-color:
         radial-gradient(center 50% 45%, radius 75%, rgba(16,21,28,0.50) 0%, rgba(16,21,28,0.50) 50%, rgba(70,84,108,0.40) 100%),
         linear-gradient(from 0% 0% to 100% 100%, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.0) 40%),

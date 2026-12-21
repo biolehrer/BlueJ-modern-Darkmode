@@ -8,7 +8,7 @@
 
 🇩🇪 **[Deutsche Anleitung → README.de.md](README.de.md)**
 
-![Main window with class diagram](screenshots/main-window.png)
+![BlueJ Modern Dark Mode in action: hover animations on class cards, buttons and objects](screenshots/demo.gif)
 
 ![Editor](screenshots/editor.png)
 
