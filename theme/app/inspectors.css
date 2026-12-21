@@ -24,3 +24,17 @@
 .inspector-class .field-list-content .inspector-field-description:bj-selected {
     -fx-background-color: #264f78;
 }
+
+/* Objekt-Inspektor: BlueJ legt dieselbe knallrote Zeichenfläche wie bei den
+   Objekten in der Objektleiste hinter das Fenster (ObjectBackground). Sie wird
+   ausgeblendet, das Fenster bekommt dieselbe dunkle Fläche mit rotem Rand. */
+ObjectBackground { -fx-opacity: 0; }
+.inspector-object {
+    -fx-background-color: #1f1619;
+    -fx-background-radius: 18;
+    -fx-border-color: rgba(248,81,73,0.55);
+    -fx-border-width: 1.5;
+    -fx-border-radius: 18;
+}
+.inspector-object-header .label { -fx-text-fill: #f0f6fc; }
+.inspector-object .field-list, .inspector-object .inspector-string-scroll { -fx-background-color: #161013; }
