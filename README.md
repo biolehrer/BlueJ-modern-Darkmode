@@ -41,6 +41,20 @@ BlueJ zeichnet seine Oberfläche mit JavaFX und liest Farben aus CSS-Dateien.
 
 Die Pfeile im Klassendiagramm zeichnet BlueJ fest in Schwarz. Ein CSS-Effekt (`innershadow`) färbt sie hellgrau. Sollten sie unsichtbar sein, bitte melden.
 
+### Glas & Bewegung
+
+`theme/glass-motion.css` gibt Buttons, Menüs, Tooltips und Klassen-Karten einen dezenten Glas-Look: Glaskante mit Verlauf, dunkler Körper und weicher Glanz oben. Echte Weichzeichnung des Hintergrunds kann JavaFX nicht.
+
+Die Bewegungen kommen aus dem [Animations-Archiv](https://github.com/biolehrer/animation_archive) und seinen Federn aus `motion.ts`. Kommen dauert länger als Gehen:
+
+| Bewegung | Feder im Archiv | in BlueJ |
+|---|---|---|
+| Hover auf Buttons, Check-Boxen, Tabs (straff) | `SNAPPY` spring(0.3, 0.25) | 340 ms, `cubic-bezier(0.33, 0.47, 0.13, 1)` |
+| Klassen-Karten wachsen, Scrollbars blenden auf (ruhig) | `CALM` spring(0.4, 0) | 460 ms, `cubic-bezier(0.22, 0.18, 0.17, 1)` |
+| zurück in den Ruhezustand (gehen) | `exitEase` 0.4p + 0.6p² | 180 ms, `cubic-bezier(0.33, 0.13, 0.67, 0.47)` |
+
+Buttons heben sich beim Hover um 1 px und geben beim Drücken nach (96 %). Klassen-Karten wachsen beim Hover auf 103 %, ausgewählte leuchten blau. JavaFX 23, das BlueJ 6 mitbringt, erlaubt in `cubic-bezier` nur Werte von 0 bis 1. Deshalb federn die Kurven nicht über, und Hintergründe wechseln ohne Überblenden.
+
 ### Konsole
 
 BlueJ legt hinter jede Methodenausgabe in der Konsole einen Kasten ("Terminal execution scopes"). Im Original ist er fest weiß programmiert. Das Theme färbt ihn dunkelblau mit blauem Balken links (Fehlerausgaben rot), so bleibt die Markierung und die Schrift lesbar. Abschalten kannst du die Kästen unter *Einstellungen → Benutzeroberfläche → "Show Terminal execution scopes"*.

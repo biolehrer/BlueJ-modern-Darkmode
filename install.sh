@@ -45,7 +45,7 @@ if [[ -f "$USERCSS" ]] && ! grep -q "$MARKER" "$USERCSS"; then
   cp "$USERCSS" "$STATE/java-colors.user-backup.css"
   say "Deine bisherige java-colors.css gesichert."
 fi
-cat "$THEME/base.css" "$THEME/editor.css" "$THEME/app/misc.css" > "$USERCSS"
+cat "$THEME/base.css" "$THEME/glass-motion.css" "$THEME/editor.css" "$THEME/app/misc.css" > "$USERCSS"
 say "Editor-Theme installiert."
 
 # ---------------------------------------------------- Konsolen-Kästen ------
@@ -98,12 +98,12 @@ patch_file() {  # $1 = Datei in stylesheets, Rest = anzuhängende Theme-Dateien
   [[ -f "$BACKUP/$target" ]] || return 0
   { cat "$BACKUP/$target"; printf '\n\n/* ===== %s ===== */\n' "$MARKER"; cat "$@"; } > "$SS/$target"
 }
-patch_file pkgmgrframe.css "$THEME/base.css" "$THEME/app/pkgmgrframe.css"
-patch_file terminal.css    "$THEME/base.css" "$THEME/app/terminal.css"
-patch_file inspectors.css  "$THEME/base.css" "$THEME/app/inspectors.css"
-patch_file tests.css       "$THEME/base.css" "$THEME/app/misc.css"
-patch_file debugger.css    "$THEME/base.css" "$THEME/app/misc.css"
-patch_file dialogs.css     "$THEME/base.css" "$THEME/app/misc.css"
+patch_file pkgmgrframe.css "$THEME/base.css" "$THEME/glass-motion.css" "$THEME/app/pkgmgrframe.css"
+patch_file terminal.css    "$THEME/base.css" "$THEME/glass-motion.css" "$THEME/app/terminal.css"
+patch_file inspectors.css  "$THEME/base.css" "$THEME/glass-motion.css" "$THEME/app/inspectors.css"
+patch_file tests.css       "$THEME/base.css" "$THEME/glass-motion.css" "$THEME/app/misc.css"
+patch_file debugger.css    "$THEME/base.css" "$THEME/glass-motion.css" "$THEME/app/misc.css"
+patch_file dialogs.css     "$THEME/base.css" "$THEME/glass-motion.css" "$THEME/app/misc.css"
 say "Hauptfenster, Terminal, Inspektor, Tests, Debugger und Dialoge installiert."
 
 # ------------------------------------------------ Übersetzen -> Kompilieren -
