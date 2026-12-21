@@ -1,6 +1,6 @@
 # BlueJ Modern Darkmode
 
-Ein modernes Dark Theme für **BlueJ 6** auf macOS: dunkle Flächen in GitHub- und VS-Code-Farben, dezentes Glas auf den Werkzeugleisten, Klassen-Karten nach Klassenart und weiche Hover-Animationen.
+Ein modernes Dark Theme für **BlueJ 6** auf macOS und Windows: dunkle Flächen in GitHub- und VS-Code-Farben, dezentes Glas auf den Werkzeugleisten, Klassen-Karten nach Klassenart und weiche Hover-Animationen.
 
 ![Hauptfenster mit Klassendiagramm](screenshots/hauptfenster.png)
 
@@ -17,6 +17,8 @@ Ein modernes Dark Theme für **BlueJ 6** auf macOS: dunkle Flächen in GitHub- u
 
 ## Installation
 
+### macOS
+
 1. BlueJ beenden (Cmd+Q).
 2. Auf dieser Seite **Code → Download ZIP**, die Zip entpacken.
 3. Terminal öffnen, `cd ` tippen (mit Leerzeichen), den entpackten Ordner ins Terminal ziehen, Enter. Dann:
@@ -28,8 +30,6 @@ Ein modernes Dark Theme für **BlueJ 6** auf macOS: dunkle Flächen in GitHub- u
 
 4. BlueJ starten.
 
-### Optionen
-
 | Befehl | Wirkung |
 |---|---|
 | `./install.sh` | komplettes Theme |
@@ -37,7 +37,7 @@ Ein modernes Dark Theme für **BlueJ 6** auf macOS: dunkle Flächen in GitHub- u
 | `./install.sh --editor-only` | nur der Editor wird dunkel, BlueJ.app bleibt unverändert |
 | `./install.sh --resign` | wie `./install.sh`, signiert BlueJ.app danach lokal neu (nur bei der Meldung "beschädigt") |
 
-### Mögliche Meldungen
+#### Mögliche Meldungen (macOS)
 
 | Meldung | Lösung |
 |---|---|
@@ -45,18 +45,49 @@ Ein modernes Dark Theme für **BlueJ 6** auf macOS: dunkle Flächen in GitHub- u
 | "BlueJ ist beschädigt und kann nicht geöffnet werden" | `./install.sh --resign` |
 | "BlueJ läuft gerade" | BlueJ mit Cmd+Q beenden, nochmal starten |
 
+### Windows
+
+1. BlueJ beenden.
+2. Auf dieser Seite **Code → Download ZIP**, die Zip entpacken (Rechtsklick → *Alle extrahieren*).
+3. Im entpackten Ordner **`install.cmd` doppelklicken**. Windows fragt nach Administratorrechten, weil BlueJ unter `C:\Program Files\BlueJ` liegt.
+4. BlueJ starten.
+
+Mit Optionen: im Ordner in die Adresszeile `cmd` tippen, Enter, dann zum Beispiel:
+
+| Befehl | Wirkung |
+|---|---|
+| `install.cmd` | komplettes Theme |
+| `install.cmd -Kompilieren` | zusätzlich "Kompilieren" statt "Übersetzen" |
+| `install.cmd -EditorOnly` | nur der Editor wird dunkel, der BlueJ-Ordner bleibt unverändert |
+| `install.cmd -BlueJPath "D:\Apps\BlueJ"` | falls BlueJ nicht im Standardordner liegt |
+
+Zurück zum Original: `uninstall.cmd` doppelklicken.
+
+Unter Windows bekommen die BlueJ-Verknüpfungen (Startmenü, Desktop, an die Taskleiste angeheftet) das dunkle Icon. Das Icon des laufenden Programms in der Taskleiste steckt in `bluej.exe` und bleibt original.
+
+#### Mögliche Meldungen (Windows)
+
+| Meldung | Lösung |
+|---|---|
+| "Der Computer wurde durch Windows geschützt" | *Weitere Informationen* → *Trotzdem ausführen* |
+| Script startet nicht, Datei ist blockiert | Rechtsklick auf `install.cmd` und `install.ps1` → *Eigenschaften* → Häkchen bei *Zulassen* |
+| "BlueJ nicht gefunden" | `install.cmd -BlueJPath "Pfad\zu\BlueJ"` (der Ordner, in dem `lib` liegt) |
+| Neues Icon erscheint nicht | Explorer neu starten oder einmal ab- und anmelden |
+
+Die Windows-Scripts sind neu und noch wenig getestet. Wenn etwas hakt, gern ein Issue anlegen.
+
 ### Update und Deinstallieren
 
-- **Nach einem BlueJ-Update:** `./install.sh` erneut ausführen (mit denselben Optionen wie vorher).
+- **Nach einem BlueJ-Update:** `./install.sh` bzw. `install.cmd` erneut ausführen (mit denselben Optionen wie vorher).
 - **Neue Theme-Version:** neue Zip laden und `./install.sh` ausführen.
-- **Zurück zum Original:** `./uninstall.sh`. Das stellt Stylesheets, Sprachdateien und Einstellungen wieder her.
+- **Zurück zum Original:** `./uninstall.sh` bzw. `uninstall.cmd`. Das stellt Stylesheets, Sprachdateien, Einstellungen und Icon wieder her.
 
 ## Wie es funktioniert
 
 BlueJ zeichnet seine Oberfläche mit JavaFX und liest die Farben aus CSS-Dateien.
 
-- **Editor:** BlueJ lädt `~/Library/Preferences/org.bluej/java-colors.css` als letzte Datei. Dort liegt das Editor-Theme.
-- **Alles andere:** `install.sh` sichert `BlueJ.app/Contents/Java/stylesheets` nach `~/.bluej-dark-modern/` und hängt die Theme-Regeln **an** die Originaldateien an. Weil nichts ersetzt wird, passt das Theme auch zu künftigen BlueJ-Versionen.
+- **Editor:** BlueJ lädt `java-colors.css` aus dem Benutzerordner als letzte Datei (macOS: `~/Library/Preferences/org.bluej`, Windows: `%USERPROFILE%\bluej`). Dort liegt das Editor-Theme.
+- **Alles andere:** Das Install-Script sichert die Stylesheets von BlueJ (macOS: `BlueJ.app/Contents/Java/stylesheets`, Windows: `C:\Program Files\BlueJ\lib\stylesheets`) nach `~/.bluej-dark-modern/` und hängt die Theme-Regeln **an** die Originaldateien an. Weil nichts ersetzt wird, passt das Theme auch zu künftigen BlueJ-Versionen.
 
 ### Glas und Licht
 
@@ -90,7 +121,7 @@ Objekte in der Objektleiste und der Objekt-Inspektor sind im Original knallrot g
 
 ### App-Icon
 
-`install.sh` ersetzt `BlueJ.app/Contents/Resources/bluej.icns` durch `theme/icon/bluej-dark.icns`, eine Version des BlueJ-Icons auf dunkler Kachel mit dezentem blauen und violetten Licht und weicher Innenkante. Der Vogel behält seine Farben, ist auf 78 % verkleinert und hat wie das Notion-Icon einen scharfen weißen Rand (6 px) um die rundum geschlossene schwarze Kontur. Erzeugt wird sie mit `tools/dark_icon.py` aus dem Original-Icon. Das Original wird gesichert, und `uninstall.sh` legt es zurück. Zeigt das Dock nach dem Neustart von BlueJ noch das alte Icon, hilft im Terminal `killall Dock`.
+Auf dem Mac ersetzt `install.sh` `BlueJ.app/Contents/Resources/bluej.icns` durch `theme/icon/bluej-dark.icns`, eine Version des BlueJ-Icons auf dunkler Kachel (unter Windows: `bluej-dark.ico` für die Verknüpfungen) mit dezentem blauen und violetten Licht und weicher Innenkante. Der Vogel behält seine Farben, ist auf 78 % verkleinert und hat wie das Notion-Icon einen scharfen weißen Rand (6 px) um die rundum geschlossene schwarze Kontur. Erzeugt wird sie mit `tools/dark_icon.py` aus dem Original-Icon. Das Original wird gesichert, und `uninstall.sh` legt es zurück. Zeigt das Dock nach dem Neustart von BlueJ noch das alte Icon, hilft im Terminal `killall Dock`.
 
 Das Icon stammt aus BlueJ, das unter der GNU GPL steht; die dunkle Version ist eine Bearbeitung davon.
 
