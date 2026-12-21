@@ -106,55 +106,80 @@
 .pmf-central-pane > .scroll-pane, .pmf-central-pane > .scroll-pane > .viewport,
 .class-diagram, .object-bench > .viewport, .object-bench-panel { -fx-background-radius: 12px; }
 
-/* Klassen-Karten: Glas mit Glanz oben, Verlaufsrand, weicher Schatten.
-   Die Karte wächst beim Hover ruhig (CALM) und schrumpft zügig zurück. */
+/* Klassen-Karten: flache getönte Fläche, feiner Rand in der Kartenfarbe,
+   weicher Schatten. Wachsen beim Hover ruhig (CALM), schrumpfen zügig. */
 .class-target, .package-target, .css-target, .text-target, .externalfile-target {
     -fx-border-radius: 12px;
     -fx-background-radius: 12px;
-    -fx-border-width: 1.5px;
-    -fx-effect: dropshadow(gaussian, rgba(1,4,9,0.55), 14, 0, 0, 5);
+    -fx-border-width: 1px;
+    -fx-effect: dropshadow(gaussian, rgba(1,4,9,0.45), 12, 0, 0, 4);
     transition: -fx-scale-x 180ms cubic-bezier(0.33, 0.13, 0.67, 0.47),
                 -fx-scale-y 180ms cubic-bezier(0.33, 0.13, 0.67, 0.47);
 }
 .class-target:hover, .package-target:hover, .css-target:hover, .text-target:hover, .externalfile-target:hover {
     -fx-scale-x: 1.03;
     -fx-scale-y: 1.03;
-    -fx-effect: dropshadow(gaussian, rgba(1,4,9,0.65), 20, 0, 0, 8);
+    -fx-effect: dropshadow(gaussian, rgba(1,4,9,0.55), 18, 0, 0, 7);
     transition: -fx-scale-x 460ms cubic-bezier(0.22, 0.18, 0.17, 1),
                 -fx-scale-y 460ms cubic-bezier(0.22, 0.18, 0.17, 1);
 }
+.class-target { -fx-background-color: class-target; -fx-border-color: rgba(210,153,34,0.70); }
+.class-target:hover { -fx-background-color: #332a16; }
+.class-target:bj-unittest { -fx-background-color: test-target; -fx-border-color: rgba(63,185,80,0.65); }
+.class-target:bj-unittest:hover { -fx-background-color: #183022; }
+.package-target { -fx-background-color: #1f1830; -fx-border-color: rgba(163,113,247,0.65); }
 
-.class-target {
-    -fx-background-color: class-target,
-        linear-gradient(to bottom, rgba(255,255,255,0.10), rgba(255,255,255,0.0) 55%);
-    -fx-border-color: linear-gradient(to bottom, #f2cc60, #9e6a03);
-}
-.class-target:hover {
-    -fx-background-color: #3a3018,
-        linear-gradient(to bottom, rgba(255,255,255,0.14), rgba(255,255,255,0.0) 55%);
-}
-.class-target:bj-unittest {
-    -fx-background-color: test-target,
-        linear-gradient(to bottom, rgba(255,255,255,0.10), rgba(255,255,255,0.0) 55%);
-    -fx-border-color: linear-gradient(to bottom, #7ee787, #238636);
-}
-.class-target:bj-unittest:hover {
-    -fx-background-color: #1a3324,
-        linear-gradient(to bottom, rgba(255,255,255,0.14), rgba(255,255,255,0.0) 55%);
-}
-.package-target {
-    -fx-background-color: #1f1830,
-        linear-gradient(to bottom, rgba(255,255,255,0.10), rgba(255,255,255,0.0) 55%);
-    -fx-border-color: linear-gradient(to bottom, #d2a8ff, #8957e5);
-}
-
-/* Ausgewählt: blauer Rand mit Schein */
+/* Ausgewählt: blauer Rand mit leichtem Schein */
 .class-target:bj-selected, .class-target:bj-unittest:bj-selected, .package-target:bj-selected,
 .css-target:bj-selected, .text-target:bj-selected, .externalfile-target:bj-selected {
-    -fx-border-color: linear-gradient(to bottom, #79c0ff, #1f6feb);
-    -fx-effect: dropshadow(gaussian, rgba(47,129,247,0.60), 18, 0.12, 0, 0);
+    -fx-border-color: #388bfd;
+    -fx-effect: dropshadow(gaussian, rgba(47,129,247,0.35), 14, 0.05, 0, 0);
 }
 
 /* Objekte in der Objektleiste: dunkler Schatten statt grauem, Schein beim Hover */
 .object-wrapper { -fx-effect: dropshadow(gaussian, rgba(1,4,9,0.6), 10, 0, 0, 4); }
-.object-wrapper:hover { -fx-effect: dropshadow(gaussian, rgba(248,81,73,0.55), 16, 0.1, 0, 0); }
+.object-wrapper:hover { -fx-effect: dropshadow(gaussian, rgba(248,81,73,0.30), 12, 0.05, 0, 0); }
+
+/* ==========================================================================
+   Hauptfenster aus einem Guss
+   Drei Ebenen: Rahmen #010409 -> Karten #0d1117 (Diagramm, Objektleiste,
+   Codepad) -> Glasleisten (Werkzeuge). Gleiche Rundungen (Karte 14,
+   Klasse 12, Button 10), gleiche Abstände, Glaskante statt harter Rahmen.
+   Keine Schatten auf großen Flächen, die kosten beim Zeichnen Zeit.
+   ========================================================================== */
+.pmf-root, .split-pane { -fx-background-color: #010409; }
+.split-pane > .split-pane-divider { -fx-background-color: transparent; -fx-padding: 0 4 0 4; }
+
+.pmf-central-pane, .object-bench.scroll-pane, .codepad {
+    -fx-border-color: rgba(255,255,255,0.07);
+    -fx-border-width: 1;
+    -fx-border-radius: 14px;
+    -fx-background-color: #0d1117;
+    -fx-background-radius: 14px;
+}
+.pmf-central-pane > .scroll-pane, .pmf-central-pane > .scroll-pane > .viewport,
+.class-diagram, .object-bench > .viewport, .object-bench-panel,
+.codepad-history { -fx-background-radius: 13px; }
+
+/* Werkzeugspalte und Test-Bereich als Glasleisten */
+.pmf-tools-top, .pmf-tools-test-items {
+    -fx-background-color:
+        rgba(255,255,255,0.07),
+        radial-gradient(center 50% 42%, radius 85%, #141920 0%, #141920 50%, #1d232b 100%),
+        linear-gradient(to bottom, rgba(255,255,255,0.10), rgba(255,255,255,0.0) 3%),
+        linear-gradient(to top, rgba(0,0,0,0.20), rgba(0,0,0,0.0) 4%);
+    -fx-background-insets: 0, 1, 1, 1;
+    -fx-background-radius: 14, 13, 13, 13;
+    -fx-padding: 5;
+    -fx-spacing: 2;
+}
+.pmf-tools { -fx-padding: 0 0 8px 0; -fx-spacing: 10px; }
+
+/* Codepad: Eingabe verschmilzt mit der Karte, nur eine feine Linie trennt */
+.codepad .text-field, .codepad .text-field:focused {
+    -fx-background-color: rgba(255,255,255,0.08), #0d1117;
+    -fx-background-insets: 0, 1 0 0 0;
+    -fx-background-radius: 0 0 13 13;
+    -fx-effect: null;
+}
+.codepad-history:focused { -fx-background-color: #0d1117; }

@@ -43,7 +43,9 @@ Die Pfeile im Klassendiagramm zeichnet BlueJ fest in Schwarz. Ein CSS-Effekt (`i
 
 ### Glas & Bewegung
 
-`theme/glass-motion.css` gibt Buttons, Menüs, Tooltips und Klassen-Karten einen dezenten Glas-Look: Glaskante mit Verlauf, dunkler Körper und weicher Glanz oben. Echte Weichzeichnung des Hintergrunds kann JavaFX nicht.
+`theme/glass-motion.css` gibt Buttons, Menüs und Tooltips einen dezenten Glas-Look. JavaFX kann den Hintergrund nicht weichzeichnen, darum wird Glas vorgetäuscht: Haarlinie rundum, ein radialer Verlauf mit hellerem Rand (wie Lichtbrechung an einer Glaskante), eine haarfeine Lichtkante oben und eine leichte Verschattung unten.
+
+**Aus einem Guss:** Drei Ebenen ziehen sich durch alle Fenster: der Rahmen (`#010409`), Karten (`#0d1117`) für Klassendiagramm, Objektleiste, Codepad und Editor, und Glasleisten für die Werkzeuge. Die Buttons in der Werkzeugspalte und der Editor-Leiste sitzen als Segmente in einer gemeinsamen Leiste. Der aktive Editor-Tab geht wie ein Ordnerreiter nahtlos in den Editor über. Die Rundungen sind abgestimmt: Karte 14, Klasse 12, Button 10. Große Flächen haben bewusst keine Schatten, weil die beim Scrollen Rechenzeit kosten.
 
 Die Bewegungen kommen aus dem [Animations-Archiv](https://github.com/biolehrer/animation_archive) und seinen Federn aus `motion.ts`. Kommen dauert länger als Gehen:
 
