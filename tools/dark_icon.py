@@ -5,6 +5,8 @@
 - Vogel: Originalfarben, auf 78 % verkleinert und mittig. Wie beim Notion-Icon
   liegt um die schwarze Kontur ein scharfer weißer Rand (6 px). Die schwarze Kontur
   wird dafür rundum geschlossen (im Original ist sie unten am Hals offen).
+Gerechnet wird in 1024 px aus einer geglätteten Umrisslinie mit runden
+Abständen (Kontur und Rand), daher glatte Kanten auch an der Schnabelspitze.
 Erkennung: Hintergrund = vom Rand erreichbare hellgraue Fläche (das Gesicht ist
 reinweiß und wird nicht erfasst); Restpixel am Kachelrand werden verworfen.
 """
@@ -146,10 +148,56 @@ def notion2(band=4, line=3, scale=0.78):
     return back
 
 
+# --- Glatte Fassung: alles in 4-facher Auflösung, runde Abstände -------------
+def background_big(S):
+    """Hintergrund wie background('licht'), direkt in S x S."""
+    al = np.asarray(Image.fromarray(AL.astype(np.uint8), 'L').resize((S, S), Image.LANCZOS)).astype(float)
+    y, x = np.mgrid[0:S, 0:S].astype(float)
+    base=np.array([16,21,28.]); blue=np.array([56,110,220.]); vio=np.array([150,90,230.])
+    d1=np.clip(1-np.hypot(x/S-.15,y/S-.05)/.85,0,1)**2; d2=np.clip(1-np.hypot(x/S-.95,y/S-1)/.8,0,1)**2
+    col=base+d1[...,None]*.30*(blue-base)+d2[...,None]*.22*(vio-base)
+    from scipy.ndimage import distance_transform_edt as edt
+    dist = edt(al > 127) / (S / 256)                 # Abstand zur Kachelkante in 256er-px
+    s = (0.07 + 0.11 * np.clip(1 - y / S * 1.6, 0, 1)) * np.exp(-np.maximum(dist - 1, 0) / 2.2)
+    s = np.where(al > 127, s, 0)                     # nur innerhalb der Kachel
+    col = col + s[..., None] * (255 - col)
+    # außerhalb der Kachel liegt nur der Schatten des Originals: schwarz statt hell
+    col = np.where((al > 127)[..., None], col, 0)
+    return Image.fromarray(np.dstack([np.clip(col, 0, 255), al]).astype(np.uint8), 'RGBA')
+
+def notion_glatt(band=6, line=3, scale=0.78, S=1024):
+    from scipy.ndimage import distance_transform_edt as edt, gaussian_filter
+    f = S / 256
+    back = background_big(S)
+    piece = bird_layer('schwarz', None).crop(BOX)
+    nw, nh = round(piece.width * scale * f), round(piece.height * scale * f)
+    piece = piece.resize((nw, nh), Image.LANCZOS)
+    cy = (BOX[1] + BOX[3]) / 2; cy = cy + (H / 2 - cy) * .5
+    pos = (round(S / 2 - nw / 2), round(cy * f - nh / 2))
+    canvas = Image.new('RGBA', (S, S), (0, 0, 0, 0)); canvas.alpha_composite(piece, pos)
+    # geglättete Silhouette (niedrige Schwelle: dünne Schnabelspitze bleibt erhalten)
+    a = gaussian_filter(np.asarray(canvas.getchannel('A')).astype(float) / 255, 1.4 * f)
+    M = a > 0.35
+    d_in = edt(M); d_out = edt(~M)                  # Abstände in Pixeln (S-Auflösung)
+    sd = np.where(M, -d_in, d_out)                  # vorzeichenbehaftet: innen negativ
+    lw, bw = line * f * scale / 0.78, band * f
+    ring = np.clip(0.5 - (np.abs(sd + lw / 2) - lw / 2), 0, 1)        # schwarze Kontur innen
+    outer = np.clip(0.5 - (sd - bw), 0, 1)                            # Silhouette + weißer Rand
+    wb = Image.new('RGBA', (S, S), (238, 241, 245, 255)); wb.putalpha(Image.fromarray((outer * 255).astype(np.uint8), 'L'))
+    back.alpha_composite(wb)
+    # Vogel nur innerhalb der glatten Silhouette
+    fill = np.clip(0.5 - sd, 0, 1)
+    c = np.asarray(canvas).astype(float); c[..., 3] = fill * 255
+    back.alpha_composite(Image.fromarray(c.astype(np.uint8), 'RGBA'))
+    bl = Image.new('RGBA', (S, S), (0, 0, 0, 255)); bl.putalpha(Image.fromarray((ring * 255).astype(np.uint8), 'L'))
+    back.alpha_composite(bl)
+    return back
+
+
 if __name__ == '__main__':
-    icon = notion2(band=6, line=3, scale=0.78)
+    icon = notion_glatt(band=6, line=3, scale=0.78)
     dst = sys.argv[2]
     if dst.endswith('.icns'):
-        icon.save(dst, sizes=[(16,16),(32,32),(64,64),(128,128),(256,256)])
+        icon.save(dst, sizes=[(16,16),(32,32),(64,64),(128,128),(256,256),(512,512),(1024,1024)])
     else:
         icon.save(dst)
