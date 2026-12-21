@@ -8,9 +8,10 @@
 
 🇩🇪 **[Deutsche Anleitung → README.de.md](README.de.md)**
 
-![BlueJ Modern Dark Mode in action: hover animations on class cards, buttons and objects](screenshots/demo.gif)
-
-![Editor](screenshots/editor.png)
+<p align="center">
+  <img src="screenshots/demo.gif" width="49%" alt="BlueJ Modern Dark Mode in action: hover animations on class cards, buttons and objects">
+  <img src="screenshots/editor.png" width="49%" alt="Editor with the glass toolbar and GitHub Dark syntax colors">
+</p>
 
 ## Why this theme
 
