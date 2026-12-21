@@ -9,7 +9,8 @@ Kantenpixel (Hintergrund gemischt mit schwarzer Kontur) werden neu gemischt,
 damit kein heller Saum bleibt.
 """
 import sys
-GROW = 6   # so weit (px bei 256) wird die schwarze Kontur vom Rand her weiß
+GROW = 6     # so weit (px bei 256) wird die schwarze Kontur vom Rand her weiß
+SCALE = 0.82 # Größe des Vogels gegenüber dem Original
 from collections import deque
 import numpy as np
 from PIL import Image
@@ -76,9 +77,46 @@ def convert(im):
     for k in range(1, 4):
         top |= inside & ~np.roll(inside, k, 0)
     top &= (np.arange(h)[:, None] < h * 0.5)
-    out[top] = out[top] * 0.72 + np.array([200, 215, 255]) * 0.28
-    res = np.dstack([np.clip(out, 0, 255), alpha]).astype(np.uint8)
-    return Image.fromarray(res, 'RGBA')
+    # Vogel verkleinern: Hintergrund-Ebene (dunkel + Lichtkante) und Vogel-Ebene
+    # trennen, den Vogel um die Mitte seines Rahmens skalieren und mittig setzen.
+    inside = alpha > 0
+    core = inside.copy()
+    for _ in range(6):          # Abstand zur Kachelkante: dort ist kein Vogel
+        c = core.copy()
+        for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            c &= np.roll(np.roll(core, dy, 0), dx, 1)
+        core = c
+    bird = core & ~bg
+    # nur große zusammenhängende Flächen (der Vogel), keine Restpixel am Rand
+    lab = np.zeros(bird.shape, int); keep = np.zeros_like(bird); n = 0
+    for sy, sx in zip(*np.nonzero(bird)):
+        if lab[sy, sx]: continue
+        n += 1; comp = [(sy, sx)]; lab[sy, sx] = n; q = deque(comp)
+        while q:
+            yy, xx = q.popleft()
+            for dy in (-1, 0, 1):
+                for dx in (-1, 0, 1):
+                    ny, nx = yy + dy, xx + dx
+                    if 0 <= ny < h and 0 <= nx < w and bird[ny, nx] and not lab[ny, nx]:
+                        lab[ny, nx] = n; q.append((ny, nx)); comp.append((ny, nx))
+        if len(comp) > 200:
+            for yy, xx in comp: keep[yy, xx] = True
+    bird = keep
+    back = new_bg.copy()
+    back[top] = back[top] * 0.72 + np.array([200, 215, 255]) * 0.28
+    back_img = Image.fromarray(np.dstack([np.clip(back, 0, 255), alpha]).astype(np.uint8), 'RGBA')
+    bird_rgba = np.dstack([np.clip(out, 0, 255), np.where(bird, alpha, 0)]).astype(np.uint8)
+    bird_img = Image.fromarray(bird_rgba, 'RGBA')
+    ys, xs = np.nonzero(bird)
+    box = (xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)
+    piece = bird_img.crop(box)
+    nw, nh = round(piece.width * SCALE), round(piece.height * SCALE)
+    piece = piece.resize((nw, nh), Image.LANCZOS)
+    cx = (box[0] + box[2]) / 2 * 0 + w / 2          # waagerecht in die Mitte
+    cy = (box[1] + box[3]) / 2                      # senkrecht wie im Original
+    cy = cy + (h / 2 - cy) * 0.5                    # halb zur Mitte hin
+    back_img.alpha_composite(piece, (round(cx - nw / 2), round(cy - nh / 2)))
+    return back_img
 
 if __name__ == '__main__':
     src, dst = sys.argv[1], sys.argv[2]
