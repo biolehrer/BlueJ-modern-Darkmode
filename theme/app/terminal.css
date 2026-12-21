@@ -11,21 +11,28 @@
 .terminal-stack-foreign { -fx-fill: #6e7681; }
 .terminal-input-field   { -fx-prompt-text-fill: #6e7681; }
 
-/* Ausführungs-Kästen ("Terminal execution scopes"): BlueJ malt sie fest
-   weiß mit grauem Rand (Klasse BackgroundItem, ohne eigene CSS-Klasse).
-   Stylesheets haben Vorrang vor im Code gesetzten Werten -> hier dunkel
-   getönte Fläche mit farbigem Balken links. Deckende Farben (vorgemischt
-   auf #0d1117), weil sich die Zeilen um 1px überlappen und durchsichtige
-   Farben sonst Streifen ergeben. */
+/* Abstand zum Fensterrand: die Fläche um den Text hat dieselbe Farbe wie der
+   Text-Hintergrund, so sitzt der Text mit Luft im Fenster. */
+.terminal-split {
+    -fx-background-color: #0d1117;
+    -fx-padding: 10 12 6 12;
+}
+.terminal-split > .split-pane-divider { -fx-background-color: rgba(255,255,255,0.06); -fx-padding: 0 0 1 0; }
+
+/* Innenabstand: Textzeilen sind TextFlows und nehmen Padding an. Die Kästen
+   liegen unabhängig davon ab dem Zeilenanfang, der Text rückt 10 px ein. */
+.terminal-output .text-line, .terminal-error .text-line { -fx-padding: 0 10 0 10; }
+
+/* Ausführungs-Kästen ("Terminal execution scopes"): BlueJ zeichnet sie je
+   Zeile fest weiß mit grauem Rand, runden Ecken an der ersten und letzten
+   Zeile eines Abschnitts und Abstand zwischen den Abschnitten. Diese Form
+   bleibt erhalten: Ein Innenschatten mit voller Deckung färbt den Kasten
+   komplett ein, die Deckkraft macht ihn dezent. Kein Balken links. */
 .terminal-output BackgroundItem {
-    -fx-opacity: 1;
-    -fx-background-color: #388bfd, #0f1c30;   /* Blau, ~12 % */
-    -fx-background-insets: 0, 0 0 0 3;
-    -fx-background-radius: 0;
+    -fx-effect: innershadow(gaussian, #4c8dff, 60, 1.0, 0, 0);
+    -fx-opacity: 0.13;
 }
 .terminal-error BackgroundItem {
-    -fx-opacity: 1;
-    -fx-background-color: #f85149, #261a1e;   /* Rot, ~12 % */
-    -fx-background-insets: 0, 0 0 0 3;
-    -fx-background-radius: 0;
+    -fx-effect: innershadow(gaussian, #ff6b61, 60, 1.0, 0, 0);
+    -fx-opacity: 0.14;
 }
