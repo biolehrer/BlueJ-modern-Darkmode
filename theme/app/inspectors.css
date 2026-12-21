@@ -1,5 +1,5 @@
 /* ==========================================================================
-   BlueJ Dark Modern - Objekt-Inspektor
+   BlueJ Dark Modern - object inspector
    ========================================================================== */
 .field-list .inspector-field-description { -fx-text-fill: #e6edf3 !important; }
 .field-list .inspector-field-value-label {
@@ -25,9 +25,9 @@
     -fx-background-color: #264f78;
 }
 
-/* Objekt-Inspektor: BlueJ legt dieselbe knallrote Zeichenfläche wie bei den
-   Objekten in der Objektleiste hinter das Fenster (ObjectBackground). Sie wird
-   ausgeblendet, das Fenster bekommt dieselbe dunkle Fläche mit rotem Rand. */
+/* Object inspector: BlueJ puts the same bright red canvas as on the object
+   bench behind the window (ObjectBackground). It is hidden, and the window
+   gets the same dark surface with a red border instead. */
 ObjectBackground { -fx-opacity: 0; }
 .inspector-object {
     -fx-background-color: #1f1619;

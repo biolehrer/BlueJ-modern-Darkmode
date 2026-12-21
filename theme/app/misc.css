@@ -1,6 +1,6 @@
 /* ==========================================================================
-   BlueJ Dark Modern - Tests, Debugger, Dialoge (wird an tests.css,
-   debugger.css und dialogs.css angehängt)
+   BlueJ Dark Modern - tests, debugger, dialogs (appended to tests.css,
+   debugger.css and dialogs.css)
    ========================================================================== */
 .test-results .counter-panel .error-panel:bj-non-zero .label { -fx-text-fill: #f85149; }
 .test-results .test-progress-bar          { -fx-accent: #3fb950; }
@@ -10,7 +10,7 @@
 .debugger .terminate-icon { -fx-stroke: #0d1117; -fx-fill: #f85149; }
 .debugger .step-icon-arrow, .debugger .step-icon-bar,
 .debugger .continue-icon-arrow, .debugger .step-into-icon { -fx-stroke: #0d1117; -fx-fill: #3fb950; }
-/* Debugger-Leiste: war im Original hellgrau */
+/* Debugger bar: light gray in the original */
 .debugger .debugger-buttons, .debugger-buttons {
     -fx-background-color: #161b22;
     -fx-border-color: rgba(255,255,255,0.07);

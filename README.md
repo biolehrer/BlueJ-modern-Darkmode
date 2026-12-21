@@ -1,149 +1,149 @@
 # BlueJ Modern Darkmode
 
-Ein modernes Dark Theme für **BlueJ 6** auf macOS und Windows: dunkle Flächen in GitHub- und VS-Code-Farben, dezentes Glas auf den Werkzeugleisten, Klassen-Karten nach Klassenart und weiche Hover-Animationen.
+A modern dark theme for **BlueJ 6** on macOS and Windows: dark surfaces in GitHub and VS Code colors, subtle glass on the tool bars, class cards colored by kind, and smooth hover animations.
 
-![Hauptfenster mit Klassendiagramm](screenshots/hauptfenster.png)
+![Main window with class diagram](screenshots/main-window.png)
 
 ![Editor](screenshots/editor.png)
 
-## Was sich ändert
+## What changes
 
-- **Hauptfenster:** Klassendiagramm, Objektleiste und Codepad als leicht durchsichtige Frost-Karten auf einem dezent leuchtenden Hintergrund. Die Werkzeugspalte ist eine Glasleiste.
-- **Klassen-Karten:** eigene Akzentfarbe je Klassenart (Klasse, abstrakt, Interface, Enum, Test), klare Ränder, gedämpfte Schraffur für "nicht kompiliert".
-- **Editor:** Syntax-Farben im GitHub-Dark-Stil, dunkle Scope-Blöcke, eine Glasleiste mit den Buttons, Tabs als Ordnerreiter.
-- **Alles andere:** Konsole, Objekt-Inspektor, Testergebnisse, Debugger, Dialoge, Menüs und Tooltips.
-- **Bewegung:** Buttons heben sich beim Hover, Klassen-Karten wachsen leicht, Scrollbars blenden auf.
-- **App-Icon:** das BlueJ-Icon auf dunkler Kachel, der Vogel mit weißem Rand im Notion-Stil.
+- **Main window:** class diagram, object bench and codepad sit on slightly translucent frosted cards over a softly glowing background. The tool column is a glass bar.
+- **Class cards:** an accent color per class kind (class, abstract, interface, enum, unit test), crisp borders, toned-down hatching for "not compiled".
+- **Editor:** GitHub Dark syntax colors, dark scope blocks, a glass toolbar with the buttons, folder-style tabs.
+- **Everything else:** terminal, object inspector, test results, debugger, dialogs, menus and tooltips.
+- **Motion:** buttons lift on hover, class cards grow slightly, scrollbars fade in.
+- **App icon:** the BlueJ bird on a dark tile, with a white outline in the style of the Notion icon.
 
 ## Installation
 
+Both systems use the same ZIP file. Download `bluej-modern-darkmode-v….zip` from [**Releases**](https://github.com/biolehrer/BlueJ-modern-Darkmode/releases/latest) and unzip it.
+
 ### macOS
 
-1. BlueJ beenden (Cmd+Q).
-2. Unter [**Releases**](https://github.com/biolehrer/BlueJ-modern-Darkmode/releases/latest) die Datei `bluej-modern-darkmode-v….zip` laden und entpacken.
-3. Terminal öffnen, `cd ` tippen (mit Leerzeichen), den entpackten Ordner ins Terminal ziehen, Enter. Dann:
+1. Quit BlueJ (Cmd+Q).
+2. Open Terminal, type `cd ` (with a space), drag the unzipped folder into the Terminal window and press Enter. Then run:
 
    ```bash
    chmod +x install.sh uninstall.sh
    ./install.sh
    ```
 
-4. BlueJ starten.
+3. Start BlueJ.
 
-| Befehl | Wirkung |
+| Command | Effect |
 |---|---|
-| `./install.sh` | komplettes Theme |
-| `./install.sh --kompilieren` | zusätzlich heißt "Übersetzen" in der deutschen Oberfläche "Kompilieren" |
-| `./install.sh --editor-only` | nur der Editor wird dunkel, BlueJ.app bleibt unverändert |
-| `./install.sh --resign` | wie `./install.sh`, signiert BlueJ.app danach lokal neu (nur bei der Meldung "beschädigt") |
+| `./install.sh` | full theme |
+| `./install.sh --editor-only` | only the editor turns dark, BlueJ.app stays untouched |
+| `./install.sh --kompilieren` | German UI only: also renames "Übersetzen" to "Kompilieren" |
+| `./install.sh --resign` | same as `./install.sh`, then re-signs BlueJ.app locally (only if macOS says the app is damaged) |
+| `BLUEJ_APP="/path/to/BlueJ.app" ./install.sh` | if BlueJ is not in `/Applications` |
 
-#### Mögliche Meldungen (macOS)
+#### Possible messages (macOS)
 
-| Meldung | Lösung |
+| Message | Fix |
 |---|---|
-| "macOS erlaubt dem Terminal nicht, BlueJ.app zu verändern" | Systemeinstellungen → Datenschutz & Sicherheit → **App-Verwaltung** → Terminal einschalten, Terminal neu starten, `./install.sh` wiederholen |
-| "BlueJ ist beschädigt und kann nicht geöffnet werden" | `./install.sh --resign` |
-| "BlueJ läuft gerade" | BlueJ mit Cmd+Q beenden, nochmal starten |
+| "macOS does not allow Terminal to modify BlueJ.app" | System Settings → Privacy & Security → **App Management** → turn on Terminal, restart Terminal, run `./install.sh` again |
+| "BlueJ is damaged and can't be opened" | `./install.sh --resign` |
+| "BlueJ is running" | quit BlueJ with Cmd+Q and run the script again |
 
 ### Windows
 
-1. BlueJ beenden.
-2. Unter [**Releases**](https://github.com/biolehrer/BlueJ-modern-Darkmode/releases/latest) die Datei `bluej-modern-darkmode-v….zip` laden und entpacken (Rechtsklick → *Alle extrahieren*).
-3. Im entpackten Ordner **`install.cmd` doppelklicken**. Windows fragt nach Administratorrechten, weil BlueJ unter `C:\Program Files\BlueJ` liegt.
-4. BlueJ starten.
+1. Quit BlueJ.
+2. Unzip the file (right-click → *Extract All*).
+3. In the unzipped folder, **double-click `install.cmd`**. Windows asks for administrator rights, because BlueJ lives in `C:\Program Files\BlueJ`.
+4. Start BlueJ.
 
-Mit Optionen: im Ordner in die Adresszeile `cmd` tippen, Enter, dann zum Beispiel:
+For options, type `cmd` into the folder's address bar, press Enter, then run for example:
 
-| Befehl | Wirkung |
+| Command | Effect |
 |---|---|
-| `install.cmd` | komplettes Theme |
-| `install.cmd -Kompilieren` | zusätzlich "Kompilieren" statt "Übersetzen" |
-| `install.cmd -EditorOnly` | nur der Editor wird dunkel, der BlueJ-Ordner bleibt unverändert |
-| `install.cmd -BlueJPath "D:\Apps\BlueJ"` | falls BlueJ nicht im Standardordner liegt |
+| `install.cmd` | full theme |
+| `install.cmd -EditorOnly` | only the editor turns dark, the BlueJ folder stays untouched |
+| `install.cmd -Kompilieren` | German UI only: also renames "Übersetzen" to "Kompilieren" |
+| `install.cmd -BlueJPath "D:\Apps\BlueJ"` | if BlueJ is not in the default folder |
 
-Zurück zum Original: `uninstall.cmd` doppelklicken.
+On Windows, the BlueJ shortcuts (Start menu, desktop, pinned to the taskbar) get the dark icon. The icon of the running program in the taskbar is built into `bluej.exe` and stays the original.
 
-Unter Windows bekommen die BlueJ-Verknüpfungen (Startmenü, Desktop, an die Taskleiste angeheftet) das dunkle Icon. Das Icon des laufenden Programms in der Taskleiste steckt in `bluej.exe` und bleibt original.
+#### Possible messages (Windows)
 
-#### Mögliche Meldungen (Windows)
-
-| Meldung | Lösung |
+| Message | Fix |
 |---|---|
-| "Der Computer wurde durch Windows geschützt" | *Weitere Informationen* → *Trotzdem ausführen* |
-| Script startet nicht, Datei ist blockiert | Rechtsklick auf `install.cmd` und `install.ps1` → *Eigenschaften* → Häkchen bei *Zulassen* |
-| "BlueJ nicht gefunden" | `install.cmd -BlueJPath "Pfad\zu\BlueJ"` (der Ordner, in dem `lib` liegt) |
-| Neues Icon erscheint nicht | Explorer neu starten oder einmal ab- und anmelden |
+| "Windows protected your PC" | *More info* → *Run anyway* |
+| The script does not start because the file is blocked | right-click `install.cmd` and `install.ps1` → *Properties* → check *Unblock* |
+| "BlueJ not found" | `install.cmd -BlueJPath "path\to\BlueJ"` (the folder that contains `lib`) |
+| The new icon does not show up | restart Explorer, or sign out and back in |
 
-Die Windows-Scripts sind neu und noch wenig getestet. Wenn etwas hakt, gern ein Issue anlegen.
+The Windows scripts are new and not widely tested yet. If something goes wrong, please open an issue.
 
-### Update und Deinstallieren
+### Updating and uninstalling
 
-- **Nach einem BlueJ-Update:** `./install.sh` bzw. `install.cmd` erneut ausführen (mit denselben Optionen wie vorher).
-- **Neue Theme-Version:** die neueste Zip unter [Releases](https://github.com/biolehrer/BlueJ-modern-Darkmode/releases) laden und das Install-Script erneut ausführen.
-- **Zurück zum Original:** `./uninstall.sh` bzw. `uninstall.cmd`. Das stellt Stylesheets, Sprachdateien, Einstellungen und Icon wieder her.
+- **After a BlueJ update:** run `./install.sh` or `install.cmd` again, with the same options as before.
+- **New theme version:** download the latest ZIP from [Releases](https://github.com/biolehrer/BlueJ-modern-Darkmode/releases) and run the install script again.
+- **Back to the original:** `./uninstall.sh` or `uninstall.cmd`. This restores the stylesheets, language files, settings and icon.
 
-## Wie es funktioniert
+## How it works
 
-BlueJ zeichnet seine Oberfläche mit JavaFX und liest die Farben aus CSS-Dateien.
+BlueJ draws its UI with JavaFX and reads its colors from CSS files.
 
-- **Editor:** BlueJ lädt `java-colors.css` aus dem Benutzerordner als letzte Datei (macOS: `~/Library/Preferences/org.bluej`, Windows: `%USERPROFILE%\bluej`). Dort liegt das Editor-Theme.
-- **Alles andere:** Das Install-Script sichert die Stylesheets von BlueJ (macOS: `BlueJ.app/Contents/Java/stylesheets`, Windows: `C:\Program Files\BlueJ\lib\stylesheets`) nach `~/.bluej-dark-modern/` und hängt die Theme-Regeln **an** die Originaldateien an. Weil nichts ersetzt wird, passt das Theme auch zu künftigen BlueJ-Versionen.
+- **Editor:** BlueJ loads `java-colors.css` from the user folder last (macOS: `~/Library/Preferences/org.bluej`, Windows: `%USERPROFILE%\bluej`). The editor theme goes there.
+- **Everything else:** the install script backs up BlueJ's stylesheets (macOS: `BlueJ.app/Contents/Java/stylesheets`, Windows: `C:\Program Files\BlueJ\lib\stylesheets`) to `~/.bluej-dark-modern/` and **appends** the theme rules to the original files. Since nothing is replaced, the theme keeps working with future BlueJ versions.
 
-### Glas und Licht
+### Glass and light
 
-Glas gibt es nur auf schwebenden Ebenen: Werkzeugspalte, Editor-Leiste, Menüs und Tooltips. Buttons sind schlicht und flach. Glas wirkt nur, wenn etwas durchscheint. Darum trägt der Fensterhintergrund ein dezentes blaues und violettes Licht, und die Leisten sind durchsichtig. Dazu kommen eine Linse mit hellerem Rand (Lichtbrechung), eine feine Lichtkante, haarfeine Farbsäume (Dispersion) an Ober- und Unterkante und ein weicher Schatten. Die Werte erzeugt `tools/glass.py`.
+Glass is only used on floating layers: the tool column, the editor toolbar, menus and tooltips. Buttons are plain and flat. Glass only works when something shows through, so the window background carries a subtle blue and violet light and the bars are translucent. On top of that come a lens with a brighter rim (refraction), a fine light edge, hairline color fringes (dispersion) at the top and bottom edges, and a soft shadow. The values are generated by `tools/glass.py`.
 
-Drei Ebenen ziehen sich durch alle Fenster: der Rahmen mit dem Licht, Karten aus leicht durchsichtigem Frost und Glasleisten für die Werkzeuge. Die Rundungen sind aufeinander abgestimmt (Karte 14, Klasse 12, Button 10). Die Codefläche des Editors ist deckend, damit Code gut lesbar bleibt. Große Flächen haben bewusst keine Schatten, weil die beim Scrollen Rechenzeit kosten.
+Three layers run through all windows: the frame with the light, cards made of slightly translucent frost, and glass bars for the tools. The corner radii match (card 14, class 12, button 10). The editor's code area is opaque so code stays easy to read. Large surfaces deliberately have no shadows, because shadows cost rendering time while scrolling.
 
-### Bewegung
+### Motion
 
-Die Bewegungen kommen aus dem [Animations-Archiv](https://github.com/biolehrer/animation_archive) und seinen Federn aus `motion.ts`. Kommen dauert länger als Gehen:
+The animation curves are ported from the springs in [animation_archive](https://github.com/biolehrer/animation_archive) (`motion.ts`). Entering takes longer than leaving:
 
-| Bewegung | Feder im Archiv | in BlueJ |
+| Motion | Spring | In BlueJ |
 |---|---|---|
-| Hover auf Buttons, Check-Boxen, Tabs (straff) | `SNAPPY` spring(0.3, 0.25) | 340 ms, `cubic-bezier(0.33, 0.47, 0.13, 1)` |
-| Klassen-Karten wachsen, Scrollbars blenden auf (ruhig) | `CALM` spring(0.4, 0) | 460 ms, `cubic-bezier(0.22, 0.18, 0.17, 1)` |
-| zurück in den Ruhezustand (gehen) | `exitEase` 0.4p + 0.6p² | 180 ms, `cubic-bezier(0.33, 0.13, 0.67, 0.47)` |
+| hover on buttons, check boxes, tabs (snappy) | `SNAPPY` spring(0.3, 0.25) | 340 ms, `cubic-bezier(0.33, 0.47, 0.13, 1)` |
+| class cards grow, scrollbars fade in (calm) | `CALM` spring(0.4, 0) | 460 ms, `cubic-bezier(0.22, 0.18, 0.17, 1)` |
+| back to rest (exit) | `exitEase` 0.4p + 0.6p² | 180 ms, `cubic-bezier(0.33, 0.13, 0.67, 0.47)` |
 
-### Klassen-Karten
+### Class cards
 
-| Klassenart | Akzent |
+| Class kind | Accent |
 |---|---|
-| Klasse | Bernstein |
-| abstrakte Klasse | Bernstein, gestrichelter Rand |
-| Interface | Türkis |
-| Enum | Rosé |
-| Test | Grün |
+| class | amber |
+| abstract class | amber, dashed border |
+| interface | teal |
+| enum | rose |
+| unit test | green |
 
-Ausgewählte Karten haben einen schmalen blauen Rand mit leichtem Schein.
+Selected cards get a thin blue border with a soft glow.
 
-Objekte in der Objektleiste und der Objekt-Inspektor sind im Original knallrot gemalt. Das Theme blendet das aus und zeichnet sie im selben Stil wie die Karten, nur kräftiger: rot getönte Fläche, satter roter Rand, Fokus blau.
+In stock BlueJ, objects on the object bench and in the object inspector are painted bright red. The theme hides that and draws them in the same style as the class cards, just stronger: a red-tinted surface, a saturated red border and a blue focus.
 
-### App-Icon
+### App icon
 
-Auf dem Mac ersetzt `install.sh` `BlueJ.app/Contents/Resources/bluej.icns` durch `theme/icon/bluej-dark.icns`, eine Version des BlueJ-Icons auf dunkler Kachel (unter Windows: `bluej-dark.ico` für die Verknüpfungen) mit dezentem blauen und violetten Licht und weicher Innenkante. Der Vogel behält seine Farben, ist auf 78 % verkleinert und hat wie das Notion-Icon einen scharfen weißen Rand (6 px) um die rundum geschlossene schwarze Kontur. Erzeugt wird sie mit `tools/dark_icon.py` aus dem Original-Icon. Das Original wird gesichert, und `uninstall.sh` legt es zurück. Zeigt das Dock nach dem Neustart von BlueJ noch das alte Icon, hilft im Terminal `killall Dock`.
+On macOS, `install.sh` replaces `BlueJ.app/Contents/Resources/bluej.icns` with `theme/icon/bluej-dark.icns`. On Windows, `bluej-dark.ico` is set on the shortcuts. The icon is the BlueJ icon on a dark tile with a subtle blue and violet light and a soft inner edge. The bird keeps its colors, is scaled to 78 % and, like the Notion icon, has a crisp white band (6 px) around a fully closed black outline. It is generated from the original icon by `tools/dark_icon.py`. The original is backed up, and the uninstall script puts it back. If the Dock still shows the old icon after restarting BlueJ, run `killall Dock` in Terminal.
 
-Das Icon stammt aus BlueJ, das unter der GNU GPL steht; die dunkle Version ist eine Bearbeitung davon.
+The icon comes from BlueJ, which is licensed under the GNU GPL; the dark version is a modification of it.
 
-### Konsole
+### Terminal
 
-BlueJ legt hinter jede Methodenausgabe in der Konsole einen Kasten ("Terminal execution scopes"), im Original fest weiß. Das Theme behält BlueJs Form (runde Ecken, Abstand zwischen den Aufrufen) und färbt die Kästen nur dezent blau ein, Fehlerausgaben rot. Der Text hat Abstand zum Kastenrand und zum Fensterrand. Abschalten lassen sich die Kästen unter *Einstellungen → Benutzeroberfläche → "Show Terminal execution scopes"*.
+BlueJ draws a box behind each method's output in the terminal ("terminal execution scopes"), fixed white in the original. The theme keeps BlueJ's shape (rounded corners, gap between calls) and only tints the boxes a subtle blue, error output red. The text has some room to the box edge and the window edge. You can turn the boxes off under *Preferences → Interface → "Show Terminal execution scopes"*.
 
-### Grenzen
+### Limitations
 
-- **Kein echtes Weichzeichnen:** JavaFX kennt kein `backdrop-filter`, das Glas ist vorgetäuscht.
-- **Keine Federn:** JavaFX 23 (in BlueJ 6) erlaubt in `cubic-bezier` nur Werte von 0 bis 1. Die Kurven federn deshalb nicht über, und Hintergründe wechseln ohne Überblenden.
-- **Fest im Code:** Einige Dinge zeichnet BlueJ fest im Code, etwa die Schraffur auf den Klassen und die Pfeile im Diagramm (die werden per Effekt hellgrau eingefärbt).
-- **Kein Projekt-Hinweis:** Der Hinweis "Benutzen Sie das Projektmenü …" ist ausgeblendet, weil er durch den Frost durchscheinen würde.
-- **Kein Stride:** Der Stride-Editor (BlueJs Blockeditor) ist nicht angepasst.
-- **Fenstertitel:** Die grauen Titelleisten zeichnet macOS, nicht BlueJ. Per CSS sind sie nicht erreichbar.
+- **No real blur:** JavaFX has no `backdrop-filter`, so the glass is simulated.
+- **No overshoot:** JavaFX 23 (used by BlueJ 6) only allows values from 0 to 1 in `cubic-bezier`. The curves therefore don't overshoot, and backgrounds change without cross-fading.
+- **Hard-coded drawing:** BlueJ draws some things directly in code, such as the hatching on uncompiled classes and the arrows in the diagram (those are tinted light gray with an effect).
+- **No project hint:** the "use the Project menu …" hint is hidden, because it would show through the frosted card.
+- **No Stride:** the Stride editor (BlueJ's frame-based editor) is not themed.
+- **Window title bars:** the gray title bars are drawn by the operating system, not by BlueJ, and can't be styled with CSS.
 
-## Anpassen
+## Customizing
 
-- Syntax- und Scope-Farben, Editor-Leiste, Tabs: `theme/editor.css`
-- Klassendiagramm, Karten, Werkzeugspalte: `theme/app/pkgmgrframe.css`
-- Buttons, Menüs, Tooltips, Animationen: `theme/glass-motion.css`
-- Grundfarben: `theme/base.css`
-- Glas-Werte: `tools/glass.py`
+- Syntax and scope colors, editor toolbar, tabs: `theme/editor.css`
+- Class diagram, cards, tool column: `theme/app/pkgmgrframe.css`
+- Buttons, menus, tooltips, animations: `theme/glass-motion.css`
+- Base colors: `theme/base.css`
+- Glass values: `tools/glass.py`
 
-Vor dem Installieren eigener Änderungen prüft `python3 tools/check_css.py` die Theme-Dateien auf Fehler, die BlueJ sonst still ignorieren würde. Danach `./install.sh` erneut ausführen.
+Before installing your own changes, run `python3 tools/check_css.py`. It checks the theme files for mistakes that BlueJ would otherwise silently ignore. Then run the install script again.

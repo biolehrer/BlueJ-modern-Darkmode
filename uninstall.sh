@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# BlueJ Dark Modern - stellt den Originalzustand wieder her.
+# BlueJ Dark Modern - restores the original state.
 set -euo pipefail
 
 APP="${BLUEJ_APP:-/Applications/BlueJ.app}"
@@ -11,15 +11,15 @@ say() { printf '\033[1;34m==>\033[0m %s\n' "$*"; }
 
 if [[ -d "$STATE/original-stylesheets" && -d "$SS" ]]; then
   cp -R "$STATE/original-stylesheets/." "$SS/"
-  say "Original-Stylesheets in BlueJ.app wiederhergestellt."
+  say "Restored original stylesheets in BlueJ.app."
 fi
 
 if [[ -f "$STATE/java-colors.user-backup.css" ]]; then
   cp "$STATE/java-colors.user-backup.css" "$USERDIR/java-colors.css"
-  say "Deine frühere java-colors.css wiederhergestellt."
+  say "Restored your previous java-colors.css."
 elif [[ -f "$USERDIR/java-colors.css" ]] && grep -q "BlueJ Dark Modern" "$USERDIR/java-colors.css"; then
   rm "$USERDIR/java-colors.css"
-  say "Editor-Theme entfernt."
+  say "Removed editor theme."
 fi
 
 PROPS="$USERDIR/bluej.properties"
@@ -28,19 +28,19 @@ if [[ -f "$STATE/showScopes-old" && -f "$PROPS" ]]; then
   cat "$STATE/showScopes-old" >> "$PROPS.tmp"
   mv "$PROPS.tmp" "$PROPS"
   rm -f "$STATE/showScopes-old"
-  say "Konsolen-Einstellung zurückgesetzt."
+  say "Reset terminal setting."
 fi
 
 if [[ -d "$STATE/original-german" && -d "$APP/Contents/Java/german" ]]; then
   cp -R "$STATE/original-german/." "$APP/Contents/Java/german/"
   rm -rf "$STATE/original-german"
-  say "Originale deutsche Texte wiederhergestellt."
+  say "Restored original German labels."
 fi
 
 if [[ -f "$STATE/original-icon/bluej.icns" && -d "$APP/Contents/Resources" ]]; then
   cp "$STATE/original-icon/bluej.icns" "$APP/Contents/Resources/bluej.icns"
   touch "$APP"
-  say "Original-App-Icon wiederhergestellt."
+  say "Restored original app icon."
 fi
 
-say "Fertig. BlueJ neu starten."
+say "Done. Restart BlueJ."

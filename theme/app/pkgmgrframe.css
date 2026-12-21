@@ -1,5 +1,5 @@
 /* ==========================================================================
-   BlueJ Dark Modern - Hauptfenster (Klassendiagramm, Objektleiste, Codepad)
+   BlueJ Dark Modern - main window (class diagram, object bench, codepad)
    ========================================================================== */
 
 .root {
@@ -21,23 +21,23 @@
 .pmf-central-pane > .scroll-pane, .pmf-central-pane > .scroll-pane > .viewport { -fx-background-radius: 8px; }
 .pmf-empty-project-msg, .pmf-no-classes-msg { -fx-text-fill: #6e7681; }
 
-/* Linke Werkzeugleiste */
+/* Left tool bar */
 .pmf-tools-test > .title > .text, .pmf-tools-team > .title > .text { -fx-fill: #8b949e; }
 .pmf-triangle-foldout-wrapper:bj-hover-long { -fx-background-color: #161b22; }
 .triangle-arrow       { -fx-fill: #6e7681; }
 .triangle-arrow:hover { -fx-fill: #c9d1d9; }
-/* Pfeil-Symbol im "Vererbung"-Button ist im Code schwarz gesetzt: */
+/* The arrow icon on the inheritance button is set to black in code: */
 .pmf-tools-top SVGPath { -fx-stroke: #e6edf3; }
 .machine-icon-bar-holder { -fx-border-color: #30363d; }
 .machine-icon-bar:bj-active { -fx-stroke: #30363d; -fx-fill: #2f81f7; }
 .reset-vm-button-arrow { -fx-stroke: #8b949e; }
 
-/* --- Klassendiagramm --------------------------------------------------- */
+/* --- Class diagram ----------------------------------------------------- */
 .class-diagram, .package-target-preview { -fx-background-radius: 8px; }
 .class-diagram:bj-drawing-extends { -fx-background-color: #161b22; }
 
-/* Die Abhängigkeitspfeile malt BlueJ fest in Schwarz auf eine Canvas.
-   Dieser Effekt färbt die schwarzen Linien hellgrau ein. */
+/* BlueJ paints the dependency arrows in fixed black onto a canvas.
+   This effect tints the black lines light gray. */
 .class-diagram > ResizableCanvas {
     -fx-effect: innershadow(gaussian, #8b949e, 3, 1.0, 0, 0);
 }
@@ -68,7 +68,7 @@
 .class-target:bj-unittest .class-target-name { -fx-border-color: rgba(63, 185, 80, 0.45); }
 .class-target-name, .package-target-name, .class-target-extra { -fx-text-fill: #e6edf3; }
 
-/* Schraffur "nicht übersetzt" (im Code fest braun/rot) etwas zurücknehmen */
+/* Tone down the "not compiled" hatching (fixed brown/red in code) */
 .class-target ResizableCanvas { -fx-opacity: 0.55; }
 
 .class-action-inbuilt > .label, .object-action-inbuilt > .label { -fx-text-fill: #ff7b72; }
@@ -76,7 +76,7 @@
 .package-target-preview { -fx-border-color: #484f58; }
 .pmf-create-extends-tip { -fx-background-color: #1f6feb; -fx-text-fill: #ffffff; }
 
-/* --- Objektleiste ------------------------------------------------------ */
+/* --- Object bench ------------------------------------------------------ */
 .object-bench.scroll-pane { -fx-border-color: #30363d; -fx-border-radius: 8px; -fx-background-radius: 8px; }
 .object-bench > .viewport, .object-bench-panel { -fx-background-color: object-bench; -fx-background-radius: 8px; }
 .object-debug-highlight { -fx-stroke: #3fb950; }
@@ -94,26 +94,26 @@
 .codepad .text-field:focused { -fx-background-color: #2f81f7, codepad-input; }
 .codepad-add-object-arrow { -fx-stroke: rgba(248, 81, 73, 0.8); }
 
-/* Statusleiste */
+/* Status bar */
 .test-status-message { -fx-text-fill: #8b949e; }
 
 /* ==========================================================================
-   Glas & Bewegung im Hauptfenster (siehe theme/glass-motion.css)
+   Glass and motion in the main window (see theme/glass-motion.css)
    ========================================================================== */
 
-/* Flächen: rundere Ecken */
+/* Surfaces: rounder corners */
 .pmf-central-pane, .object-bench.scroll-pane, .codepad { -fx-border-radius: 12px; }
 .pmf-central-pane > .scroll-pane, .pmf-central-pane > .scroll-pane > .viewport,
 .class-diagram, .object-bench > .viewport, .object-bench-panel { -fx-background-radius: 12px; }
 
-/* Klassen-Karten -------------------------------------------------------------
-   Klar und flach: ruhige, ganz leicht getönte Fläche, scharfer Rand in der
-   Akzentfarbe, feine Trennlinie unter dem Namen. Keine Verläufe (die ließen
-   die Karten beschlagen wirken). Akzent je Klassenart (BlueJ setzt
+/* Class cards ----------------------------------------------------------------
+   Clean and flat: a calm, very slightly tinted surface, a crisp border in the
+   accent color and a thin divider under the name. No gradients (they made
+   the cards look fogged up). Accent per class kind (BlueJ sets
    :bj-abstract, :bj-interface, :bj-enum, :bj-unittest):
-     Klasse Bernstein, abstrakt Bernstein gestrichelt, Interface Türkis,
-     Enum Rosé, Test Grün.
-   Beim Hover wächst die Karte ruhig (CALM) und wird minimal heller. */
+     class amber, abstract amber dashed, interface teal,
+     enum rose, unit test green.
+   On hover the card grows calmly (CALM) and gets slightly lighter. */
 .class-target, .package-target, .css-target, .text-target, .externalfile-target {
     -fx-border-radius: 12px;
     -fx-background-radius: 12px;
@@ -175,10 +175,10 @@
 .class-target:bj-unittest > VBox { -fx-border-color: transparent transparent rgba(63,185,80,0.25) transparent; }
 .class-target:bj-abstract, .class-target:bj-abstract:hover { -fx-border-style: segments(5, 3); }
 
-/* Kopf: Stereotyp klein und gedämpft, Name hell */
-/* Kein Innenabstand im Kopf: sonst wird der Inhalt höher als die Größe, die
-   BlueJ für die Karte gespeichert hat, die Karte wächst nach unten und die
-   Pfeilspitzen (an der gespeicherten Kante) landen in der Karte. */
+/* Header: stereotype small and muted, name bright */
+/* No padding in the header: otherwise the content gets taller than the size
+   BlueJ stored for the card, the card grows downwards and the arrowheads
+   (drawn at the stored edge) end up inside the card. */
 .class-target > VBox {
     -fx-background-color: transparent;
     -fx-border-width: 0 0 1 0;
@@ -191,13 +191,13 @@
 }
 .class-target-extra { -fx-text-fill: #8b949e; -fx-font-size: 0.85em; }
 
-/* Schraffur und Symbole in der Fläche dämpfen */
+/* Tone down hatching and icons on the card body */
 .class-target > StackPane { -fx-opacity: 0.38; }
 
-/* Pakete */
+/* Packages */
 .package-target { -fx-background-color: #1f1830; -fx-border-color: rgba(163,113,247,0.62); }
 
-/* Ausgewählt: schmaler blauer Rand mit leichtem Schein (BlueJ setzt sonst 3 px) */
+/* Selected: thin blue border with a soft glow (BlueJ uses 3 px otherwise) */
 .class-target:bj-selected, .class-target:bj-unittest:bj-selected, .class-target:bj-abstract:bj-selected,
 .class-target:bj-interface:bj-selected, .class-target:bj-enum:bj-selected, .package-target:bj-selected,
 .css-target:bj-selected, .text-target:bj-selected, .externalfile-target:bj-selected {
@@ -208,12 +208,12 @@
     -fx-effect: dropshadow(gaussian, rgba(47,129,247,0.35), 14, 0.05, 0, 0);
 }
 
-/* Objekte in der Objektleiste ------------------------------------------------
-   BlueJ malt sie fest knallrot (rgb 227,71,71) auf eine eigene Zeichenfläche
-   (ObjectBackground). Die wird ausgeblendet, das Objekt wird hier neu
-   gezeichnet, passend zu den Klassen-Karten: dunkle Fläche, Rand in kräftigem
-   Rot (Exemplare heben sich deutlicher ab als Klassen), Fokus blau.
-   Die Zeichenfläche sitzt 5 px innen (Padding), daher die Insets. */
+/* Objects on the object bench ------------------------------------------------
+   BlueJ paints them in fixed bright red (rgb 227,71,71) on their own canvas
+   (ObjectBackground). That canvas is hidden and the object is redrawn here
+   to match the class cards: dark surface, strong red border (instances stand
+   out more than classes), blue focus.
+   The canvas sits 5 px inside (padding), hence the insets. */
 .object-wrapper ObjectBackground { -fx-opacity: 0; }
 .object-wrapper {
     -fx-background-color: #482326;
@@ -238,11 +238,11 @@
 .object-wrapper-text { -fx-text-fill: #f0f6fc; }
 
 /* ==========================================================================
-   Hauptfenster aus einem Guss
-   Drei Ebenen: Rahmen #010409 -> Karten #0d1117 (Diagramm, Objektleiste,
-   Codepad) -> Glasleisten (Werkzeuge). Gleiche Rundungen (Karte 14,
-   Klasse 12, Button 10), gleiche Abstände, Glaskante statt harter Rahmen.
-   Keine Schatten auf großen Flächen, die kosten beim Zeichnen Zeit.
+   Main window as one piece
+   Three layers: frame #010409 -> cards #0d1117 (diagram, object bench,
+   codepad) -> glass bars (tools). Matching radii (card 14, class 12,
+   button 10), matching spacing, glass edges instead of hard borders.
+   No shadows on large surfaces, they cost rendering time.
    ========================================================================== */
 .pmf-root {
     -fx-background-color:
@@ -253,7 +253,7 @@
 .split-pane { -fx-background-color: transparent; }
 .split-pane > .split-pane-divider { -fx-background-color: transparent; -fx-padding: 0 4 0 4; }
 
-/* Karten aus Frost: leicht durchsichtig, das Fensterlicht scheint durch */
+/* Frosted cards: slightly translucent, the window light shows through */
 .root {
     class-diagram: transparent;
     object-bench:  transparent;
@@ -275,7 +275,7 @@
 .class-diagram, .object-bench > .viewport, .object-bench-panel,
 .codepad-history { -fx-background-radius: 13px; }
 
-/* Werkzeugspalte und Test-Bereich als Glasleisten */
+/* Tool column and test area as glass bars */
 .pmf-tools-top, .pmf-tools-test-items {
     -fx-background-color:
         radial-gradient(center 50% 45%, radius 75%, rgba(16,21,28,0.50) 0%, rgba(16,21,28,0.50) 50%, rgba(70,84,108,0.40) 100%),
@@ -295,7 +295,7 @@
 }
 .pmf-tools { -fx-padding: 0 12px 8px 0; -fx-spacing: 10px; }
 
-/* Codepad: Eingabe verschmilzt mit der Karte, nur eine feine Linie trennt */
+/* Codepad: the input blends into the card, separated by a thin line */
 .codepad .text-field, .codepad .text-field:focused {
     -fx-background-color: rgba(255,255,255,0.08), rgba(10,14,19,0.45);
     -fx-background-insets: 0, 1 0 0 0;
@@ -304,12 +304,12 @@
 }
 .codepad-history:focused { -fx-background-color: transparent; }
 
-/* Hinweis "Benutzen Sie das Projektmenü ..." liegt immer hinter dem Diagramm
-   und scheint durch den Frost durch -> ausblenden. */
+/* The "use the Project menu ..." hint always sits behind the diagram
+   and would show through the frost, so it is hidden. */
 .pmf-empty-project-msg { -fx-opacity: 0; }
 
-/* README-Symbol im Diagramm: BlueJ zeigt ein weißes Papier-Bild. Gedämpft,
-   damit es nicht heller leuchtet als alles andere; beim Hover deutlicher. */
+/* README icon in the diagram: BlueJ shows a white paper image. Dimmed so it
+   is not brighter than everything else; clearer on hover. */
 .readme-target ImageView {
     -fx-opacity: 0.55;
     transition: -fx-opacity 180ms cubic-bezier(0.33, 0.13, 0.67, 0.47);

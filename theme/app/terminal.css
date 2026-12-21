@@ -1,5 +1,5 @@
 /* ==========================================================================
-   BlueJ Dark Modern - Terminal
+   BlueJ Dark Modern - terminal
    ========================================================================== */
 .terminal, .terminal-error, .terminal-output { -fx-background-color: #0d1117; }
 .terminal-output { -fx-fill: #e6edf3; }
@@ -11,23 +11,22 @@
 .terminal-stack-foreign { -fx-fill: #6e7681; }
 .terminal-input-field   { -fx-prompt-text-fill: #6e7681; }
 
-/* Abstand zum Fensterrand: die Fläche um den Text hat dieselbe Farbe wie der
-   Text-Hintergrund, so sitzt der Text mit Luft im Fenster. */
+/* Spacing to the window edge: the area around the text has the same color
+   as the text background, so the text has room to breathe. */
 .terminal-split {
     -fx-background-color: #0d1117;
     -fx-padding: 10 12 6 12;
 }
 .terminal-split > .split-pane-divider { -fx-background-color: rgba(255,255,255,0.06); -fx-padding: 0 0 1 0; }
 
-/* Innenabstand: Textzeilen sind TextFlows und nehmen Padding an. Die Kästen
-   liegen unabhängig davon ab dem Zeilenanfang, der Text rückt 10 px ein. */
+/* Padding: text lines are TextFlows and accept padding. The boxes still
+   start at the line start, the text is indented by 10 px. */
 .terminal-output .text-line, .terminal-error .text-line { -fx-padding: 0 10 0 10; }
 
-/* Ausführungs-Kästen ("Terminal execution scopes"): BlueJ zeichnet sie je
-   Zeile fest weiß mit grauem Rand, runden Ecken an der ersten und letzten
-   Zeile eines Abschnitts und Abstand zwischen den Abschnitten. Diese Form
-   bleibt erhalten: Ein Innenschatten mit voller Deckung färbt den Kasten
-   komplett ein, die Deckkraft macht ihn dezent. Kein Balken links. */
+/* Terminal execution scopes: BlueJ draws them per line in fixed white with a
+   gray border, rounded corners on the first and last line of a section and a
+   gap between sections. That shape is kept: an inner shadow with full choke
+   tints the whole box, and opacity makes it subtle. No bar on the left. */
 .terminal-output BackgroundItem {
     -fx-effect: innershadow(gaussian, #4c8dff, 60, 1.0, 0, 0);
     -fx-opacity: 0.13;

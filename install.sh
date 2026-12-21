@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# BlueJ Dark Modern - Installer für macOS
+# BlueJ Dark Modern - installer for macOS
 #
-#   ./install.sh                 komplettes Theme (Editor + Hauptfenster + Terminal ...)
-#   ./install.sh --editor-only   nur Editor & Dialoge, BlueJ.app bleibt unverändert
-#   ./install.sh --kompilieren   zusätzlich "Übersetzen" -> "Kompilieren" in der
-#                                deutschen Oberfläche
-#   ./install.sh --resign        wie oben + BlueJ.app lokal neu signieren
-#                                (nur nötig, wenn macOS meldet "BlueJ ist beschädigt")
-#   BLUEJ_APP=/pfad/BlueJ.app ./install.sh   falls BlueJ woanders liegt
+#   ./install.sh                 full theme (editor, main window, terminal, ...)
+#   ./install.sh --editor-only   editor and dialogs only, BlueJ.app stays untouched
+#   ./install.sh --kompilieren   German UI only: also rename "Übersetzen" to
+#                                "Kompilieren"
+#   ./install.sh --resign        as above, then re-sign BlueJ.app locally
+#                                (only needed if macOS says "BlueJ is damaged")
+#   BLUEJ_APP=/path/BlueJ.app ./install.sh   if BlueJ is installed elsewhere
 set -euo pipefail
 
 MARKER="BlueJ Dark Modern"
@@ -23,7 +23,7 @@ for a in "$@"; do
     --editor-only) EDITOR_ONLY=1 ;;
     --resign) RESIGN=1 ;;
     --kompilieren) KOMPILIEREN=1 ;;
-    *) echo "Unbekannte Option: $a"; exit 1 ;;
+    *) echo "Unknown option: $a"; exit 1 ;;
   esac
 done
 
@@ -31,69 +31,68 @@ say()  { printf '\033[1;34m==>\033[0m %s\n' "$*"; }
 warn() { printf '\033[1;33m!!\033[0m  %s\n' "$*"; }
 
 if pgrep -f "BlueJ.app/Contents" >/dev/null 2>&1; then
-  warn "BlueJ läuft gerade. Bitte erst beenden (Cmd+Q), dann nochmal starten."
+  warn "BlueJ is running. Quit it first (Cmd+Q), then run this again."
   exit 1
 fi
 
 mkdir -p "$STATE" "$USERDIR"
 
 # ---------------------------------------------------------------- Editor ---
-# BlueJ lädt ~/Library/Preferences/org.bluej/java-colors.css als letzte
-# Datei in Editor und Dialogen -> braucht keine Änderung an BlueJ.app.
+# BlueJ loads ~/Library/Preferences/org.bluej/java-colors.css last in the
+# editor and dialogs, so this needs no change to BlueJ.app.
 USERCSS="$USERDIR/java-colors.css"
 if [[ -f "$USERCSS" ]] && ! grep -q "$MARKER" "$USERCSS"; then
   cp "$USERCSS" "$STATE/java-colors.user-backup.css"
-  say "Deine bisherige java-colors.css gesichert."
+  say "Backed up your existing java-colors.css."
 fi
 cat "$THEME/base.css" "$THEME/glass-motion.css" "$THEME/editor.css" "$THEME/app/misc.css" > "$USERCSS"
-say "Editor-Theme installiert."
+say "Editor theme installed."
 
-# ---------------------------------------------------- Konsolen-Kästen ------
-# Die Ausführungs-Kästen in der Konsole bleiben an; terminal.css macht sie
-# fast durchsichtig. Eine ältere Version dieses Scripts hat sie abgeschaltet:
-# das hier wieder rückgängig machen.
+# ------------------------------------------------- terminal scope boxes ---
+# The execution scope boxes in the terminal stay on; terminal.css tints them.
+# An older version of this script turned them off: undo that here.
 PROPS="$USERDIR/bluej.properties"
 if [[ -f "$STATE/showScopes-old" && -f "$PROPS" ]]; then
   grep -v '^bluej.terminal.showScopes=' "$PROPS" > "$PROPS.tmp" || true
   cat "$STATE/showScopes-old" >> "$PROPS.tmp"
   mv "$PROPS.tmp" "$PROPS"
   rm -f "$STATE/showScopes-old"
-  say "Ausführungs-Kästen in der Konsole wieder eingeschaltet."
+  say "Terminal execution scopes turned back on."
 fi
 
 if [[ $EDITOR_ONLY == 1 ]]; then
-  say "Fertig (nur Editor). BlueJ starten und eine Klasse öffnen."
+  say "Done (editor only). Start BlueJ and open a class."
   exit 0
 fi
 
-# ------------------------------------------------------------ Hauptfenster -
+# ------------------------------------------------------------ main window -
 SS="$APP/Contents/Java/stylesheets"
 if [[ ! -f "$SS/pkgmgrframe.css" ]]; then
-  warn "BlueJ nicht gefunden unter $APP"
-  warn "Starte so: BLUEJ_APP=\"/pfad/zu/BlueJ.app\" ./install.sh"
+  warn "BlueJ not found at $APP"
+  warn "Run it like this: BLUEJ_APP=\"/path/to/BlueJ.app\" ./install.sh"
   exit 1
 fi
 
 BACKUP="$STATE/original-stylesheets"
 if grep -q "$MARKER" "$SS/pkgmgrframe.css" 2>/dev/null; then
-  # schon installiert -> vom Backup aus neu aufbauen
-  [[ -d "$BACKUP" ]] || { warn "Theme ist drin, aber kein Backup gefunden. Abbruch."; exit 1; }
+  # already installed: rebuild from the backup
+  [[ -d "$BACKUP" ]] || { warn "Theme is installed but no backup was found. Aborting."; exit 1; }
 else
-  # frisch (oder BlueJ wurde aktualisiert) -> aktuelles Original sichern
+  # fresh install (or BlueJ was updated): back up the current originals
   rm -rf "$BACKUP"; cp -R "$SS" "$BACKUP"
-  say "Original-Stylesheets gesichert nach $BACKUP"
+  say "Backed up original stylesheets to $BACKUP"
 fi
 
 if ! touch "$SS/.dm-write-test" 2>/dev/null; then
-  warn "macOS erlaubt dem Terminal nicht, BlueJ.app zu verändern."
-  warn "Systemeinstellungen > Datenschutz & Sicherheit > App-Verwaltung > Terminal einschalten,"
-  warn "Terminal neu starten und ./install.sh nochmal ausführen."
-  warn "(Der Editor ist trotzdem schon dunkel.)"
+  warn "macOS does not allow Terminal to modify BlueJ.app."
+  warn "Turn on Terminal in System Settings > Privacy & Security > App Management,"
+  warn "restart Terminal and run ./install.sh again."
+  warn "(The editor theme is already installed.)"
   exit 1
 fi
 rm -f "$SS/.dm-write-test"
 
-patch_file() {  # $1 = Datei in stylesheets, Rest = anzuhängende Theme-Dateien
+patch_file() {  # $1 = file in stylesheets, rest = theme files to append
   local target="$1"; shift
   [[ -f "$BACKUP/$target" ]] || return 0
   { cat "$BACKUP/$target"; printf '\n\n/* ===== %s ===== */\n' "$MARKER"; cat "$@"; } > "$SS/$target"
@@ -104,9 +103,9 @@ patch_file inspectors.css  "$THEME/base.css" "$THEME/glass-motion.css" "$THEME/a
 patch_file tests.css       "$THEME/base.css" "$THEME/glass-motion.css" "$THEME/app/misc.css"
 patch_file debugger.css    "$THEME/base.css" "$THEME/glass-motion.css" "$THEME/app/misc.css"
 patch_file dialogs.css     "$THEME/base.css" "$THEME/glass-motion.css" "$THEME/app/misc.css"
-say "Hauptfenster, Terminal, Inspektor, Tests, Debugger und Dialoge installiert."
+say "Main window, terminal, inspector, tests, debugger and dialogs themed."
 
-# ------------------------------------------------ Übersetzen -> Kompilieren -
+# ------------------------------- German UI: Übersetzen -> Kompilieren ---
 LANGDIR="$APP/Contents/Java/german"
 LANGBACKUP="$STATE/original-german"
 LANGFILES="labels dialogues moe.help"
@@ -125,16 +124,16 @@ if [[ $KOMPILIEREN == 1 && -d "$LANGDIR" ]]; then
         -e 's/\\u00fcbersetzt/kompiliert/g' \
         "$LANGBACKUP/$f" > "$LANGDIR/$f"
   done
-  say "\"Übersetzen\" heißt jetzt \"Kompilieren\"."
+  say "German UI: \"Übersetzen\" is now \"Kompilieren\"."
 elif [[ $KOMPILIEREN == 0 && -d "$LANGBACKUP" && -d "$LANGDIR" ]]; then
   cp -R "$LANGBACKUP/." "$LANGDIR/"
   rm -rf "$LANGBACKUP"
-  say "Originale deutsche Texte wiederhergestellt (für Kompilieren: --kompilieren)."
+  say "Restored original German labels (use --kompilieren to rename again)."
 fi
 
-# ------------------------------------------------------------- App-Icon ----
-# Dunkle Version des BlueJ-Icons (theme/icon/bluej-dark.icns, erzeugt mit
-# tools/dark_icon.py aus dem Original: nur der hellgraue Hintergrund ist dunkel).
+# ------------------------------------------------------------- app icon ----
+# Dark version of the BlueJ icon (theme/icon/bluej-dark.icns, generated from
+# the original with tools/dark_icon.py).
 ICON="$APP/Contents/Resources/bluej.icns"
 if [[ -f "$THEME/icon/bluej-dark.icns" && -f "$ICON" ]]; then
   if [[ ! -f "$STATE/original-icon/bluej.icns" ]]; then
@@ -142,16 +141,16 @@ if [[ -f "$THEME/icon/bluej-dark.icns" && -f "$ICON" ]]; then
   fi
   cp "$THEME/icon/bluej-dark.icns" "$ICON"
   touch "$APP"
-  say "Dunkles App-Icon gesetzt (Dock aktualisiert sich nach dem Neustart von BlueJ)."
+  say "Dark app icon set (the Dock updates after BlueJ restarts)."
 fi
 
 if [[ $RESIGN == 1 ]]; then
-  say "Signiere BlueJ.app lokal neu (ad-hoc) ..."
+  say "Re-signing BlueJ.app locally (ad-hoc) ..."
   xattr -cr "$APP"
   codesign --force --deep --sign - "$APP"
-  say "Neu signiert."
+  say "Re-signed."
 fi
 
-say "Fertig. BlueJ starten."
-echo "    Meldet macOS 'BlueJ ist beschädigt': ./install.sh --resign"
-echo "    Zurück zum Original:                 ./uninstall.sh"
+say "Done. Start BlueJ."
+echo "    If macOS says 'BlueJ is damaged': ./install.sh --resign"
+echo "    Restore the original look:        ./uninstall.sh"

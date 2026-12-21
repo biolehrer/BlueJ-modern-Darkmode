@@ -1,17 +1,17 @@
-﻿# BlueJ Dark Modern - Installer für Windows (PowerShell 5.1 oder neuer)
+﻿# BlueJ Dark Modern - installer for Windows (PowerShell 5.1 or newer)
 #
-#   Doppelklick auf install.cmd            komplettes Theme
-#   install.cmd -Kompilieren               zusätzlich "Übersetzen" -> "Kompilieren"
-#   install.cmd -EditorOnly                nur Editor & Dialoge, BlueJ-Ordner bleibt unverändert
-#   install.cmd -BlueJPath "D:\Apps\BlueJ" falls BlueJ woanders installiert ist
+#   double-click install.cmd               full theme
+#   install.cmd -Kompilieren               German UI only: rename "Übersetzen" to "Kompilieren"
+#   install.cmd -EditorOnly                editor and dialogs only, BlueJ folder stays untouched
+#   install.cmd -BlueJPath "D:\Apps\BlueJ" if BlueJ is installed elsewhere
 #
-# Das Script fordert selbst Administratorrechte an, weil BlueJ normalerweise
-# unter C:\Program Files liegt.
+# The script asks for administrator rights itself, because BlueJ usually
+# lives in C:\Program Files.
 param(
     [switch]$Kompilieren,
     [switch]$EditorOnly,
     [string]$BlueJPath = "",
-    [string]$UserHome = $env:USERPROFILE   # nur zum Testen anders setzen
+    [string]$UserHome = $env:USERPROFILE   # only change for testing
 )
 $ErrorActionPreference = "Stop"
 $Marker = "BlueJ Dark Modern"
@@ -19,7 +19,7 @@ $Here   = Split-Path -Parent $MyInvocation.MyCommand.Path
 $Theme  = Join-Path $Here "theme"
 $UserDir = Join-Path $UserHome "bluej"
 $State   = Join-Path $UserHome ".bluej-dark-modern"
-$Utf8    = New-Object System.Text.UTF8Encoding $false   # UTF-8 ohne BOM
+$Utf8    = New-Object System.Text.UTF8Encoding $false   # UTF-8 without BOM
 $Latin1  = [System.Text.Encoding]::GetEncoding("ISO-8859-1")
 
 function Say($t)  { Write-Host "==> $t" -ForegroundColor Cyan }
@@ -28,7 +28,7 @@ function ReadText($p)  { [System.IO.File]::ReadAllText($p, $Utf8) }
 function WriteText($p, $t) { [System.IO.File]::WriteAllText($p, $t, $Utf8) }
 function Concat([string[]]$files) { ($files | ForEach-Object { ReadText $_ }) -join "" }
 
-# --- BlueJ finden ---------------------------------------------------------
+# --- find BlueJ -----------------------------------------------------------
 if (-not $BlueJPath) {
     $cands = @()
     if ($env:ProgramFiles)        { $cands += (Join-Path $env:ProgramFiles "BlueJ") }
@@ -39,23 +39,23 @@ if (-not $BlueJPath) {
 }
 $Lib = if ($BlueJPath) { Join-Path $BlueJPath "lib" } else { "" }
 
-# --- läuft BlueJ? -----------------------------------------------------------
+# --- is BlueJ running? -----------------------------------------------------
 $running = Get-CimInstance Win32_Process -ErrorAction SilentlyContinue |
     Where-Object { $_.Name -match '^(bluej|javaw?)\.exe$' -and $_.CommandLine -match 'bluej' }
-if ($running) { Warn "BlueJ läuft gerade. Bitte erst beenden, dann nochmal starten."; exit 1 }
+if ($running) { Warn "BlueJ is running. Quit it first, then run this again."; exit 1 }
 
 New-Item -ItemType Directory -Force -Path $State, $UserDir | Out-Null
 
-# --- Editor: %USERPROFILE%\bluej\java-colors.css (braucht keine Adminrechte) -
+# --- editor: %USERPROFILE%\bluej\java-colors.css (no admin rights needed) ---
 $UserCss = Join-Path $UserDir "java-colors.css"
 if ((Test-Path $UserCss) -and -not ((ReadText $UserCss).Contains($Marker))) {
     Copy-Item $UserCss (Join-Path $State "java-colors.user-backup.css") -Force
-    Say "Deine bisherige java-colors.css gesichert."
+    Say "Backed up your existing java-colors.css."
 }
 WriteText $UserCss (Concat @("$Theme\base.css", "$Theme\glass-motion.css", "$Theme\editor.css", "$Theme\app\misc.css"))
-Say "Editor-Theme installiert."
+Say "Editor theme installed."
 
-# --- Konsolen-Kästen: frühere Version hat sie abgeschaltet -> zurück --------
+# --- terminal scope boxes: an older version turned them off, undo that ----
 $Props = Join-Path $UserDir "bluej.properties"
 $Old   = Join-Path $State "showScopes-old"
 if ((Test-Path $Old) -and (Test-Path $Props)) {
@@ -63,24 +63,24 @@ if ((Test-Path $Old) -and (Test-Path $Props)) {
     $lines += @(Get-Content $Old)
     [System.IO.File]::WriteAllLines($Props, [string[]]$lines, $Latin1)
     Remove-Item $Old -Force
-    Say "Ausführungs-Kästen in der Konsole wieder eingeschaltet."
+    Say "Terminal execution scopes turned back on."
 }
 
-if ($EditorOnly) { Say "Fertig (nur Editor). BlueJ starten und eine Klasse öffnen."; exit 0 }
+if ($EditorOnly) { Say "Done (editor only). Start BlueJ and open a class."; exit 0 }
 
 if (-not $BlueJPath) {
-    Warn "BlueJ nicht gefunden. Starte so:  install.cmd -BlueJPath ""C:\Pfad\zu\BlueJ"""
+    Warn "BlueJ not found. Run it like this:  install.cmd -BlueJPath ""C:\path\to\BlueJ"""
     exit 1
 }
 
-# --- Adminrechte für den BlueJ-Ordner -----------------------------------------
+# --- admin rights for the BlueJ folder ---------------------------------------
 $probe = Join-Path $Lib "stylesheets\.dm-write-test"
 $canWrite = $true
 try { [System.IO.File]::WriteAllText($probe, "x"); Remove-Item $probe -Force } catch { $canWrite = $false }
 if (-not $canWrite) {
     $isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
-    if ($isAdmin) { Warn "Kein Schreibzugriff auf $Lib, auch nicht als Administrator."; exit 1 }
-    Say "Frage nach Administratorrechten für $BlueJPath ..."
+    if ($isAdmin) { Warn "No write access to $Lib, even as administrator."; exit 1 }
+    Say "Asking for administrator rights for $BlueJPath ..."
     $args2 = @("-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "`"$($MyInvocation.MyCommand.Path)`"",
                "-BlueJPath", "`"$BlueJPath`"", "-UserHome", "`"$UserHome`"")
     if ($Kompilieren) { $args2 += "-Kompilieren" }
@@ -88,15 +88,15 @@ if (-not $canWrite) {
     exit $p.ExitCode
 }
 
-# --- Hauptfenster, Konsole, Inspektor, Tests, Debugger, Dialoge -------------
+# --- main window, terminal, inspector, tests, debugger, dialogs -------------
 $SS = Join-Path $Lib "stylesheets"
 $Backup = Join-Path $State "original-stylesheets"
 if ((ReadText (Join-Path $SS "pkgmgrframe.css")).Contains("===== $Marker")) {
-    if (-not (Test-Path $Backup)) { Warn "Theme ist drin, aber kein Backup gefunden. Abbruch."; exit 1 }
+    if (-not (Test-Path $Backup)) { Warn "Theme is installed but no backup was found. Aborting."; exit 1 }
 } else {
     if (Test-Path $Backup) { Remove-Item $Backup -Recurse -Force }
     Copy-Item $SS $Backup -Recurse
-    Say "Original-Stylesheets gesichert nach $Backup"
+    Say "Backed up original stylesheets to $Backup"
 }
 function Patch($target, [string[]]$parts) {
     $orig = Join-Path $Backup $target
@@ -111,9 +111,9 @@ Patch "inspectors.css"  ($common + "$Theme\app\inspectors.css")
 Patch "tests.css"       ($common + "$Theme\app\misc.css")
 Patch "debugger.css"    ($common + "$Theme\app\misc.css")
 Patch "dialogs.css"     ($common + "$Theme\app\misc.css")
-Say "Hauptfenster, Konsole, Inspektor, Tests, Debugger und Dialoge installiert."
+Say "Main window, terminal, inspector, tests, debugger and dialogs themed."
 
-# --- Übersetzen -> Kompilieren ----------------------------------------------
+# --- German UI: Übersetzen -> Kompilieren -----------------------------------
 $LangDir = Join-Path $Lib "german"
 $LangBackup = Join-Path $State "original-german"
 $LangFiles = @("labels", "dialogues", "moe.help")
@@ -125,21 +125,21 @@ if ($Kompilieren -and (Test-Path $LangDir)) {
     foreach ($f in $LangFiles) {
         $s = Join-Path $LangBackup $f
         if (-not (Test-Path $s)) { continue }
-        # Die Dateien enthalten Umlaute als \u00dc usw.; byte-genau lesen und schreiben
+        # The files store umlauts as \u00dc etc.; read and write byte-exact
         $t = [System.IO.File]::ReadAllText($s, $Latin1)
         $t = $t.Replace('\u00dc_bersetzen', '_Kompilieren').Replace('\u00dcbersetzung', 'Kompilierung')
         $t = $t.Replace('\u00fcbersetzung', 'Kompilierung').Replace('\u00dcbersetzen', 'Kompilieren')
         $t = $t.Replace('\u00fcbersetzen', 'kompilieren').Replace('\u00fcbersetzt', 'kompiliert')
         [System.IO.File]::WriteAllText((Join-Path $LangDir $f), $t, $Latin1)
     }
-    Say '"Übersetzen" heißt jetzt "Kompilieren".'
+    Say 'German UI: "Übersetzen" is now "Kompilieren".'
 } elseif (-not $Kompilieren -and (Test-Path $LangBackup) -and (Test-Path $LangDir)) {
     Copy-Item (Join-Path $LangBackup "*") $LangDir -Force
     Remove-Item $LangBackup -Recurse -Force
-    Say "Originale deutsche Texte wiederhergestellt (für Kompilieren: -Kompilieren)."
+    Say "Restored original German labels (use -Kompilieren to rename again)."
 }
 
-# --- App-Icon: Verknüpfungen (Startmenü, Desktop, Taskleiste) ----------------
+# --- app icon: shortcuts (Start menu, desktop, taskbar) ---------------------
 $Ico = Join-Path $Theme "icon\bluej-dark.ico"
 if (Test-Path $Ico) {
     $IcoDst = Join-Path $State "bluej-dark.ico"
@@ -155,7 +155,7 @@ if (Test-Path $Ico) {
     foreach ($d in $dirs) {
         Get-ChildItem $d -Filter "*.lnk" -Recurse -ErrorAction SilentlyContinue | ForEach-Object {
             $lnk = $shell.CreateShortcut($_.FullName)
-            # Installer-Verknüpfungen zeigen teils nicht direkt auf bluej.exe -> auch nach Namen
+            # some installer shortcuts do not point at bluej.exe directly, so also match by name
             $isBlueJ = ($lnk.TargetPath -match '\\bluej\.exe$') -or ($_.BaseName -match '^BlueJ(\b|$)')
             if ($isBlueJ -and $_.BaseName -notmatch 'Greenfoot') {
                 if ($lnk.IconLocation -notlike "*bluej-dark.ico*") {
@@ -166,8 +166,8 @@ if (Test-Path $Ico) {
             }
         }
     }
-    if ($n -gt 0) { Say "Dunkles Icon für $n BlueJ-Verknüpfung(en) gesetzt." }
+    if ($n -gt 0) { Say "Dark icon set on $n BlueJ shortcut(s)." }
 }
 
-Say "Fertig. BlueJ starten."
-Write-Host "    Zurück zum Original: uninstall.cmd"
+Say "Done. Start BlueJ."
+Write-Host "    Restore the original look: uninstall.cmd"

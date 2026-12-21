@@ -1,24 +1,24 @@
 /* ==========================================================================
-   BlueJ Dark Modern - Glas & Bewegung
+   BlueJ Dark Modern - glass and motion
    --------------------------------------------------------------------------
-   Glas nur auf schwebenden Ebenen: Werkzeugleisten, Menüs, Tooltips.
-   Alles andere ist schlicht und flach, sonst wirkt es wie eine Skin.
-   Glas wirkt nur, wenn etwas durchscheint: Der Fensterhintergrund trägt ein
-   dezentes Farblicht, die Leisten sind durchsichtig. Linse mit hellem Rand,
-   Lichtkante, Farbsäume (Dispersion) und ein weicher Schatten kommen aus
-   tools/glass.py. Echte Weichzeichnung (backdrop-filter) kann JavaFX nicht.
+   Glass only on floating layers: tool bars, menus, tooltips.
+   Everything else is plain and flat, otherwise it looks like a skin.
+   Glass only works when something shows through: the window background
+   carries a subtle colored light and the bars are translucent. Lens with a
+   bright rim, light edge, color fringes (dispersion) and a soft shadow come
+   from tools/glass.py. JavaFX cannot do real blur (backdrop-filter).
 
-   Bewegung: übertragen aus dem Animations-Archiv (Momozì 2, motion.ts).
-   Kommen dauert länger als Gehen: Herein mit Feder, hinaus zügig.
-     ruhig  CALM   spring(0.4, 0)    -> 460 ms  cubic-bezier(0.22, 0.18, 0.17, 1)
-     straff SNAPPY spring(0.3, 0.25) -> 340 ms  cubic-bezier(0.33, 0.47, 0.13, 1)
-     gehen  EXIT   0.4p + 0.6p²      -> 180 ms  cubic-bezier(0.33, 0.13, 0.67, 0.47)
-   JavaFX 23 erlaubt in cubic-bezier nur Werte von 0 bis 1, darum federn die
-   Kurven nicht über. Animiert werden Größe, Verschiebung, Deckkraft und
-   Schriftfarbe; Hintergründe kann JavaFX 23 noch nicht überblenden.
+   Motion: ported from the springs in animation_archive (motion.ts).
+   Entering takes longer than leaving: in with a spring, out quickly.
+     calm   CALM   spring(0.4, 0)    -> 460 ms  cubic-bezier(0.22, 0.18, 0.17, 1)
+     snappy SNAPPY spring(0.3, 0.25) -> 340 ms  cubic-bezier(0.33, 0.47, 0.13, 1)
+     exit   EXIT   0.4p + 0.6p²      -> 180 ms  cubic-bezier(0.33, 0.13, 0.67, 0.47)
+   JavaFX 23 only allows values from 0 to 1 in cubic-bezier, so the curves
+   do not overshoot. Scale, translation, opacity and text color are
+   animated; JavaFX 23 cannot cross-fade backgrounds yet.
    ========================================================================== */
 
-/* --- Buttons: schlicht und flach, heben sich beim Hover ------------------- */
+/* --- Buttons: plain and flat, lift on hover ------------------------------- */
 .button, .toggle-button, .menu-button, .split-menu-button {
     -fx-background-color: #1e242c;
     -fx-background-insets: 0;
@@ -63,7 +63,7 @@
     -fx-effect: null;
 }
 
-/* --- Auswahllisten --------------------------------------------------------- */
+/* --- Combo boxes ----------------------------------------------------------- */
 .combo-box-base, .choice-box {
     -fx-background-color: #1e242c;
     -fx-background-insets: 0;
@@ -72,7 +72,7 @@
 }
 .combo-box-base:hover, .choice-box:hover { -fx-background-color: #272e38; }
 
-/* --- Eingabefelder: eingelassen, Fokus leuchtet dezent --------------------- */
+/* --- Text fields: inset, subtle glow on focus ----------------------------- */
 .text-field, .password-field, .text-area {
     -fx-background-color: rgba(255,255,255,0.07), #0a0e13;
     -fx-background-insets: 0, 1;
@@ -86,7 +86,7 @@
 }
 .text-area .content { -fx-background-radius: 8; }
 
-/* --- Check-/Radiobox ------------------------------------------------------- */
+/* --- Check boxes / radio buttons ------------------------------------------- */
 .check-box > .box { -fx-background-radius: 6, 5; }
 .check-box > .box, .radio-button > .radio {
     transition: -fx-scale-x 180ms cubic-bezier(0.33, 0.13, 0.67, 0.47),
@@ -99,7 +99,7 @@
                 -fx-scale-y 340ms cubic-bezier(0.33, 0.47, 0.13, 1);
 }
 
-/* --- Schwebende Ebenen: Menüs und Tooltips aus Glas ------------------------ */
+/* --- Floating layers: glass menus and tooltips ---------------------------- */
 .context-menu, .combo-box-popup > .list-view {
     -fx-background-color:
         radial-gradient(center 50% 45%, radius 75%, rgba(22,27,35,0.97) 0%, rgba(22,27,35,0.97) 50%, rgba(44,52,66,0.97) 100%),
@@ -136,13 +136,13 @@
 .menu-item:focused { -fx-background-color: #1f6feb; }
 .menu-bar { -fx-background-color: #161b22; }
 
-/* --- Listen: gerundete Auswahl --------------------------------------------- */
+/* --- Lists: rounded selection ---------------------------------------------- */
 .list-cell:filled:selected, .tree-cell:filled:selected {
     -fx-background-color: #224c7a;
     -fx-background-radius: 6;
 }
 
-/* --- Tabs: Schrift blendet weich über -------------------------------------- */
+/* --- Tabs: text color fades smoothly -------------------------------------- */
 .tab-pane > .tab-header-area .tab .tab-label {
     transition: -fx-text-fill 180ms cubic-bezier(0.33, 0.13, 0.67, 0.47);
 }
@@ -153,7 +153,7 @@
 }
 .tab-pane > .tab-header-area .tab { -fx-background-radius: 8 8 0 0; }
 
-/* --- Scrollbars: blenden beim Hover auf ------------------------------------ */
+/* --- Scrollbars: fade in on hover ----------------------------------------- */
 .scroll-bar > .thumb {
     -fx-background-radius: 8;
     -fx-opacity: 0.6;
@@ -164,12 +164,12 @@
     transition: -fx-opacity 460ms cubic-bezier(0.22, 0.18, 0.17, 1);
 }
 
-/* --- Dialoge ---------------------------------------------------------------- */
+/* --- Dialogs ---------------------------------------------------------------- */
 .dialog-pane > .header-panel { -fx-background-color: #1c2128; }
 
-/* --- Buttons in Glasleisten: matte Segmente --------------------------------
-   Die Leiste trägt das Glas, die Buttons darin sind matt-graue Frostfelder,
-   beim Hover heller. Kein Blau, auch nicht beim Fokus.                      */
+/* --- Buttons in glass bars: matte segments ---------------------------------
+   The bar carries the glass, the buttons in it are matte gray frost fields,
+   lighter on hover. No blue, not even on focus.                             */
 .flow-top-bar-buttons > .button, .moe-top-bar-buttons > .button,
 .pmf-tools-top > .button, .pmf-tools-test-items > .button {
     -fx-background-color: rgba(255,255,255,0.055);

@@ -1,7 +1,7 @@
 /* ==========================================================================
-   BlueJ Dark Modern - Java-Editor, Syntax-Farben, Scope-Farben
-   Landet in ~/Library/Preferences/org.bluej/java-colors.css
-   (diese Datei lädt BlueJ als letzte -> hat Vorrang).
+   BlueJ Dark Modern - Java editor, syntax colors, scope colors
+   Installed as java-colors.css in the BlueJ user folder
+   (BlueJ loads this file last, so it takes precedence).
    ========================================================================== */
 
 /* --- Syntax (GitHub Dark) ------------------------------------------------- */
@@ -18,8 +18,8 @@
 .token-label           { -fx-fill: #d2a8ff; }
 .token-invalid         { -fx-fill: #f85149; -fx-underline: true; }
 
-/* --- Scope-Farben: dunkle, getönte Blöcke ---------------------------------
-   Die Stärke regelst du weiter in BlueJ unter Einstellungen > Editor.     */
+/* --- Scope colors: dark, tinted blocks -----------------------------------
+   The strength is still set in BlueJ under Preferences > Editor.          */
 .scope-colors {
     -bj-background-color: #0d1117;
 
@@ -40,7 +40,7 @@
     -bj-step-overlay-color:       rgba(63, 185, 80, 0.40);
 }
 
-/* --- Editorfläche, Zeilen, Gutter ---------------------------------------- */
+/* --- Editor area, lines, gutter ------------------------------------------ */
 .moe-editor-pane {
     -fx-background-color: #0d1117;
     -fx-highlight-fill: #264f78;
@@ -69,13 +69,13 @@
 .moe-step-mark-icon { -fx-fill: #3fb950; -fx-stroke: #0d1117; }
 .moe-background { -fx-background-color: #161b22; }
 
-/* --- Editor aus einem Guss -------------------------------------------------
-   Ein großes Licht liegt auf dem ganzen Editorfenster (EDITOR_LIGHT). Tabs und
-   Werkzeugleiste sind durchsichtig und zeigen davon nur den oberen Ausschnitt,
-   so gibt es keine harten Kanten. Die Werkzeugleiste blendet nach unten weich
-   in die Codefläche über. Darauf schwebt die Glasleiste mit den Buttons als
-   Segmenten (BlueJ 6: flow-top-bar-buttons). Der aktive Tab geht wie ein
-   Ordnerreiter in den Editor über.                                          */
+/* --- Editor as one piece --------------------------------------------------
+   One large light covers the whole editor window (EDITOR_LIGHT). Tabs and
+   toolbar are transparent and only show its top part, so there are no hard
+   edges. The toolbar fades softly into the code area below. On top floats
+   the glass bar with the buttons as segments (BlueJ 6:
+   flow-top-bar-buttons). The active tab flows into the editor like a
+   folder tab.                                                               */
 .tabbed-editor {
     -fx-background-color:
         #010409,
@@ -106,7 +106,7 @@
     -fx-padding: 5;
     -fx-hgap: 6;
 }
-/* Quelltext/Dokumentation-Auswahl: mattes Frostfeld wie die Segmente */
+/* Source code/documentation selector: matte frost field like the segments */
 .flow-top-bar .combo-box-base, .flow-top-bar .combo-box-base:focused, .flow-top-bar .combo-box-base:hover {
     -fx-background-color: rgba(255,255,255,0.14), rgba(30,36,44,0.75);
     -fx-background-insets: 0, 1;
@@ -132,7 +132,7 @@
 .moe-find-panel { -fx-border-color: transparent; -fx-background-color: #0d1117; }
 .moe-find-field:bj-no-find-result { -fx-text-fill: #f85149; }
 
-/* --- Editor-Tabs: Ordnerreiter ---------------------------------------------- */
+/* --- Editor tabs: folder tabs ----------------------------------------------- */
 .tabbed-editor > .tab-header-area { -fx-padding: 6 8 0 8; }
 .tabbed-editor > .tab-header-area .tab {
     -fx-background-color: transparent;
@@ -153,7 +153,7 @@
 .tabbed-editor > .tab-header-area .bj-tab-error .tab-label { -fx-border-color: #f85149; }
 .tabbed-editor .tab-close-button:hover { -fx-background-color: #f85149; }
 
-/* --- Fehlerleiste rechts ---------------------------------------------------- */
+/* --- Error strip on the right ----------------------------------------------- */
 .error-overview-bar-pane   { -fx-border-color: #30363d; -fx-background-color: #0d1117; }
 .error-overview-bar-status { -fx-border-color: #30363d; }
 .error-overview-bar-status:bj-success { -fx-text-fill: #3fb950; }
@@ -162,7 +162,7 @@
 .error-overview-error          { -fx-fill: rgba(248, 81, 73, 0.35); -fx-stroke: #f85149; }
 .error-overview-error:bj-showing { -fx-fill: #f85149; }
 
-/* --- Fehler-Popups, Quick-Fix --------------------------------------------- */
+/* --- Error popups, quick fix ---------------------------------------------- */
 .java-error-popup, .kotlin-unavailable-popup {
     -fx-background-color: #30363d, #1c2128;
     -fx-background-insets: 0, 1;
@@ -176,7 +176,7 @@
 }
 .error-fix-display .fix-highlight { -fx-background-color: #1f6feb; }
 
-/* --- Code-Vervollständigung ------------------------------------------------- */
+/* --- Code completion -------------------------------------------------------- */
 .root { suggestion-background: #1c2128; }
 .suggestion-list {
     -fx-background-color: #1c2128;
@@ -198,7 +198,7 @@
     -fx-border-color: #30363d;
 }
 
-/* --- Hilfe/Tooltips im Editor ---------------------------------------------- */
+/* --- Help/tooltips in the editor ------------------------------------------- */
 .frame-editor-key-help-pane, .frame-tooltip { -fx-background-color: #1c2128; }
 .banner-undo-delete {
     -fx-background-color: #d29922;

@@ -1,14 +1,14 @@
 /* ==========================================================================
    BlueJ Dark Modern - base
-   Palette angelehnt an GitHub Dark / VS Code Dark Modern.
-   Wird in jede BlueJ-Szene geladen (Hauptfenster, Editor, Dialoge, ...).
+   Palette based on GitHub Dark / VS Code Dark Modern.
+   Loaded into every BlueJ scene (main window, editor, dialogs, ...).
    ========================================================================== */
 
 /* Palette: canvas #0d1117 | surface #161b22 | elevated #1c2128 | control #21262d
    border #30363d | text #e6edf3 | muted #8b949e | accent #2f81f7 | selection #264f78 */
 .root, .dialog-pane {
 
-    /* --- JavaFX Modena Basisvariablen -> alles Standard wird dunkel --- */
+    /* --- JavaFX Modena base variables -> all defaults turn dark --- */
     -fx-base:                     #21262d;
     -fx-background:               #161b22;
     -fx-control-inner-background: #0d1117;
@@ -43,12 +43,12 @@
 }
 
 /* --- Text --------------------------------------------------------------- */
-/* Labels erben die Farbe über -fx-text-background-color (oben),
-   damit BlueJs eigene Farb-Labels (z.B. rote Fehlermeldungen) erhalten bleiben. */
+/* Labels inherit their color via -fx-text-background-color (above),
+   so BlueJ's own colored labels (e.g. red error messages) are kept. */
 .hyperlink { -fx-text-fill: #2f81f7; }
 .titled-pane > .title > .text { -fx-fill: #e6edf3; }
 
-/* --- Buttons: flach, abgerundet ------------------------------------------ */
+/* --- Buttons: flat, rounded ---------------------------------------------- */
 .button, .toggle-button, .menu-button, .split-menu-button, .combo-box-base, .choice-box {
     -fx-background-color: #30363d, #21262d;
     -fx-background-insets: 0, 1;
@@ -73,7 +73,7 @@
 .button:default:hover { -fx-background-color: #3fb950, #2ea043; }
 .button:disabled, .combo-box-base:disabled { -fx-opacity: 0.45; }
 
-/* --- Eingabefelder -------------------------------------------------------- */
+/* --- Text fields ---------------------------------------------------------- */
 .text-field, .text-area, .password-field, .spinner .text-field {
     -fx-background-color: #30363d, #0d1117;
     -fx-background-insets: 0, 1;
@@ -100,7 +100,7 @@
 .check-box:selected > .box > .mark { -fx-background-color: #ffffff; }
 .radio-button:selected > .radio > .dot { -fx-background-color: #2f81f7; }
 
-/* --- Menüs / Kontextmenüs ------------------------------------------------- */
+/* --- Menus / context menus ------------------------------------------------ */
 .context-menu, .combo-box-popup > .list-view {
     -fx-background-color: #30363d, #1c2128;
     -fx-background-insets: 0, 1;
@@ -115,7 +115,7 @@
 .separator .line { -fx-border-color: #30363d transparent transparent transparent; }
 .menu-bar { -fx-background-color: #161b22; }
 
-/* --- Listen, Tabellen, Bäume ---------------------------------------------- */
+/* --- Lists, tables, trees ------------------------------------------------- */
 .list-view, .table-view, .tree-view, .tree-table-view {
     -fx-background-color: #30363d, #0d1117;
     -fx-background-insets: 0, 1;
@@ -153,7 +153,7 @@
 .tab-pane > .tab-header-area .tab:selected .tab-label { -fx-text-fill: #e6edf3; }
 .tab-pane > .tab-header-area .tab .tab-close-button { -fx-background-color: #8b949e; }
 
-/* --- Scrollbars: schmal und dezent ---------------------------------------- */
+/* --- Scrollbars: thin and subtle ------------------------------------------ */
 .scroll-bar {
     -fx-background-color: transparent;
     -fx-background-insets: 0;
@@ -196,13 +196,13 @@
     -fx-text-fill: #e6edf3;
     -fx-font-size: 12px;
 }
-/* Balkenfarbe kommt aus -fx-accent (wie im JavaFX-Original). So kann BlueJ den
-   Testergebnis-Balken grün/rot färben (siehe app/misc.css), alle anderen bleiben blau. */
+/* The bar color comes from -fx-accent (as in stock JavaFX). This lets BlueJ color
+   the test results bar green/red (see app/misc.css); all other bars stay blue. */
 .progress-bar          { -fx-accent: #2f81f7; }
 .progress-bar > .track { -fx-background-color: #21262d; -fx-background-radius: 4; }
 .progress-bar > .bar   { -fx-background-color: -fx-accent; -fx-background-radius: 4; }
 
-/* --- Dialoge --------------------------------------------------------------- */
+/* --- Dialogs --------------------------------------------------------------- */
 .dialog-pane {
     -fx-background-color: #161b22;
 }

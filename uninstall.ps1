@@ -1,5 +1,5 @@
-﻿# BlueJ Dark Modern - stellt unter Windows den Originalzustand wieder her.
-#   Doppelklick auf uninstall.cmd   (oder: uninstall.cmd -BlueJPath "D:\Apps\BlueJ")
+﻿# BlueJ Dark Modern - restores the original state on Windows.
+#   double-click uninstall.cmd   (or: uninstall.cmd -BlueJPath "D:\Apps\BlueJ")
 param(
     [string]$BlueJPath = "",
     [string]$UserHome = $env:USERPROFILE
@@ -19,13 +19,13 @@ if (-not $BlueJPath) {
     $BlueJPath = $cands | Where-Object { Test-Path (Join-Path $_ "lib\stylesheets") } | Select-Object -First 1
 }
 
-# Schreibrechte im BlueJ-Ordner nötig?
+# need write access to the BlueJ folder?
 if ($BlueJPath -and (Test-Path (Join-Path $State "original-stylesheets"))) {
     $probe = Join-Path $BlueJPath "lib\stylesheets\.dm-write-test"
     $ok = $true
     try { [System.IO.File]::WriteAllText($probe, "x"); Remove-Item $probe -Force } catch { $ok = $false }
     if (-not $ok) {
-        Say "Frage nach Administratorrechten für $BlueJPath ..."
+        Say "Asking for administrator rights for $BlueJPath ..."
         $a = @("-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "`"$($MyInvocation.MyCommand.Path)`"",
                "-BlueJPath", "`"$BlueJPath`"", "-UserHome", "`"$UserHome`"")
         $p = Start-Process powershell -Verb RunAs -ArgumentList $a -Wait -PassThru
@@ -37,21 +37,21 @@ if ($BlueJPath) {
     $Lib = Join-Path $BlueJPath "lib"
     if (Test-Path (Join-Path $State "original-stylesheets")) {
         Copy-Item (Join-Path $State "original-stylesheets\*") (Join-Path $Lib "stylesheets") -Recurse -Force
-        Say "Original-Stylesheets wiederhergestellt."
+        Say "Restored original stylesheets."
     }
     if (Test-Path (Join-Path $State "original-german")) {
         Copy-Item (Join-Path $State "original-german\*") (Join-Path $Lib "german") -Force
         Remove-Item (Join-Path $State "original-german") -Recurse -Force
-        Say "Originale deutsche Texte wiederhergestellt."
+        Say "Restored original German labels."
     }
 }
 
 $UserCss = Join-Path $UserDir "java-colors.css"
 $UserBackup = Join-Path $State "java-colors.user-backup.css"
 if (Test-Path $UserBackup) {
-    Copy-Item $UserBackup $UserCss -Force; Say "Deine frühere java-colors.css wiederhergestellt."
+    Copy-Item $UserBackup $UserCss -Force; Say "Restored your previous java-colors.css."
 } elseif ((Test-Path $UserCss) -and ([System.IO.File]::ReadAllText($UserCss)).Contains("BlueJ Dark Modern")) {
-    Remove-Item $UserCss -Force; Say "Editor-Theme entfernt."
+    Remove-Item $UserCss -Force; Say "Removed editor theme."
 }
 
 $Props = Join-Path $UserDir "bluej.properties"
@@ -61,10 +61,10 @@ if ((Test-Path $Old) -and (Test-Path $Props)) {
     $lines += @(Get-Content $Old)
     [System.IO.File]::WriteAllLines($Props, [string[]]$lines, $Latin1)
     Remove-Item $Old -Force
-    Say "Konsolen-Einstellung zurückgesetzt."
+    Say "Reset terminal setting."
 }
 
-# Icons der Verknüpfungen zurücksetzen
+# restore shortcut icons
 $saved = Join-Path $State "shortcut-icons.txt"
 if (Test-Path $saved) {
     $shell = New-Object -ComObject WScript.Shell
@@ -76,7 +76,7 @@ if (Test-Path $saved) {
         }
     }
     Remove-Item $saved -Force
-    Say "Original-Icons der Verknüpfungen wiederhergestellt."
+    Say "Restored original shortcut icons."
 }
 
-Say "Fertig. BlueJ neu starten."
+Say "Done. Restart BlueJ."

@@ -1,15 +1,15 @@
-"""Glas für BlueJ Dark Modern.
+"""Glass for BlueJ Dark Modern.
 
-Erzeugt die CSS-Blöcke für die Glasflächen (Leisten, Menüs, Tooltips) und
-das Farblicht im Fensterhintergrund. Ausgabe: python3 tools/glass.py
+Generates the CSS blocks for the glass surfaces (bars, menus, tooltips) and
+the colored light in the window background. Output: python3 tools/glass.py
 
-Idee: Glas wirkt nur, wenn etwas durchscheint. Darum
-  - leuchtet der Fensterhintergrund dezent (blaues und violettes Licht),
-  - sind die Leisten durchsichtig, das Licht scheint wirklich durch,
-  - ist die Linse am Rand heller als in der Mitte (Lichtbrechung),
-  - liegen Kante und Farbsäume als Rahmen, damit sie die Durchsicht nicht trüben,
-  - schweben die Flächen mit einem weichen Schatten.
-Glas gibt es nur auf schwebenden Ebenen. Buttons sind schlicht.
+Idea: glass only works when something shows through. That is why
+  - the window background glows subtly (blue and violet light),
+  - the bars are translucent, so the light really shows through,
+  - the lens is brighter at the rim than in the middle (refraction),
+  - the edge and color fringes are drawn as borders so they don't cloud the view,
+  - the surfaces float with a soft shadow.
+Glass is only used on floating layers. Buttons stay plain.
 """
 
 SPECTRUM = [(255, 120, 150), (255, 170, 110), (255, 220, 120), (120, 230, 200), (110, 170, 255), (180, 130, 255)]
@@ -25,13 +25,13 @@ def spectrum(alpha, reverse=False):
     return "linear-gradient(to right, " + ", ".join(stops) + ")"
 
 
-# Fensterhintergrund: zwei große, weiche Lichter auf fast Schwarz
+# Window background: two large, soft lights on near-black
 WINDOW_LIGHT = (
     "#010409,\n"
     "        radial-gradient(center 12% 0%, radius 75%, rgba(56,110,220,0.26) 0%, rgba(56,110,220,0.0) 100%),\n"
     "        radial-gradient(center 100% 100%, radius 70%, rgba(150,90,230,0.18) 0%, rgba(150,90,230,0.0) 100%)"
 )
-# Für Flächen innerhalb einer Karte (Editor-Leiste): Licht nur oben, läuft nach unten aus
+# For surfaces inside a card (editor bar): light only at the top, fading downwards
 CARD_LIGHT = (
     "#0d1117,\n"
     "        radial-gradient(center 8% 0%, radius 60%, rgba(56,110,220,0.20) 0%, rgba(56,110,220,0.0) 100%),\n"
@@ -39,17 +39,17 @@ CARD_LIGHT = (
 )
 
 
-# Karten im Hauptfenster: Frost, leicht durchsichtig. Das Fensterlicht
-# scheint schwach durch, am Rand etwas heller (wie mattes Glas).
+# Cards in the main window: frost, slightly translucent. The window light
+# shows through faintly, a bit brighter at the rim (like frosted glass).
 FROST = (
     "radial-gradient(center 50% 45%, radius 80%, rgba(12,16,22,0.72) 0%, rgba(12,16,22,0.72) 60%, rgba(34,42,56,0.62) 100%),\n"
     "        linear-gradient(to bottom, rgba(255,255,255,0.025), rgba(255,255,255,0.0) 40%)"
 )
 FROST_RIM = "linear-gradient(to bottom, rgba(255,255,255,0.13), rgba(255,255,255,0.05) 30%, rgba(255,255,255,0.04) 80%, rgba(150,185,255,0.10))"
 
-# Editorfenster: ein großes Licht über das ganze Fenster. Sichtbar ist es nur
-# oben (Tabs, Werkzeugleiste), dort aber als Ausschnitt eines weichen Verlaufs,
-# ohne harte Kanten. Die Werkzeugleiste blendet unten in die Codefläche über.
+# Editor window: one large light across the whole window. It is only visible
+# at the top (tabs, toolbar), as a section of a soft gradient without hard
+# edges. The toolbar fades into the code area at the bottom.
 EDITOR_LIGHT = (
     "#010409,\n"
     "        radial-gradient(center 10% 0%, radius 70%, rgba(56,110,220,0.24) 0%, rgba(56,110,220,0.0) 100%),\n"
@@ -59,10 +59,10 @@ TOPBAR_FADE = "linear-gradient(to bottom, rgba(13,17,23,0.0) 0%, rgba(13,17,23,0
 
 
 def glass(r, tall=False, opaque=False, k=1.0):
-    """CSS-Block für eine Glasfläche mit Eckradius r."""
+    """CSS block for a glass surface with corner radius r."""
     t = 0.35 if tall else 1.0
     a = lambda x: round(x * k, 3)
-    if opaque:  # Popups sind eigene Fenster: durchsichtig sähe man den Desktop
+    if opaque:  # popups are separate windows: translucent would show the desktop
         mid, edge = "rgba(22,27,35,0.97)", "rgba(44,52,66,0.97)"
     else:
         mid, edge = "rgba(16,21,28,0.50)", "rgba(70,84,108,0.40)"
@@ -90,8 +90,8 @@ def glass(r, tall=False, opaque=False, k=1.0):
 
 
 if __name__ == "__main__":
-    print("/* Fensterlicht */\n" + WINDOW_LIGHT + "\n")
-    print("/* Leiste waagerecht */\n" + glass(14) + "\n")
-    print("/* Leiste senkrecht */\n" + glass(14, tall=True) + "\n")
-    print("/* Menü */\n" + glass(12, tall=True, opaque=True, k=0.85) + "\n")
-    print("/* Tooltip */\n" + glass(9, opaque=True, k=0.85))
+    print("/* window light */\n" + WINDOW_LIGHT + "\n")
+    print("/* horizontal bar */\n" + glass(14) + "\n")
+    print("/* vertical bar */\n" + glass(14, tall=True) + "\n")
+    print("/* menu */\n" + glass(12, tall=True, opaque=True, k=0.85) + "\n")
+    print("/* tooltip */\n" + glass(9, opaque=True, k=0.85))
