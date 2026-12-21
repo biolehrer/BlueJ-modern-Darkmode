@@ -42,6 +42,7 @@
 ## Installation
 
 Both systems use the same ZIP file. Download `bluej-modern-darkmode-v….zip` from [**Releases**](https://github.com/biolehrer/BlueJ-modern-Darkmode/releases/latest) and unzip it.
+(Or just copy the link and past it into your AI agent so he'll install it for u :D)
 
 ### macOS
 
