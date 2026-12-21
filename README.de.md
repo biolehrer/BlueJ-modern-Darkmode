@@ -8,14 +8,7 @@
 
 🇬🇧 **[English version → README.md](README.md)**
 
-<p align="center">
-  <img src="screenshots/main-window.png" width="46%" alt="Hauptfenster mit Klassendiagramm">
-  <img src="screenshots/editor.png" width="52%" alt="Editor mit Glasleiste und Syntax-Farben im GitHub-Dark-Stil">
-</p>
-
-<p align="center">
-  <img src="screenshots/demo.gif" width="68%" alt="BlueJ Modern Dark Mode in Aktion: Hover-Animationen auf Klassen-Karten, Buttons und Objekten">
-</p>
+![BlueJ Modern Dark Mode in Aktion: Hover-Animationen auf Klassen-Karten, Buttons und Objekten](screenshots/demo.gif)
 
 ## Warum dieses Theme
 
@@ -33,6 +26,18 @@
 - **Alles andere:** Konsole, Objekt-Inspektor, Testergebnisse, Debugger, Dialoge, Menüs und Tooltips.
 - **Bewegung:** Buttons heben sich beim Hover, Klassen-Karten wachsen leicht, Scrollbars blenden auf.
 - **App-Icon:** das BlueJ-Icon auf dunkler Kachel, der Vogel mit weißem Rand im Notion-Stil.
+
+## Screenshots
+
+<p align="center">
+  <img src="screenshots/main-window.png" alt="Hauptfenster mit Klassendiagramm, farbigen Klassen-Karten und Glas-Werkzeugspalte"><br>
+  <sub><b>Hauptfenster:</b> Klassen-Karten nach Klassenart, Glas-Werkzeugspalte, Objektleiste und Codepad</sub>
+</p>
+
+<p align="center">
+  <img src="screenshots/editor.png" alt="Editor mit Glasleiste, Tabs als Ordnerreiter und Syntax-Farben im GitHub-Dark-Stil"><br>
+  <sub><b>Editor:</b> Syntax-Farben im GitHub-Dark-Stil, Scope-Blöcke, Glasleiste und Tabs als Ordnerreiter</sub>
+</p>
 
 ## Installation
 
@@ -171,6 +176,7 @@ Nein. Das Theme ist unabhängig und gehört nicht zum BlueJ-Team.
 - Buttons, Menüs, Tooltips, Animationen: `theme/glass-motion.css`
 - Grundfarben: `theme/base.css`
 - Glas-Werte: `tools/glass.py`
+- Screenshots und Demo-GIF für die README: `python3 tools/stage.py png|gif <Aufnahme> <Ziel>` setzt eine Aufnahme auf denselben gerahmten Hintergrund
 
 Vor dem Installieren eigener Änderungen prüft `python3 tools/check_css.py` die Theme-Dateien auf Fehler, die BlueJ sonst still ignorieren würde. Danach das Install-Script erneut ausführen.
 

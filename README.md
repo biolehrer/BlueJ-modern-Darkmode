@@ -8,14 +8,7 @@
 
 🇩🇪 **[Deutsche Anleitung → README.de.md](README.de.md)**
 
-<p align="center">
-  <img src="screenshots/main-window.png" width="46%" alt="Main window with class diagram">
-  <img src="screenshots/editor.png" width="52%" alt="Editor with the glass toolbar and GitHub Dark syntax colors">
-</p>
-
-<p align="center">
-  <img src="screenshots/demo.gif" width="68%" alt="BlueJ Modern Dark Mode in action: hover animations on class cards, buttons and objects">
-</p>
+![BlueJ Modern Dark Mode in action: hover animations on class cards, buttons and objects](screenshots/demo.gif)
 
 ## Why this theme
 
@@ -33,6 +26,18 @@
 - **Everything else:** terminal, object inspector, test results, debugger, dialogs, menus and tooltips.
 - **Motion:** buttons lift on hover, class cards grow slightly, scrollbars fade in.
 - **App icon:** the BlueJ bird on a dark tile, with a white outline in the style of the Notion icon.
+
+## Screenshots
+
+<p align="center">
+  <img src="screenshots/main-window.png" alt="Main window with the class diagram, colored class cards and the glass tool column"><br>
+  <sub><b>Main window:</b> class cards colored by kind, glass tool column, object bench and codepad</sub>
+</p>
+
+<p align="center">
+  <img src="screenshots/editor.png" alt="Editor with the glass toolbar, folder-style tabs and GitHub Dark syntax colors"><br>
+  <sub><b>Editor:</b> GitHub Dark syntax colors, scope blocks, glass toolbar and folder-style tabs</sub>
+</p>
 
 ## Installation
 
@@ -177,6 +182,7 @@ BlueJ draws a box behind each method's output in the terminal ("terminal executi
 - Buttons, menus, tooltips, animations: `theme/glass-motion.css`
 - Base colors: `theme/base.css`
 - Glass values: `tools/glass.py`
+- README screenshots and demo GIF: `python3 tools/stage.py png|gif <capture> <output>` puts a capture on the same framed background
 
 Before installing your own changes, run `python3 tools/check_css.py`. It checks the theme files for mistakes that BlueJ would otherwise silently ignore. Then run the install script again.
 
