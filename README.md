@@ -20,7 +20,7 @@ Ein modernes Dark Theme für **BlueJ 6** auf macOS und Windows: dunkle Flächen 
 ### macOS
 
 1. BlueJ beenden (Cmd+Q).
-2. Auf dieser Seite **Code → Download ZIP**, die Zip entpacken.
+2. Unter [**Releases**](https://github.com/biolehrer/BlueJ-modern-Darkmode/releases/latest) die Datei `bluej-modern-darkmode-v….zip` laden und entpacken.
 3. Terminal öffnen, `cd ` tippen (mit Leerzeichen), den entpackten Ordner ins Terminal ziehen, Enter. Dann:
 
    ```bash
@@ -48,7 +48,7 @@ Ein modernes Dark Theme für **BlueJ 6** auf macOS und Windows: dunkle Flächen 
 ### Windows
 
 1. BlueJ beenden.
-2. Auf dieser Seite **Code → Download ZIP**, die Zip entpacken (Rechtsklick → *Alle extrahieren*).
+2. Unter [**Releases**](https://github.com/biolehrer/BlueJ-modern-Darkmode/releases/latest) die Datei `bluej-modern-darkmode-v….zip` laden und entpacken (Rechtsklick → *Alle extrahieren*).
 3. Im entpackten Ordner **`install.cmd` doppelklicken**. Windows fragt nach Administratorrechten, weil BlueJ unter `C:\Program Files\BlueJ` liegt.
 4. BlueJ starten.
 
@@ -79,7 +79,7 @@ Die Windows-Scripts sind neu und noch wenig getestet. Wenn etwas hakt, gern ein 
 ### Update und Deinstallieren
 
 - **Nach einem BlueJ-Update:** `./install.sh` bzw. `install.cmd` erneut ausführen (mit denselben Optionen wie vorher).
-- **Neue Theme-Version:** neue Zip laden und `./install.sh` ausführen.
+- **Neue Theme-Version:** die neueste Zip unter [Releases](https://github.com/biolehrer/BlueJ-modern-Darkmode/releases) laden und das Install-Script erneut ausführen.
 - **Zurück zum Original:** `./uninstall.sh` bzw. `uninstall.cmd`. Das stellt Stylesheets, Sprachdateien, Einstellungen und Icon wieder her.
 
 ## Wie es funktioniert
