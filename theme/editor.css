@@ -87,7 +87,7 @@
 .moe-top-bar, .flow-top-bar {
     -fx-background-color: linear-gradient(to bottom, rgba(13,17,23,0.0) 0%, rgba(13,17,23,0.35) 55%, #0d1117 100%);
     -fx-background-insets: 0;
-    -fx-padding: 0.6em 0.75em 0.6em 0.75em;
+    -fx-padding: 0.6em 1em 0.6em 0.75em;
 }
 .flow-top-bar-buttons, .moe-top-bar-buttons {
     -fx-background-color:
@@ -95,32 +95,27 @@
         linear-gradient(from 0% 0% to 100% 100%, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.0) 40%),
         linear-gradient(to bottom, rgba(255,255,255,0.2), rgba(255,255,255,0.0) 8%),
         linear-gradient(to top, rgba(150,190,255,0.1), rgba(150,190,255,0.0) 12%);
-    -fx-background-insets: 0;
+    -fx-background-insets: 0 12 0 0;
     -fx-background-radius: 14;
     -fx-border-color: linear-gradient(to bottom, rgba(255,255,255,0.24), rgba(255,255,255,0.07) 30%, rgba(255,255,255,0.05) 70%, rgba(150,185,255,0.18)),
         linear-gradient(to right, rgba(180,130,255,0.0) 0%, rgba(180,130,255,0.2) 10%, rgba(110,170,255,0.2) 26%, rgba(120,230,200,0.2) 42%, rgba(255,220,120,0.2) 58%, rgba(255,170,110,0.2) 74%, rgba(255,120,150,0.2) 90%, rgba(255,120,150,0.0) 100%) transparent linear-gradient(to right, rgba(255,120,150,0.0) 0%, rgba(255,120,150,0.4) 10%, rgba(255,170,110,0.4) 26%, rgba(255,220,120,0.4) 42%, rgba(120,230,200,0.4) 58%, rgba(110,170,255,0.4) 74%, rgba(180,130,255,0.4) 90%, rgba(180,130,255,0.0) 100%) transparent;
     -fx-border-width: 1, 1 0 1 0;
-    -fx-border-insets: 0, 1 7 1 7;
+    -fx-border-insets: 0 12 0 0, 1 19 1 7;
     -fx-border-radius: 14, 13;
     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.50), 24, 0, 0, 8);
     -fx-padding: 4;
     -fx-hgap: 2;
 }
-.flow-top-bar .combo-box-base, .flow-top-bar .combo-box-base:focused {
-    -fx-background-color:
-        radial-gradient(center 50% 45%, radius 75%, rgba(16,21,28,0.50) 0%, rgba(16,21,28,0.50) 50%, rgba(70,84,108,0.40) 100%),
-        linear-gradient(from 0% 0% to 100% 100%, rgba(255,255,255,0.056) 0%, rgba(255,255,255,0.0) 40%),
-        linear-gradient(to bottom, rgba(255,255,255,0.16), rgba(255,255,255,0.0) 8%),
-        linear-gradient(to top, rgba(150,190,255,0.08), rgba(150,190,255,0.0) 12%);
-    -fx-background-insets: 0;
-    -fx-background-radius: 12;
-    -fx-border-color: linear-gradient(to bottom, rgba(255,255,255,0.192), rgba(255,255,255,0.056) 30%, rgba(255,255,255,0.04) 70%, rgba(150,185,255,0.144)),
-        linear-gradient(to right, rgba(180,130,255,0.0) 0%, rgba(180,130,255,0.16) 10%, rgba(110,170,255,0.16) 26%, rgba(120,230,200,0.16) 42%, rgba(255,220,120,0.16) 58%, rgba(255,170,110,0.16) 74%, rgba(255,120,150,0.16) 90%, rgba(255,120,150,0.0) 100%) transparent linear-gradient(to right, rgba(255,120,150,0.0) 0%, rgba(255,120,150,0.32) 10%, rgba(255,170,110,0.32) 26%, rgba(255,220,120,0.32) 42%, rgba(120,230,200,0.32) 58%, rgba(110,170,255,0.32) 74%, rgba(180,130,255,0.32) 90%, rgba(180,130,255,0.0) 100%) transparent;
-    -fx-border-width: 1, 1 0 1 0;
-    -fx-border-insets: 0, 1 6 1 6;
-    -fx-border-radius: 12, 11;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.50), 24, 0, 0, 8);
+/* Quelltext/Dokumentation-Auswahl: mattes Frostfeld wie die Segmente */
+.flow-top-bar .combo-box-base, .flow-top-bar .combo-box-base:focused, .flow-top-bar .combo-box-base:hover {
+    -fx-background-color: rgba(255,255,255,0.14), rgba(30,36,44,0.75);
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 12, 11;
+    -fx-border-color: transparent;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.45), 16, 0, 0, 5);
 }
+.flow-top-bar .combo-box-base:hover { -fx-background-color: rgba(255,255,255,0.18), rgba(40,47,57,0.8); }
+.combo-box-base .list-cell, .combo-box-base .list-cell:selected { -fx-background-color: transparent; -fx-text-fill: #e6edf3; }
 .moe-bottom-bar {
     -fx-background-color: #0d1117;
     -fx-background-insets: 0;

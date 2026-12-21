@@ -76,3 +76,5 @@ Benennt in der deutschen Oberfläche "Übersetzen" in "Kompilieren" um (Button, 
 - Grundfarben, Buttons, Menüs: `theme/base.css`
 
 Nach Änderungen erneut `./install.sh` ausführen.
+
+Vor dem Installieren eigener Änderungen: `python3 tools/check_css.py` prüft die Theme-Dateien auf Fehler, die BlueJ sonst still ignoriert.

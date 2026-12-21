@@ -196,7 +196,7 @@
     -fx-padding: 5;
     -fx-spacing: 2;
 }
-.pmf-tools { -fx-padding: 0 0 8px 0; -fx-spacing: 10px; }
+.pmf-tools { -fx-padding: 0 12px 8px 0; -fx-spacing: 10px; }
 
 /* Codepad: Eingabe verschmilzt mit der Karte, nur eine feine Linie trennt */
 .codepad .text-field, .codepad .text-field:focused {
@@ -206,3 +206,7 @@
     -fx-effect: null;
 }
 .codepad-history:focused { -fx-background-color: transparent; }
+
+/* Hinweis "Benutzen Sie das Projektmenü ..." liegt immer hinter dem Diagramm
+   und scheint durch den Frost durch -> ausblenden. */
+.pmf-empty-project-msg { -fx-opacity: 0; }

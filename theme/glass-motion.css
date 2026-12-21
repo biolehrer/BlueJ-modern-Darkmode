@@ -167,25 +167,32 @@
 /* --- Dialoge ---------------------------------------------------------------- */
 .dialog-pane > .header-panel { -fx-background-color: #1c2128; }
 
-/* --- Buttons in Glasleisten: durchsichtige Segmente ------------------------ */
-.flow-top-bar-buttons > .button, .moe-top-bar-buttons > .button, .pmf-tools-top > .button, .pmf-tools-test-items > .button {
-    -fx-background-color: transparent;
+/* --- Buttons in Glasleisten: matte Segmente --------------------------------
+   Die Leiste trägt das Glas, die Buttons darin sind matt-graue Frostfelder,
+   beim Hover heller. Kein Blau, auch nicht beim Fokus.                      */
+.flow-top-bar-buttons > .button, .moe-top-bar-buttons > .button,
+.pmf-tools-top > .button, .pmf-tools-test-items > .button {
+    -fx-background-color: rgba(255,255,255,0.055);
     -fx-background-insets: 0;
     -fx-background-radius: 10;
     -fx-border-color: transparent;
     -fx-effect: null;
 }
-.flow-top-bar-buttons > .button, .moe-top-bar-buttons > .button:hover, .pmf-tools-top > .button:hover, .pmf-tools-test-items > .button:hover {
-    -fx-background-color: rgba(255,255,255,0.09);
+.flow-top-bar-buttons > .button:hover, .moe-top-bar-buttons > .button:hover,
+.pmf-tools-top > .button:hover, .pmf-tools-test-items > .button:hover {
+    -fx-background-color: rgba(255,255,255,0.11);
     -fx-background-insets: 0;
     -fx-background-radius: 10;
     -fx-effect: null;
 }
-.flow-top-bar-buttons > .button, .moe-top-bar-buttons > .button:pressed, .pmf-tools-top > .button:pressed, .pmf-tools-test-items > .button:pressed {
-    -fx-background-color: rgba(255,255,255,0.04);
+.flow-top-bar-buttons > .button:pressed, .moe-top-bar-buttons > .button:pressed,
+.pmf-tools-top > .button:pressed, .pmf-tools-test-items > .button:pressed {
+    -fx-background-color: rgba(255,255,255,0.035);
 }
-.flow-top-bar-buttons > .button, .moe-top-bar-buttons > .button:focused, .pmf-tools-top > .button:focused, .pmf-tools-test-items > .button:focused {
-    -fx-background-color: rgba(88,166,255,0.45), rgba(31,111,235,0.10);
-    -fx-background-insets: 0, 1.5;
-    -fx-background-radius: 10, 8.5;
+.flow-top-bar-buttons > .button:focused, .moe-top-bar-buttons > .button:focused,
+.pmf-tools-top > .button:focused, .pmf-tools-test-items > .button:focused {
+    -fx-background-color: rgba(255,255,255,0.30), rgba(255,255,255,0.07);
+    -fx-background-insets: 0, 1.25;
+    -fx-background-radius: 10, 8.75;
 }
+.flow-top-bar-buttons > .button:disabled, .pmf-tools-top > .button:disabled { -fx-opacity: 0.4; }
