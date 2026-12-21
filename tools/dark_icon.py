@@ -2,9 +2,10 @@
 
 Nur der hellgraue Hintergrund wird ersetzt (Fläche, die vom Rand aus erreichbar
 ist, ohne die schwarze Kontur des Vogels zu überschreiten). Die äußere Kontur
-des Vogels wird weiß, damit sie auf Dunkel sichtbar bleibt; sonst bleibt der
-Vogel unverändert. Neuer Hintergrund: neutral fast schwarz wie die dunklen macOS-Icons
-(Notion & Co.), mit einer weichen hellen Kante, oben am deutlichsten.
+des Vogels wird zu einer sanften hellgrauen Kante mit zartem Schein, damit sie
+auf Dunkel sichtbar bleibt; sonst bleibt der
+Vogel unverändert. Neuer Hintergrund: Theme-Dunkel mit dezentem blauen Licht oben
+links und violettem unten rechts, feine Lichtkante oben.
 Kantenpixel (Hintergrund gemischt mit schwarzer Kontur) werden neu gemischt,
 damit kein heller Saum bleibt.
 """
@@ -13,30 +14,16 @@ GROW = 6     # so weit (px bei 256) wird die schwarze Kontur vom Rand her weiß
 SCALE = 0.82 # Größe des Vogels gegenüber dem Original
 from collections import deque
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 
 def dark_background(w, h):
-    """Neutral fast schwarz wie die dunklen macOS-Icons (Notion & Co.),
-    oben minimal heller."""
-    y = np.mgrid[0:h, 0:w][0].astype(float) / h
-    top, bottom = np.array([26, 26, 28], float), np.array([19, 19, 21], float)
-    return top[None, None, :] * (1 - y[..., None]) + bottom[None, None, :] * y[..., None]
-
-def soft_edge(alpha, h, w):
-    """Weiche helle Kante innen an der Kachel: oben deutlich, zu den Seiten und
-    nach unten schwächer. Gibt je Pixel den Aufhellungsanteil zurück."""
-    inside = alpha > 0
-    dist = np.zeros(alpha.shape, float); cur = inside.copy()
-    for d in range(1, 10):
-        nxt = cur.copy()
-        for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-            nxt &= np.roll(np.roll(cur, dy, 0), dx, 1)
-        dist[cur & ~nxt] = d
-        cur = nxt
-    dist[cur] = 10
-    y = np.mgrid[0:h, 0:w][0].astype(float) / h
-    strength = 0.07 + 0.11 * np.clip(1 - y * 1.6, 0, 1)      # oben bis 0,18, unten 0,07
-    return np.where(inside, strength * np.exp(-(dist - 1) / 2.2), 0.0)
+    y, x = np.mgrid[0:h, 0:w].astype(float)
+    base = np.array([16, 21, 28], float)
+    blue = np.array([56, 110, 220], float); violet = np.array([150, 90, 230], float)
+    d1 = np.clip(1 - np.hypot(x / w - 0.15, y / h - 0.05) / 0.85, 0, 1) ** 2
+    d2 = np.clip(1 - np.hypot(x / w - 0.95, y / h - 1.0) / 0.80, 0, 1) ** 2
+    col = base + d1[..., None] * 0.30 * (blue - base) + d2[..., None] * 0.22 * (violet - base)
+    return col
 
 def convert(im):
     a = np.asarray(im.convert('RGBA')).astype(float)
@@ -82,9 +69,13 @@ def convert(im):
             g |= np.roll(np.roll(grow, dy, 0), dx, 1)
         grow = g
     near = grow & ~bg & (alpha > 0)
-    white = np.array([235, 241, 247], float)
+    # sanfte Kante: hellgrau statt reinweiß, Übergang leicht weichgezeichnet
+    soft = np.array([206, 214, 224], float)
     dark = np.clip(1 - rgb.max(-1) / 190, 0, 1)        # 1 = schwarz, 0 = blau/weiß
-    out[near] = out[near] + dark[near][:, None] * (white - out[near]) * 0.95
+    k = np.where(near, dark, 0.0)
+    k_img = Image.fromarray((k * 255).astype(np.uint8), 'L').filter(ImageFilter.GaussianBlur(0.9))
+    k = np.maximum(np.asarray(k_img).astype(float) / 255, k * 0.6) * near
+    out[near] = out[near] + (k[near] * 0.85)[:, None] * (soft - out[near])
     # Lichtkante oben (innerhalb der Fläche)
     inside = alpha > 200
     top = np.zeros_like(inside)
@@ -117,8 +108,7 @@ def convert(im):
             for yy, xx in comp: keep[yy, xx] = True
     bird = keep
     back = new_bg.copy()
-    edge = soft_edge(alpha, h, w)
-    back = back + edge[..., None] * (np.array([255, 255, 255]) - back)
+    back[top] = back[top] * 0.72 + np.array([200, 215, 255]) * 0.28
     back_img = Image.fromarray(np.dstack([np.clip(back, 0, 255), alpha]).astype(np.uint8), 'RGBA')
     bird_rgba = np.dstack([np.clip(out, 0, 255), np.where(bird, alpha, 0)]).astype(np.uint8)
     bird_img = Image.fromarray(bird_rgba, 'RGBA')
@@ -130,7 +120,16 @@ def convert(im):
     cx = (box[0] + box[2]) / 2 * 0 + w / 2          # waagerecht in die Mitte
     cy = (box[1] + box[3]) / 2                      # senkrecht wie im Original
     cy = cy + (h / 2 - cy) * 0.5                    # halb zur Mitte hin
-    back_img.alpha_composite(piece, (round(cx - nw / 2), round(cy - nh / 2)))
+    pos = (round(cx - nw / 2), round(cy - nh / 2))
+    # zarter heller Schein um den Vogel (weiche Kante nach außen)
+    glow = Image.new('L', (w, h), 0)
+    glow.paste(piece.getchannel('A'), pos)
+    glow = glow.filter(ImageFilter.GaussianBlur(3))
+    g = np.asarray(glow).astype(float) / 255 * 0.10
+    b = np.asarray(back_img).astype(float)
+    b[..., :3] = b[..., :3] + g[..., None] * (255 - b[..., :3])
+    back_img = Image.fromarray(b.astype(np.uint8), 'RGBA')
+    back_img.alpha_composite(piece, pos)
     return back_img
 
 if __name__ == '__main__':
