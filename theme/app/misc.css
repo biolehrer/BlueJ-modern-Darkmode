@@ -26,22 +26,14 @@
 .team-settings-tooltip { -fx-background-color: rgba(28, 33, 40, 0.95); }
 
 /* --- Preferences dialog: section headers -----------------------------------
-   BlueJ paints them light cornflower blue with white text. Dark, subtly
-   tinted header with a fine blue edge instead; nested headers stay plain. */
-.prefmgr-titled > .title, .prefmgr-titled > .title:hover {
-    -fx-background-color: rgba(88,166,255,0.10);
-    -fx-background-radius: 8;
-    -fx-border-color: rgba(88,166,255,0.30);
-    -fx-border-radius: 8;
-    -fx-border-width: 1;
-    -fx-padding: 0.45em 1em 0.45em 1em;
-}
-.prefmgr-titled > .title > .text { -fx-fill: #e6edf3; }
+   BlueJ paints the top-level headers light cornflower blue. They look like
+   the nested headers instead: plain bold text, no box. */
+.prefmgr-titled > .title, .prefmgr-titled > .title:hover,
 .prefmgr-titled .prefmgr-titled > .title, .prefmgr-titled .prefmgr-titled > .title:hover {
     -fx-background-color: transparent;
     -fx-border-color: transparent;
-    -fx-padding: 0.45em 0 0.45em 0;
 }
+.prefmgr-titled > .title > .text { -fx-fill: #e6edf3; }
 .prefmgr-tab-pane > .tab-content-area {
     -fx-border-color: #30363d;
 }
