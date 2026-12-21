@@ -88,6 +88,10 @@
         linear-gradient(to top, rgba(150,190,255,0.117), rgba(150,190,255,0.0) 12%);
     -fx-background-insets: 0, 1, 1, 1, 1;
     -fx-background-radius: 14, 13, 13, 13, 13;
+    -fx-border-color: linear-gradient(to right, rgba(180,130,255,0.0) 0%, rgba(180,130,255,0.198) 10%, rgba(110,170,255,0.198) 26%, rgba(120,230,200,0.198) 42%, rgba(255,220,120,0.198) 58%, rgba(255,170,110,0.198) 74%, rgba(255,120,150,0.198) 90%, rgba(255,120,150,0.0) 100%) transparent linear-gradient(to right, rgba(255,120,150,0.0) 0%, rgba(255,120,150,0.378) 10%, rgba(255,170,110,0.378) 26%, rgba(255,220,120,0.378) 42%, rgba(120,230,200,0.378) 58%, rgba(110,170,255,0.378) 74%, rgba(180,130,255,0.378) 90%, rgba(180,130,255,0.0) 100%) transparent;
+    -fx-border-width: 1 0 1 0;
+    -fx-border-insets: 1 7 1 7;
+    -fx-border-radius: 13;
     -fx-effect: innershadow(gaussian, rgba(255,255,255,0.10), 10, 0, 0, 0);
     -fx-padding: 4;
     -fx-hgap: 2;
