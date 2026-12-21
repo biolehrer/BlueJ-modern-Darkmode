@@ -107,145 +107,77 @@
 .class-diagram, .object-bench > .viewport, .object-bench-panel { -fx-background-radius: 12px; }
 
 /* Klassen-Karten -------------------------------------------------------------
-   Jede Klassenart hat ihre eigene Akzentfarbe (BlueJ setzt dafür
+   Klar und flach: ruhige, ganz leicht getönte Fläche, scharfer Rand in der
+   Akzentfarbe, feine Trennlinie unter dem Namen. Keine Verläufe (die ließen
+   die Karten beschlagen wirken). Akzent je Klassenart (BlueJ setzt
    :bj-abstract, :bj-interface, :bj-enum, :bj-unittest):
      Klasse Bernstein, abstrakt Bernstein gestrichelt, Interface Türkis,
      Enum Rosé, Test Grün.
-   Aufbau: dunkle Linse mit hellerem Rand, Akzentlicht von oben, feine
-   Lichtkante innen oben, Kopf (Stereotyp + Name) als eigene Zeile mit
-   Trennlinie in der Akzentfarbe. Die Schraffur "nicht kompiliert" zeichnet
-   BlueJ in die Fläche unter dem Kopf, sie ist gedämpft.
-   Beim Hover wächst die Karte ruhig (CALM) und leuchtet etwas heller. */
+   Beim Hover wächst die Karte ruhig (CALM) und wird minimal heller. */
 .class-target, .package-target, .css-target, .text-target, .externalfile-target {
     -fx-border-radius: 12px;
     -fx-background-radius: 12px;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.50), 16, 0, 0, 6);
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.45), 12, 0, 0, 4);
     transition: -fx-scale-x 180ms cubic-bezier(0.33, 0.13, 0.67, 0.47),
                 -fx-scale-y 180ms cubic-bezier(0.33, 0.13, 0.67, 0.47);
 }
 .class-target:hover, .package-target:hover, .css-target:hover, .text-target:hover, .externalfile-target:hover {
     -fx-scale-x: 1.03;
     -fx-scale-y: 1.03;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.60), 22, 0, 0, 9);
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.55), 18, 0, 0, 7);
     transition: -fx-scale-x 460ms cubic-bezier(0.22, 0.18, 0.17, 1),
                 -fx-scale-y 460ms cubic-bezier(0.22, 0.18, 0.17, 1);
 }
 .class-target {
-    -fx-background-color:
-        radial-gradient(center 50% 40%, radius 80%, #211b0f 0%, #211b0f 45%, #30271a 100%),
-        radial-gradient(center 50% 0%, radius 70%, rgba(210,153,34,0.1) 0%, rgba(210,153,34,0.0) 100%);
-    -fx-border-color: rgba(210,153,34,0.62),
-        rgba(255,255,255,0.11) transparent transparent transparent;
-    -fx-border-width: 1, 1 0 0 0;
-    -fx-border-insets: 0, 1 6 0 6;
-    -fx-border-radius: 12, 11;
+    -fx-background-color: #1f1e1b;
+    -fx-border-color: rgba(210,153,34,0.60);
+    -fx-border-width: 1;
+    -fx-border-insets: 0;
+    -fx-border-radius: 12;
 }
-.class-target > VBox { -fx-border-color: transparent transparent rgba(210,153,34,0.28) transparent; }
-.class-target:hover {
-    -fx-background-color:
-        radial-gradient(center 50% 40%, radius 80%, #211b0f 0%, #211b0f 45%, #30271a 100%),
-        radial-gradient(center 50% 0%, radius 70%, rgba(210,153,34,0.16) 0%, rgba(210,153,34,0.0) 100%);
-    -fx-border-color: rgba(210,153,34,0.8),
-        rgba(255,255,255,0.16) transparent transparent transparent;
-    -fx-border-width: 1, 1 0 0 0;
-    -fx-border-insets: 0, 1 6 0 6;
-    -fx-border-radius: 12, 11;
-}
-.class-target:hover > VBox { -fx-border-color: transparent transparent rgba(210,153,34,0.28) transparent; }
+.class-target:hover { -fx-background-color: #26241c; -fx-border-color: rgba(210,153,34,0.80); }
+.class-target > VBox { -fx-border-color: transparent transparent rgba(210,153,34,0.25) transparent; }
 .class-target:bj-abstract {
-    -fx-background-color:
-        radial-gradient(center 50% 40%, radius 80%, #1d1810 0%, #1d1810 45%, #2b2419 100%),
-        radial-gradient(center 50% 0%, radius 70%, rgba(210,153,34,0.1) 0%, rgba(210,153,34,0.0) 100%);
-    -fx-border-color: rgba(210,153,34,0.62),
-        rgba(255,255,255,0.11) transparent transparent transparent;
-    -fx-border-width: 1, 1 0 0 0;
-    -fx-border-insets: 0, 1 6 0 6;
-    -fx-border-radius: 12, 11;
+    -fx-background-color: #1f1e1b;
+    -fx-border-color: rgba(210,153,34,0.60);
+    -fx-border-width: 1;
+    -fx-border-insets: 0;
+    -fx-border-radius: 12;
 }
-.class-target:bj-abstract > VBox { -fx-border-color: transparent transparent rgba(210,153,34,0.28) transparent; }
-.class-target:bj-abstract:hover {
-    -fx-background-color:
-        radial-gradient(center 50% 40%, radius 80%, #1d1810 0%, #1d1810 45%, #2b2419 100%),
-        radial-gradient(center 50% 0%, radius 70%, rgba(210,153,34,0.16) 0%, rgba(210,153,34,0.0) 100%);
-    -fx-border-color: rgba(210,153,34,0.8),
-        rgba(255,255,255,0.16) transparent transparent transparent;
-    -fx-border-width: 1, 1 0 0 0;
-    -fx-border-insets: 0, 1 6 0 6;
-    -fx-border-radius: 12, 11;
-}
-.class-target:bj-abstract:hover > VBox { -fx-border-color: transparent transparent rgba(210,153,34,0.28) transparent; }
+.class-target:bj-abstract:hover { -fx-background-color: #26241c; -fx-border-color: rgba(210,153,34,0.80); }
+.class-target:bj-abstract > VBox { -fx-border-color: transparent transparent rgba(210,153,34,0.25) transparent; }
 .class-target:bj-interface {
-    -fx-background-color:
-        radial-gradient(center 50% 40%, radius 80%, #0d1d21 0%, #0d1d21 45%, #163036 100%),
-        radial-gradient(center 50% 0%, radius 70%, rgba(57,197,207,0.1) 0%, rgba(57,197,207,0.0) 100%);
-    -fx-border-color: rgba(57,197,207,0.62),
-        rgba(255,255,255,0.11) transparent transparent transparent;
-    -fx-border-width: 1, 1 0 0 0;
-    -fx-border-insets: 0, 1 6 0 6;
-    -fx-border-radius: 12, 11;
+    -fx-background-color: #142128;
+    -fx-border-color: rgba(57,197,207,0.60);
+    -fx-border-width: 1;
+    -fx-border-insets: 0;
+    -fx-border-radius: 12;
 }
-.class-target:bj-interface > VBox { -fx-border-color: transparent transparent rgba(57,197,207,0.28) transparent; }
-.class-target:bj-interface:hover {
-    -fx-background-color:
-        radial-gradient(center 50% 40%, radius 80%, #0d1d21 0%, #0d1d21 45%, #163036 100%),
-        radial-gradient(center 50% 0%, radius 70%, rgba(57,197,207,0.16) 0%, rgba(57,197,207,0.0) 100%);
-    -fx-border-color: rgba(57,197,207,0.8),
-        rgba(255,255,255,0.16) transparent transparent transparent;
-    -fx-border-width: 1, 1 0 0 0;
-    -fx-border-insets: 0, 1 6 0 6;
-    -fx-border-radius: 12, 11;
-}
-.class-target:bj-interface:hover > VBox { -fx-border-color: transparent transparent rgba(57,197,207,0.28) transparent; }
+.class-target:bj-interface:hover { -fx-background-color: #15282f; -fx-border-color: rgba(57,197,207,0.80); }
+.class-target:bj-interface > VBox { -fx-border-color: transparent transparent rgba(57,197,207,0.25) transparent; }
 .class-target:bj-enum {
-    -fx-background-color:
-        radial-gradient(center 50% 40%, radius 80%, #22111b 0%, #22111b 45%, #331f2b 100%),
-        radial-gradient(center 50% 0%, radius 70%, rgba(219,97,162,0.1) 0%, rgba(219,97,162,0.0) 100%);
-    -fx-border-color: rgba(219,97,162,0.62),
-        rgba(255,255,255,0.11) transparent transparent transparent;
-    -fx-border-width: 1, 1 0 0 0;
-    -fx-border-insets: 0, 1 6 0 6;
-    -fx-border-radius: 12, 11;
+    -fx-background-color: #1f1a24;
+    -fx-border-color: rgba(219,97,162,0.60);
+    -fx-border-width: 1;
+    -fx-border-insets: 0;
+    -fx-border-radius: 12;
 }
-.class-target:bj-enum > VBox { -fx-border-color: transparent transparent rgba(219,97,162,0.28) transparent; }
-.class-target:bj-enum:hover {
-    -fx-background-color:
-        radial-gradient(center 50% 40%, radius 80%, #22111b 0%, #22111b 45%, #331f2b 100%),
-        radial-gradient(center 50% 0%, radius 70%, rgba(219,97,162,0.16) 0%, rgba(219,97,162,0.0) 100%);
-    -fx-border-color: rgba(219,97,162,0.8),
-        rgba(255,255,255,0.16) transparent transparent transparent;
-    -fx-border-width: 1, 1 0 0 0;
-    -fx-border-insets: 0, 1 6 0 6;
-    -fx-border-radius: 12, 11;
-}
-.class-target:bj-enum:hover > VBox { -fx-border-color: transparent transparent rgba(219,97,162,0.28) transparent; }
+.class-target:bj-enum:hover { -fx-background-color: #271d2a; -fx-border-color: rgba(219,97,162,0.80); }
+.class-target:bj-enum > VBox { -fx-border-color: transparent transparent rgba(219,97,162,0.25) transparent; }
 .class-target:bj-unittest {
-    -fx-background-color:
-        radial-gradient(center 50% 40%, radius 80%, #0e1d14 0%, #0e1d14 45%, #173022 100%),
-        radial-gradient(center 50% 0%, radius 70%, rgba(63,185,80,0.1) 0%, rgba(63,185,80,0.0) 100%);
-    -fx-border-color: rgba(63,185,80,0.62),
-        rgba(255,255,255,0.11) transparent transparent transparent;
-    -fx-border-width: 1, 1 0 0 0;
-    -fx-border-insets: 0, 1 6 0 6;
-    -fx-border-radius: 12, 11;
+    -fx-background-color: #14201f;
+    -fx-border-color: rgba(63,185,80,0.60);
+    -fx-border-width: 1;
+    -fx-border-insets: 0;
+    -fx-border-radius: 12;
 }
-.class-target:bj-unittest > VBox { -fx-border-color: transparent transparent rgba(63,185,80,0.28) transparent; }
-.class-target:bj-unittest:hover {
-    -fx-background-color:
-        radial-gradient(center 50% 40%, radius 80%, #0e1d14 0%, #0e1d14 45%, #173022 100%),
-        radial-gradient(center 50% 0%, radius 70%, rgba(63,185,80,0.16) 0%, rgba(63,185,80,0.0) 100%);
-    -fx-border-color: rgba(63,185,80,0.8),
-        rgba(255,255,255,0.16) transparent transparent transparent;
-    -fx-border-width: 1, 1 0 0 0;
-    -fx-border-insets: 0, 1 6 0 6;
-    -fx-border-radius: 12, 11;
-}
-.class-target:bj-unittest:hover > VBox { -fx-border-color: transparent transparent rgba(63,185,80,0.28) transparent; }
-.class-target:bj-abstract, .class-target:bj-abstract:hover { -fx-border-style: segments(5, 3), solid; }
+.class-target:bj-unittest:hover { -fx-background-color: #162721; -fx-border-color: rgba(63,185,80,0.80); }
+.class-target:bj-unittest > VBox { -fx-border-color: transparent transparent rgba(63,185,80,0.25) transparent; }
+.class-target:bj-abstract, .class-target:bj-abstract:hover { -fx-border-style: segments(5, 3); }
 
 /* Kopf: Stereotyp klein und gedämpft, Name hell */
 .class-target > VBox {
-    -fx-background-color: linear-gradient(to bottom, rgba(255,255,255,0.05), rgba(255,255,255,0.015));
-    -fx-background-radius: 11 11 0 0;
+    -fx-background-color: transparent;
     -fx-border-width: 0 0 1 0;
     -fx-padding: 4 8 5 8;
 }
@@ -262,15 +194,15 @@
 /* Pakete */
 .package-target { -fx-background-color: #1f1830; -fx-border-color: rgba(163,113,247,0.62); }
 
-/* Ausgewählt: schmaler blauer Rand mit Schein (BlueJ setzt sonst 3 px) */
+/* Ausgewählt: schmaler blauer Rand mit leichtem Schein (BlueJ setzt sonst 3 px) */
 .class-target:bj-selected, .class-target:bj-unittest:bj-selected, .class-target:bj-abstract:bj-selected,
 .class-target:bj-interface:bj-selected, .class-target:bj-enum:bj-selected, .package-target:bj-selected,
 .css-target:bj-selected, .text-target:bj-selected, .externalfile-target:bj-selected {
-    -fx-border-color: #58a6ff, rgba(255,255,255,0.16) transparent transparent transparent;
-    -fx-border-width: 1.5, 1 0 0 0;
-    -fx-border-insets: 0, 1.5 6 0 6;
-    -fx-border-radius: 12, 10.5;
-    -fx-effect: dropshadow(gaussian, rgba(47,129,247,0.45), 18, 0.08, 0, 0);
+    -fx-border-color: #58a6ff;
+    -fx-border-width: 1.5;
+    -fx-border-insets: 0;
+    -fx-border-radius: 12;
+    -fx-effect: dropshadow(gaussian, rgba(47,129,247,0.35), 14, 0.05, 0, 0);
 }
 
 /* Objekte in der Objektleiste: dunkler Schatten statt grauem, Schein beim Hover */

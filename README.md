@@ -59,7 +59,7 @@ Buttons heben sich beim Hover um 1 px und geben beim Drücken nach (96 %). Klass
 
 ### Klassen-Karten
 
-Jede Klassenart hat eine eigene Akzentfarbe: Klasse Bernstein, abstrakte Klasse Bernstein gestrichelt, Interface Türkis, Enum Rosé, Test Grün. Der Kopf mit Stereotyp und Name ist eine eigene Zeile, darunter liegt eine dunkle Linse mit Akzentlicht von oben. Die Schraffur für "nicht kompiliert" ist gedämpft. Ausgewählte Karten haben einen schmalen blauen Rand mit Schein.
+Jede Klassenart hat eine eigene Akzentfarbe: Klasse Bernstein, abstrakte Klasse Bernstein gestrichelt, Interface Türkis, Enum Rosé, Test Grün. Die Karten sind klar und flach: eine ganz leicht getönte Fläche, ein scharfer Rand in der Akzentfarbe und eine feine Linie unter dem Namen. Die Schraffur für "nicht kompiliert" ist gedämpft. Ausgewählte Karten haben einen schmalen blauen Rand mit leichtem Schein.
 
 ### Konsole
 
