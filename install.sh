@@ -132,6 +132,19 @@ elif [[ $KOMPILIEREN == 0 && -d "$LANGBACKUP" && -d "$LANGDIR" ]]; then
   say "Originale deutsche Texte wiederhergestellt (für Kompilieren: --kompilieren)."
 fi
 
+# ------------------------------------------------------------- App-Icon ----
+# Dunkle Version des BlueJ-Icons (theme/icon/bluej-dark.icns, erzeugt mit
+# tools/dark_icon.py aus dem Original: nur der hellgraue Hintergrund ist dunkel).
+ICON="$APP/Contents/Resources/bluej.icns"
+if [[ -f "$THEME/icon/bluej-dark.icns" && -f "$ICON" ]]; then
+  if [[ ! -f "$STATE/original-icon/bluej.icns" ]]; then
+    mkdir -p "$STATE/original-icon"; cp "$ICON" "$STATE/original-icon/bluej.icns"
+  fi
+  cp "$THEME/icon/bluej-dark.icns" "$ICON"
+  touch "$APP"
+  say "Dunkles App-Icon gesetzt (Dock aktualisiert sich nach dem Neustart von BlueJ)."
+fi
+
 if [[ $RESIGN == 1 ]]; then
   say "Signiere BlueJ.app lokal neu (ad-hoc) ..."
   xattr -cr "$APP"

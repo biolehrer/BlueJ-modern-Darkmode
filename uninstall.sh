@@ -37,4 +37,10 @@ if [[ -d "$STATE/original-german" && -d "$APP/Contents/Java/german" ]]; then
   say "Originale deutsche Texte wiederhergestellt."
 fi
 
+if [[ -f "$STATE/original-icon/bluej.icns" && -d "$APP/Contents/Resources" ]]; then
+  cp "$STATE/original-icon/bluej.icns" "$APP/Contents/Resources/bluej.icns"
+  touch "$APP"
+  say "Original-App-Icon wiederhergestellt."
+fi
+
 say "Fertig. BlueJ neu starten."

@@ -1,0 +1,74 @@
+"""Dunkle Version des BlueJ-Icons: python3 tools/dark_icon.py bluej.icns bluej-dark.icns
+
+Nur der hellgraue Hintergrund wird ersetzt (Fläche, die vom Rand aus erreichbar
+ist, ohne die schwarze Kontur des Vogels zu überschreiten). Der Vogel bleibt
+unverändert. Neuer Hintergrund: Theme-Dunkel mit dezentem blauen Licht oben
+links und violettem unten rechts, feine Lichtkante oben.
+Kantenpixel (Hintergrund gemischt mit schwarzer Kontur) werden neu gemischt,
+damit kein heller Saum bleibt.
+"""
+import sys
+from collections import deque
+import numpy as np
+from PIL import Image
+
+def dark_background(w, h):
+    y, x = np.mgrid[0:h, 0:w].astype(float)
+    base = np.array([16, 21, 28], float)
+    blue = np.array([56, 110, 220], float); violet = np.array([150, 90, 230], float)
+    d1 = np.clip(1 - np.hypot(x / w - 0.15, y / h - 0.05) / 0.85, 0, 1) ** 2
+    d2 = np.clip(1 - np.hypot(x / w - 0.95, y / h - 1.0) / 0.80, 0, 1) ** 2
+    col = base + d1[..., None] * 0.30 * (blue - base) + d2[..., None] * 0.22 * (violet - base)
+    return col
+
+def convert(im):
+    a = np.asarray(im.convert('RGBA')).astype(float)
+    rgb, alpha = a[..., :3], a[..., 3]
+    h, w = alpha.shape
+    mx, mn = rgb.max(-1), rgb.min(-1)
+    # Hintergrund ist hellgrau (ca. 205-240), das Gesicht reinweiß (255)
+    light = (mx / 255 > 0.55) & (mx < 247) & ((mx - mn) / np.maximum(mx, 1) < 0.12) & (alpha > 200)
+    # Fluten vom Rand der Fläche aus
+    seen = np.zeros_like(light)
+    q = deque()
+    for (yy, xx) in [(int(h * 0.12), w // 2), (int(h * 0.5), int(w * 0.14)), (int(h * 0.84), int(w * 0.5)), (int(h * 0.88), int(w * 0.2))]:
+        if light[yy, xx]: q.append((yy, xx)); seen[yy, xx] = True
+    while q:
+        yy, xx = q.popleft()
+        for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            ny, nx = yy + dy, xx + dx
+            if 0 <= ny < h and 0 <= nx < w and light[ny, nx] and not seen[ny, nx]:
+                seen[ny, nx] = True; q.append((ny, nx))
+    bg = seen
+    # Referenzhelligkeit des alten Hintergrunds (lokal glatt)
+    L = rgb.mean(-1)
+    lbg = np.median(L[bg])
+    new_bg = dark_background(w, h)
+    out = rgb.copy()
+    out[bg] = new_bg[bg]
+    # Saum: Pixel neben dem Hintergrund, die Mischungen aus Hintergrund und Kontur sind
+    ring = np.zeros_like(bg)
+    for dy in (-2, -1, 0, 1, 2):
+        for dx in (-2, -1, 0, 1, 2):
+            ring |= np.roll(np.roll(bg, dy, 0), dx, 1)
+    ring &= ~bg & (alpha > 0) & ((mx - mn) / np.maximum(mx, 1) < 0.2)
+    t = np.clip(1 - L / lbg, 0, 1)          # Anteil Kontur (schwarz)
+    out[ring] = ((1 - t[ring])[:, None] * new_bg[ring])
+    # Lichtkante oben (innerhalb der Fläche)
+    inside = alpha > 200
+    top = np.zeros_like(inside)
+    for k in range(1, 4):
+        top |= inside & ~np.roll(inside, k, 0)
+    top &= (np.arange(h)[:, None] < h * 0.5)
+    out[top] = out[top] * 0.72 + np.array([200, 215, 255]) * 0.28
+    res = np.dstack([np.clip(out, 0, 255), alpha]).astype(np.uint8)
+    return Image.fromarray(res, 'RGBA')
+
+if __name__ == '__main__':
+    src, dst = sys.argv[1], sys.argv[2]
+    im = Image.open(src); im.load()
+    dark = convert(im)
+    if dst.endswith('.icns'):
+        dark.save(dst, sizes=[(16,16),(32,32),(64,64),(128,128),(256,256)])
+    else:
+        dark.save(dst)
