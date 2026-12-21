@@ -1,10 +1,24 @@
-# BlueJ Modern Darkmode
+<p align="center"><img src="screenshots/icon.png" width="128" alt="Dark BlueJ app icon"></p>
 
-A modern dark theme for **BlueJ 6** on macOS and Windows: dark surfaces in GitHub and VS Code colors, subtle glass on the tool bars, class cards colored by kind, and smooth hover animations.
+# BlueJ Modern Dark Mode
+
+**A complete dark theme for BlueJ 6 on macOS and Windows.** It themes the whole interface, not just the editor: class diagram, terminal, object inspector, debugger, test results, dialogs and the app icon. Dark surfaces in GitHub and VS Code colors, subtle glass on the tool bars, class cards colored by kind, and smooth hover animations.
+
+![BlueJ 6](https://img.shields.io/badge/BlueJ-6-2f81f7) ![macOS | Windows](https://img.shields.io/badge/platform-macOS%20%7C%20Windows-lightgrey) ![License: MIT](https://img.shields.io/badge/license-MIT-green)
+
+🇩🇪 **[Deutsche Anleitung → README.de.md](README.de.md)**
 
 ![Main window with class diagram](screenshots/main-window.png)
 
 ![Editor](screenshots/editor.png)
+
+## Why this theme
+
+- **The whole UI, not just the editor.** Main window, class diagram, object bench, terminal, inspector, debugger, tests, dialogs, menus, tooltips and the app icon are all dark.
+- **Made for BlueJ 6** (JavaFX 23). Many BlueJ dark themes were made for BlueJ 4 or 5.
+- **macOS and Windows**, each with a one-step installer.
+- **Safe to undo.** The theme extends BlueJ's stylesheets instead of replacing them and backs up everything it changes. The uninstall script restores it all.
+- **Editor-only mode** if you don't want your BlueJ installation touched at all.
 
 ## What changes
 
@@ -25,26 +39,25 @@ Both systems use the same ZIP file. Download `bluej-modern-darkmode-v….zip` fr
 2. Open Terminal, type `cd ` (with a space), drag the unzipped folder into the Terminal window and press Enter. Then run:
 
    ```bash
-   chmod +x install.sh uninstall.sh
-   ./install.sh
+   bash install.sh
    ```
 
 3. Start BlueJ.
 
 | Command | Effect |
 |---|---|
-| `./install.sh` | full theme |
-| `./install.sh --editor-only` | only the editor turns dark, BlueJ.app stays untouched |
-| `./install.sh --kompilieren` | German UI only: also renames "Übersetzen" to "Kompilieren" |
-| `./install.sh --resign` | same as `./install.sh`, then re-signs BlueJ.app locally (only if macOS says the app is damaged) |
-| `BLUEJ_APP="/path/to/BlueJ.app" ./install.sh` | if BlueJ is not in `/Applications` |
+| `bash install.sh` | full theme |
+| `bash install.sh --editor-only` | only the editor turns dark, BlueJ.app stays untouched |
+| `bash install.sh --kompilieren` | German UI only: also renames "Übersetzen" to "Kompilieren" |
+| `bash install.sh --resign` | same as `bash install.sh`, then re-signs BlueJ.app locally (only if macOS says the app is damaged) |
+| `BLUEJ_APP="/path/to/BlueJ.app" bash install.sh` | if BlueJ is not in `/Applications` |
 
 #### Possible messages (macOS)
 
 | Message | Fix |
 |---|---|
-| "macOS does not allow Terminal to modify BlueJ.app" | System Settings → Privacy & Security → **App Management** → turn on Terminal, restart Terminal, run `./install.sh` again |
-| "BlueJ is damaged and can't be opened" | `./install.sh --resign` |
+| "macOS does not allow Terminal to modify BlueJ.app" | System Settings → Privacy & Security → **App Management** → turn on Terminal, restart Terminal, run `bash install.sh` again |
+| "BlueJ is damaged and can't be opened" | `bash install.sh --resign` |
 | "BlueJ is running" | quit BlueJ with Cmd+Q and run the script again |
 
 ### Windows
@@ -74,20 +87,34 @@ On Windows, the BlueJ shortcuts (Start menu, desktop, pinned to the taskbar) get
 | "BlueJ not found" | `install.cmd -BlueJPath "path\to\BlueJ"` (the folder that contains `lib`) |
 | The new icon does not show up | restart Explorer, or sign out and back in |
 
-The Windows scripts are new and not widely tested yet. If something goes wrong, please open an issue.
+The Windows scripts are new and not widely tested yet. If something goes wrong, please [open an issue](https://github.com/biolehrer/BlueJ-modern-Darkmode/issues).
 
 ### Updating and uninstalling
 
-- **After a BlueJ update:** run `./install.sh` or `install.cmd` again, with the same options as before.
+- **After a BlueJ update:** run `bash install.sh` or `install.cmd` again, with the same options as before.
 - **New theme version:** download the latest ZIP from [Releases](https://github.com/biolehrer/BlueJ-modern-Darkmode/releases) and run the install script again.
-- **Back to the original:** `./uninstall.sh` or `uninstall.cmd`. This restores the stylesheets, language files, settings and icon.
+- **Back to the original:** `bash uninstall.sh` or `uninstall.cmd`. This restores the stylesheets, language files, settings and icon.
+
+## FAQ
+
+**Does it work on Linux?**
+Not yet, there is no Linux installer. The theme itself is plain CSS, so a port is possible, and pull requests are welcome.
+
+**Does it change my BlueJ installation?**
+In editor-only mode, no: the editor theme lives in your user folder. The full theme appends rules to BlueJ's stylesheets and swaps the icon. Everything it changes is backed up in `.bluej-dark-modern` in your home folder, and the uninstall script puts it back.
+
+**Will a BlueJ update break it?**
+An update replaces BlueJ's files and with them the theme. Just run the install script again.
+
+**Is this an official BlueJ project?**
+No. It is an independent theme and not affiliated with the BlueJ team.
 
 ## How it works
 
 BlueJ draws its UI with JavaFX and reads its colors from CSS files.
 
 - **Editor:** BlueJ loads `java-colors.css` from the user folder last (macOS: `~/Library/Preferences/org.bluej`, Windows: `%USERPROFILE%\bluej`). The editor theme goes there.
-- **Everything else:** the install script backs up BlueJ's stylesheets (macOS: `BlueJ.app/Contents/Java/stylesheets`, Windows: `C:\Program Files\BlueJ\lib\stylesheets`) to `~/.bluej-dark-modern/` and **appends** the theme rules to the original files. Since nothing is replaced, the theme keeps working with future BlueJ versions.
+- **Everything else:** the install script backs up BlueJ's stylesheets (macOS: `BlueJ.app/Contents/Java/stylesheets`, Windows: `C:\Program Files\BlueJ\lib\stylesheets`) to `~/.bluej-dark-modern/` and **appends** the theme rules to the original files. Since the stylesheets are only extended, not replaced, the theme keeps working with future BlueJ versions.
 
 ### Glass and light
 
@@ -147,3 +174,7 @@ BlueJ draws a box behind each method's output in the terminal ("terminal executi
 - Glass values: `tools/glass.py`
 
 Before installing your own changes, run `python3 tools/check_css.py`. It checks the theme files for mistakes that BlueJ would otherwise silently ignore. Then run the install script again.
+
+## License
+
+The theme, scripts and tools are under the [MIT license](LICENSE). The icons in `theme/icon/` are a modified version of the BlueJ icon, which is licensed under the GNU GPL, so they are under the GPL as well.

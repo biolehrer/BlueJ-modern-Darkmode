@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # BlueJ Dark Modern - installer for macOS
 #
-#   ./install.sh                 full theme (editor, main window, terminal, ...)
-#   ./install.sh --editor-only   editor and dialogs only, BlueJ.app stays untouched
-#   ./install.sh --kompilieren   German UI only: also rename "Übersetzen" to
+#   bash install.sh                 full theme (editor, main window, terminal, ...)
+#   bash install.sh --editor-only   editor and dialogs only, BlueJ.app stays untouched
+#   bash install.sh --kompilieren   German UI only: also rename "Übersetzen" to
 #                                "Kompilieren"
-#   ./install.sh --resign        as above, then re-sign BlueJ.app locally
+#   bash install.sh --resign        as above, then re-sign BlueJ.app locally
 #                                (only needed if macOS says "BlueJ is damaged")
-#   BLUEJ_APP=/path/BlueJ.app ./install.sh   if BlueJ is installed elsewhere
+#   BLUEJ_APP=/path/BlueJ.app bash install.sh   if BlueJ is installed elsewhere
 set -euo pipefail
 
 MARKER="BlueJ Dark Modern"
@@ -69,7 +69,7 @@ fi
 SS="$APP/Contents/Java/stylesheets"
 if [[ ! -f "$SS/pkgmgrframe.css" ]]; then
   warn "BlueJ not found at $APP"
-  warn "Run it like this: BLUEJ_APP=\"/path/to/BlueJ.app\" ./install.sh"
+  warn "Run it like this: BLUEJ_APP=\"/path/to/BlueJ.app\" bash install.sh"
   exit 1
 fi
 
@@ -86,7 +86,7 @@ fi
 if ! touch "$SS/.dm-write-test" 2>/dev/null; then
   warn "macOS does not allow Terminal to modify BlueJ.app."
   warn "Turn on Terminal in System Settings > Privacy & Security > App Management,"
-  warn "restart Terminal and run ./install.sh again."
+  warn "restart Terminal and run bash install.sh again."
   warn "(The editor theme is already installed.)"
   exit 1
 fi
@@ -152,5 +152,5 @@ if [[ $RESIGN == 1 ]]; then
 fi
 
 say "Done. Start BlueJ."
-echo "    If macOS says 'BlueJ is damaged': ./install.sh --resign"
-echo "    Restore the original look:        ./uninstall.sh"
+echo "    If macOS says 'BlueJ is damaged': bash install.sh --resign"
+echo "    Restore the original look:        bash uninstall.sh"
