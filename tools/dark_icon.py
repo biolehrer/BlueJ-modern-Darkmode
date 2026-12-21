@@ -3,7 +3,7 @@
 - Hintergrund: Theme-Dunkel mit dezentem blauen Licht oben links und violettem
   unten rechts, weiche helle Innenkante (oben am deutlichsten).
 - Vogel: Originalfarben, auf 78 % verkleinert und mittig. Wie beim Notion-Icon
-  liegt um die schwarze Kontur ein scharfer weißer Rand. Die schwarze Kontur
+  liegt um die schwarze Kontur ein scharfer weißer Rand (6 px). Die schwarze Kontur
   wird dafür rundum geschlossen (im Original ist sie unten am Hals offen).
 Erkennung: Hintergrund = vom Rand erreichbare hellgraue Fläche (das Gesicht ist
 reinweiß und wird nicht erfasst); Restpixel am Kachelrand werden verworfen.
@@ -147,7 +147,7 @@ def notion2(band=4, line=3, scale=0.78):
 
 
 if __name__ == '__main__':
-    icon = notion2(band=4, line=3, scale=0.78)
+    icon = notion2(band=6, line=3, scale=0.78)
     dst = sys.argv[2]
     if dst.endswith('.icns'):
         icon.save(dst, sizes=[(16,16),(32,32),(64,64),(128,128),(256,256)])
