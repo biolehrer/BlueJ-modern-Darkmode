@@ -81,12 +81,14 @@
 }
 .moe-top-bar-buttons {
     -fx-background-color:
-        rgba(255,255,255,0.07),
-        radial-gradient(center 50% 42%, radius 85%, #141920 0%, #141920 50%, #1d232b 100%),
-        linear-gradient(to bottom, rgba(255,255,255,0.10), rgba(255,255,255,0.0) 10%),
-        linear-gradient(to top, rgba(0,0,0,0.20), rgba(0,0,0,0.0) 12%);
-    -fx-background-insets: 0, 1, 1, 1;
-    -fx-background-radius: 14, 13, 13, 13;
+        linear-gradient(to bottom, rgba(255,255,255,0.234), rgba(255,255,255,0.063) 35%, rgba(255,255,255,0.045) 70%, rgba(150,185,255,0.18)),
+        radial-gradient(center 50% 45%, radius 72%, #12171d 0%, #12171d 55%, #232a33 100%),
+        linear-gradient(from 0% 0% to 100% 100%, rgba(255,255,255,0.081) 0%, rgba(255,255,255,0.0) 38%),
+        linear-gradient(to bottom, rgba(255,255,255,0.27), rgba(255,255,255,0.0) 8%),
+        linear-gradient(to top, rgba(150,190,255,0.117), rgba(150,190,255,0.0) 12%);
+    -fx-background-insets: 0, 1, 1, 1, 1;
+    -fx-background-radius: 14, 13, 13, 13, 13;
+    -fx-effect: innershadow(gaussian, rgba(255,255,255,0.10), 10, 0, 0, 0);
     -fx-padding: 4;
     -fx-hgap: 2;
 }

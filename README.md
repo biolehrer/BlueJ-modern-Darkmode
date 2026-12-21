@@ -43,7 +43,7 @@ Die Pfeile im Klassendiagramm zeichnet BlueJ fest in Schwarz. Ein CSS-Effekt (`i
 
 ### Glas & Bewegung
 
-`theme/glass-motion.css` gibt Buttons, Menüs und Tooltips einen dezenten Glas-Look. JavaFX kann den Hintergrund nicht weichzeichnen, darum wird Glas vorgetäuscht: Haarlinie rundum, ein radialer Verlauf mit hellerem Rand (wie Lichtbrechung an einer Glaskante), eine haarfeine Lichtkante oben und eine leichte Verschattung unten.
+`theme/glass-motion.css` gibt Buttons, Leisten, Menüs und Tooltips einen Glas-Look. JavaFX kann den Hintergrund nicht weichzeichnen, darum wird Glas über die Lichtbrechung an den Kanten vorgetäuscht: Die Glaskante ist oben hell und unten bläulich gebrochen. Dazu kommen eine Linse mit hellerem Rand, ein schräger Lichteinfall von links oben, eine scharfe Lichtkante, ein Lichtsaum unten und ein weißer Innenschein. Die Werte erzeugt `tools/glass.py`, das auch eine Browser-Vorschau baut.
 
 **Aus einem Guss:** Drei Ebenen ziehen sich durch alle Fenster: der Rahmen (`#010409`), Karten (`#0d1117`) für Klassendiagramm, Objektleiste, Codepad und Editor, und Glasleisten für die Werkzeuge. Die Buttons in der Werkzeugspalte und der Editor-Leiste sitzen als Segmente in einer gemeinsamen Leiste. Der aktive Editor-Tab geht wie ein Ordnerreiter nahtlos in den Editor über. Die Rundungen sind abgestimmt: Karte 14, Klasse 12, Button 10. Große Flächen haben bewusst keine Schatten, weil die beim Scrollen Rechenzeit kosten.
 
